@@ -63,10 +63,10 @@ for (const h of homes) {
   const { date, hour, minute } = localNow(S.tz || "America/Toronto");
   const [rh, rm] = String(S.remind || "08:00").split(":").map(n => parseInt(n, 10) || 0);
   // Send once the reminder time (hour and minutes) has passed, or later the same day if a check ran late.
-  if (hour * 60 + minute < rh * 60 + rm) continue;
+  if (hour * 60 + minute < rh * 60 + rm) { console.log(`Not reminder time yet (${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")} local).`); continue; }
   const metaRef = h.collection("app").doc("sent");
   const meta = (await metaRef.get()).data() || {};
-  if (meta.date === date) continue;
+  if (meta.date === date) { console.log(`Today's reminder already went out at ${meta.at || "?"}.`); continue; }
 
   const N = people.length, every = S.every || {}, due = {};
   for (const task of TASKS) {
@@ -78,10 +78,13 @@ for (const h of homes) {
     const who = ((k % N) + N) % N;
     (due[who] = due[who] || []).push({ task, last: e > 1 && end === date && s !== date });
   }
+  if (!Object.keys(due).length) console.log("Nothing left to do today (every task due today is already checked off).");
+  else console.log(`Due today for person slot(s): ${Object.keys(due).join(", ")}.`);
   await metaRef.set({ date, at: new Date().toISOString() });
   for (const t of toks.docs) {
     const v = t.data(), who = +v.who;
     if (!due[who]) continue;
+    if (Number.isNaN(who)) continue;
     const L = W[v.lang === "fr" ? "fr" : "en"];
     const list = due[who].map(x => (x.last ? L.last + " " : "") + L[x.task]);
     const txt = list.length > 1 ? list.slice(0, -1).join(", ") + L.and + list[list.length - 1] : list[0];
