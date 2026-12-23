@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231109";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231120";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -236,7 +236,7 @@ input,select{border:2.5px solid var(--o)!important;border-radius:var(--wob2)!imp
   .stack{width:68%;max-width:260px;margin:4px auto 0}
   .turn{font-size:clamp(38px,11vw,52px)}
 }
-/* cozy floor strip where little Yuki rests, so she never sits on text */
+/* cozy floor strip where little Yuki rests, so he never sits on text */
 .floor{position:fixed;left:0;right:0;bottom:0;height:var(--fh,74px);z-index:57;pointer-events:none;
  background:light-dark(#f3d2bf,#3a2a24);border-top:2.5px solid var(--o);border-radius:22px 18px 0 0/8px 10px 0 0;box-shadow:0 -4px 14px rgba(90,58,50,.10)}
 
@@ -267,17 +267,40 @@ main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .cl:disabled{opacity:.55;cursor:default}
 .cl small{font-size:12px;color:var(--mute)}
 .scene .season{display:none}
-html.s-halloween .scene .pumpkin,html.s-xmas .scene .wreath,html.s-bday .scene .cake{display:inline}
+html.s-snow .scene .snowcap,html.s-snow .scene .sillsnow,html.s-halloween .scene .pumpkin,html.s-xmas .scene .wreath,html.s-bday .scene .cake{display:inline}
 .scene .flake{display:none}html.s-snow .scene .flake{display:inline}
 .bed{position:fixed;left:74px;bottom:2px;width:84px;z-index:58;pointer-events:none}
 .bed svg{display:block;width:100%;height:100%}
 
 .yuki.onbed .p-loaf .bed{display:none}
 @media(min-width:601px){.bed{left:84px;width:100px}}
+.schip{margin-left:4px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quick .btn{gap:6px;padding:6px 14px}
 .quick svg{width:24px;height:22px}
 .moodline{margin:6px 0 0;font-size:22px;color:var(--mute);min-height:1em}
+/* handmade scrapbook pass */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg)!important;background-size:160px 160px,auto!important}
+main section{position:relative;padding-top:26px}
+main section::before{content:"";display:block;height:12px;margin:0 auto 22px;width:min(70%,420px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M2 6q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0' fill='none' stroke='%23d9a896' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/120px 12px;opacity:.8}
+.sh{position:relative}
+.sh h2{position:relative;display:inline-block;padding:0 10px;transform:rotate(-1.4deg)}
+.sh h2::after{content:"";position:absolute;left:-6px;right:-6px;bottom:2px;height:14px;z-index:-1;border-radius:2px;opacity:.75;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),light-dark(#ffc9bd,#6a3e3a)}
+main section:nth-of-type(2n) .sh h2{transform:rotate(1.1deg)}
+main section:nth-of-type(2n) .sh h2::after{background-color:light-dark(#ffe0a8,#5e4a2c)}
+main section:nth-of-type(3n) .sh h2::after{background-color:light-dark(#d9ecd5,#2f4a3a)}
+.sh>svg{transform:rotate(-8deg)}
+.task{position:relative}
+.task:nth-child(1){transform:rotate(-.7deg)}.task:nth-child(2){transform:rotate(.6deg)}.task:nth-child(3){transform:rotate(-.4deg)}
+.task::after{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);border-radius:2px;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),rgba(255,190,170,.75)}
+.task:nth-child(2)::after{background-color:rgba(255,220,150,.8);transform:translateX(-50%) rotate(4deg)}
+.task:nth-child(3)::after{background-color:rgba(190,225,185,.8)}
+.person,.hcard,.xbox,.xform{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")!important;background-size:160px!important}
+.doodle{position:absolute;width:28px;height:28px;pointer-events:none;opacity:.9}
+.d1{right:6px;top:22px;transform:rotate(14deg)}.d2{left:-4px;top:30px;transform:rotate(-12deg)}
+footer{font-family:Caveat,cursive;font-size:22px!important}
 footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 /* Yuki */
 .yuki{position:fixed;left:0;top:auto;bottom:8px;width:96px;height:96px;z-index:60;cursor:grab;transition:transform var(--dur,0s) var(--ease,linear);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -344,8 +367,8 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
           <g class="sun"><circle class="orb" cx="208" cy="48" r="11"/><circle class="orb" cx="208" cy="48" r="17" opacity=".25"/></g>
           <g class="moon"><circle class="orb" cx="208" cy="46" r="10"/><circle cx="213" cy="42" r="9" fill="var(--s1)"/></g>
           <path class="hill2" d="M120 100c20-14 40-18 60-10s40 2 60-6v40H120z"/>
-          <path class="hill" d="M120 108c24-10 46-6 66 0s34 2 54-4v30H120z"/>
-          <circle class="flake" cx="140" cy="10" r="1.6" fill="#fff" opacity=".85" style="animation-delay:0s"/><circle class="flake" cx="158" cy="30" r="1.2" fill="#fff" opacity=".85" style="animation-delay:-1.5s"/><circle class="flake" cx="176" cy="5" r="1.8" fill="#fff" opacity=".85" style="animation-delay:-3s"/><circle class="flake" cx="194" cy="22" r="1.3" fill="#fff" opacity=".85" style="animation-delay:-4.5s"/><circle class="flake" cx="212" cy="12" r="1.6" fill="#fff" opacity=".85" style="animation-delay:-2.2s"/><circle class="flake" cx="226" cy="35" r="1.1" fill="#fff" opacity=".85" style="animation-delay:-5.6s"/><circle class="flake" cx="150" cy="50" r="1.4" fill="#fff" opacity=".85" style="animation-delay:-6.3s"/><circle class="flake" cx="204" cy="48" r="1.2" fill="#fff" opacity=".85" style="animation-delay:-0.8s"/><circle class="flake" cx="168" cy="60" r="1.5" fill="#fff" opacity=".85" style="animation-delay:-3.7s"/><circle class="flake" cx="220" cy="62" r="1.3" fill="#fff" opacity=".85" style="animation-delay:-1.1s"/>
+          <path class="hill" d="M120 108c24-10 46-6 66 0s34 2 54-4v30H120z"/><path class="season snowcap" d="M120 106c24-10 46-6 66 0s34 2 54-4v8c-20 6-34 4-54-2s-42-8-66 4z" fill="#fffaf3"/><path class="season snowcap" d="M120 96c20-14 40-18 60-10s40 2 60-6v5c-20 8-40 10-60 3s-40-4-60 12z" fill="#fffaf3" opacity=".9"/>
+          <circle class="flake" cx="140" cy="10" r="2.7" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:0s"/><circle class="flake" cx="158" cy="30" r="2.3" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-1.5s"/><circle class="flake" cx="176" cy="5" r="2.9" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-3s"/><circle class="flake" cx="194" cy="22" r="2.4" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-4.5s"/><circle class="flake" cx="212" cy="12" r="2.7" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-2.2s"/><circle class="flake" cx="226" cy="35" r="2.2" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-5.6s"/><circle class="flake" cx="150" cy="50" r="2.5" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-6.3s"/><circle class="flake" cx="204" cy="48" r="2.3" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-0.8s"/><circle class="flake" cx="168" cy="60" r="2.6" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-3.7s"/><circle class="flake" cx="220" cy="62" r="2.4" fill="#fff" stroke="#a9c4dc" stroke-width=".8" style="animation-delay:-1.1s"/>
         </g>
         <rect x="128" y="24" width="104" height="86" rx="10" fill="none" stroke="#fff8ef" stroke-width="7"/><rect x="124" y="20" width="112" height="94" rx="13" fill="none" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><rect x="132" y="28" width="96" height="78" rx="7" fill="none" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M180 24v86M128 67h104" stroke="#fff8ef" stroke-width="5"/>
@@ -354,7 +377,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
         <rect x="100" y="12" width="160" height="5" rx="2.5" fill="var(--wood)" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M0 8q60 22 120 6t120 4 120-6" fill="none" stroke="#7a5a48" stroke-width="1.2" opacity=".6"/>
         <g><circle class="bulb" cx="30" cy="15" r="4" fill="#ffd27a"/><circle class="bulb" cx="70" cy="20" r="4" fill="#ffb3a0"/><circle class="bulb" cx="300" cy="16" r="4" fill="#ffd27a"/><circle class="bulb" cx="335" cy="10" r="4" fill="#ffb3a0"/><circle class="bulb" cx="265" cy="18" r="4" fill="#ffe2a8"/></g>
-        <rect x="112" y="110" width="136" height="9" rx="4.5" fill="#fff8ef" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
+        <path class="season sillsnow" d="M126 110q6-6 14-2q8-6 16 0q10-5 18 0q10-6 20 0q8-5 16 0q8-4 14 2z" fill="#fffaf3" stroke="#a9c4dc" stroke-width="1.2"/><rect x="112" y="110" width="136" height="9" rx="4.5" fill="#fff8ef" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
         <g><path class="leaf" stroke="#5a3a32" stroke-width="1.8" d="M140 98c-6-10-4-20 2-24 2 8 2 16-2 24z" fill="#8fb38a"/><path class="leaf" stroke="#5a3a32" stroke-width="1.8" d="M146 98c2-12 8-18 14-18-2 8-6 14-14 18z" fill="#a3c49c"/><path class="leaf" stroke="#5a3a32" stroke-width="1.8" d="M143 98c-8-6-14-6-18-2 6 4 12 4 18 2z" fill="#7ea67a"/></g>
         <path d="M134 98h20l-3 12h-14z" fill="#eeb29a" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
         <rect x="206" y="98" width="14" height="12" rx="3" fill="#f3e3d3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M220 101q6 0 6 4t-6 4" fill="none" stroke="#f3e3d3" stroke-width="2.4"/>
@@ -372,7 +395,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
     </div>
     <div class="hero">
       <div>
-        <span class="date" id="date">&nbsp;</span>
+        <span class="date" id="date">&nbsp;</span> <span class="date schip" id="schip" hidden></span>
         <h1 class="turn" id="turn">&nbsp;</h1>
         <div class="catline hand" id="catline">&nbsp;</div>
         <p class="moodline hand" id="moodline"></p>
@@ -394,17 +417,20 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <div class="tasks" id="tasks"></div>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C9 21 4 17 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-5 10-12 16z" fill="none" stroke="#e99a9c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="6" fill="#ffd6c4"/><rect x="4" y="7" width="24" height="7" rx="3" fill="#f0a3a0"/><circle cx="11" cy="20" r="2" fill="#f0a3a0"/><circle cx="21" cy="20" r="2" fill="#e99a9c"/></svg><h2 id="nextT">Les prochains jours</h2></div>
     <div class="days" id="days"></div>
   </section>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#c9a08a" stroke-width="2.2"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="8" cy="13" r="2.6"/><circle cx="13" cy="8.5" r="2.6"/><circle cx="19" cy="8.5" r="2.6"/><circle cx="24" cy="13" r="2.6"/></g></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="25" rx="5" fill="#ffe1d4"/><path d="M11 12h10M11 17h10M11 22h6" stroke="#e99a9c" stroke-width="2.6" stroke-linecap="round"/></svg><h2 id="histT">Historique</h2></div>
     <div class="hcard"><table class="stk2"><thead><tr><th id="hD">Date</th><th id="hT">Tâche</th><th id="hW">Qui</th><th id="hS">Statut</th></tr></thead><tbody id="hist"></tbody></table>
     <p class="note" id="histEmpty" hidden style="padding:10px 0"></p></div>
   </section>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="none" stroke="#e8b866" stroke-width="2.4" stroke-linejoin="round"/></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="18" rx="6" fill="#ffd6c4"/><rect x="18" y="13" width="11" height="8" rx="4" fill="#f0a3a0"/><circle cx="22" cy="17" r="1.8" fill="#fff"/></svg><h2 id="expT">Dépenses</h2></div>
     <form class="xform" id="xform">
       <div><label for="xAmt" id="lAmt">Montant</label><input id="xAmt" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
@@ -418,6 +444,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </section>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C9 21 4 17 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-5 10-12 16z" fill="none" stroke="#e99a9c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1.5A6.5 6.5 0 0 1 29 11c0 9-13 17-13 17z" fill="#f0a3a0"/></svg><h2 id="albT" tabindex="-1">L'album</h2></div>
     <label class="btn phadd" id="phAdd" hidden><span id="phAddT">+ Ajouter des photos</span><input type="file" id="phFile" accept="image/*" multiple hidden></label>
     <p class="msg" id="phMsg" role="status"></p>
@@ -425,12 +452,14 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </section>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#c9a08a" stroke-width="2.2"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="8" cy="13" r="2.6"/><circle cx="13" cy="8.5" r="2.6"/><circle cx="19" cy="8.5" r="2.6"/><circle cx="24" cy="13" r="2.6"/></g></svg>
     <div class="sh" id="closetSec"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8 8.4.8-6.4 5.6 2 8.4L16 21.4 8.4 25.8l2-8.4L4 11.8l8.4-.8z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2" stroke-linejoin="round"/></svg><h2 id="closT">Yuki's closet</h2><span class="stars" id="stars">★ 0</span></div>
     <p class="note" id="closP" style="margin-bottom:12px"></p>
     <div class="closet" id="closet"></div>
   </section>
 
   <section>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="none" stroke="#e8b866" stroke-width="2.4" stroke-linejoin="round"/></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a8 8 0 0 0-8 8v6l-3 4h22l-3-4v-6a8 8 0 0 0-8-8z" fill="#ffd36e"/><circle cx="16" cy="26" r="3" fill="#e0a83a"/></svg><h2 id="remT">Rappels</h2></div>
     <div class="person ncard"><h3 id="notifT">Phone notifications</h3><p id="notifP" class="small" style="margin:0"></p>
       <div class="btns"><button type="button" class="btn" id="notifBtn">Turn on notifications</button></div><p class="small" id="notifMsg" role="status"></p></div>
@@ -440,6 +469,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </section>
 
   <section id="invite" hidden>
+    <svg class="doodle d1" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C9 21 4 17 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 6-5 10-12 16z" fill="none" stroke="#e99a9c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="5" fill="#ffd6c4"/><path d="M5 10l11 8 11-8" fill="none" stroke="#f0a3a0" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="invT">Invite your siblings</h2></div>
     <div class="person ncard"><p class="small" id="invP" style="margin:0"></p><p id="invCode" style="font:700 24px Fredoka,sans-serif;margin:8px 0 0;letter-spacing:.06em"></p>
       <div class="btns"><button type="button" class="btn" id="copyBtn">Copy link</button></div><p class="small" id="invLink" style="overflow-wrap:anywhere"></p></div>
@@ -506,6 +536,14 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 <g id="acc-beret"><g transform="translate(-3 -22) rotate(-12)"><ellipse rx="21" ry="8.5" fill="#e99a9c" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-1-8l1-5 2 5" fill="#5a3a32"/></g></g>
 <g id="acc-flowers"><g stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"><circle cx="-17" cy="-20" r="5" fill="#f9cdc6"/><circle cx="0" cy="-25" r="5.5" fill="#f7cf8f"/><circle cx="17" cy="-20" r="5" fill="#f1b9c6"/></g><circle cx="-17" cy="-20" r="1.6" fill="#5a3a32"/><circle cx="0" cy="-25" r="1.8" fill="#5a3a32"/><circle cx="17" cy="-20" r="1.6" fill="#5a3a32"/><path d="M-12-22q6-4 7-3M5-25q6 0 7 3" fill="none" stroke="#9cbf8f" stroke-width="2.4" stroke-linecap="round"/></g>
 <g id="acc-santa"><g transform="translate(3 -21) rotate(14)"><path d="M-19 3Q-10-26 12-21Q24-17 22-3L16 3z" fill="#e88b84" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><rect x="-22" y="0" width="40" height="9" rx="4.5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="-4" r="5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+<g id="acc-jester"><path d="M-27-6Q-30-30-36-44Q-14-36 0-27Q14-36 36-44Q30-30 27-6Q0-19-27-6z" fill="#f4b6c6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-25-9Q0-20 25-9" fill="none" stroke="#fde3ec" stroke-width="5" stroke-linecap="round"/><path d="M-20-24l3 3M-10-26l2 3M10-26l-2 3M20-24l-3 3" stroke="#e58fa8" stroke-width="1.6" stroke-linecap="round"/><circle cx="-36" cy="-44" r="6.5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><circle cx="36" cy="-44" r="6.5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/></g>
+<g id="acc-reindeer"><path d="M-16-26l-6-15M-21-36l-8-2M16-26l6-15M21-36l8-2" stroke="#5a3a32" stroke-width="7" stroke-linecap="round"/><path d="M-16-26l-6-15M-21-36l-8-2M16-26l6-15M21-36l8-2" stroke="#c9504d" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 2"/><path d="M-33 4Q-35-31 0-31Q35-31 33 4Q31 24 22 30L17 22Q25 8 21-10Q0-23-21-10Q-25 8-17 22L-22 30Q-31 24-33 4z" fill="#f3e7d4" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><g transform="translate(0 27)"><path d="M0 0L-10-6V6zM0 0L10-6V6z" fill="#c9504d" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-8-3v6M8-3v6" stroke="#2c2a2a" stroke-width="1.5"/><circle r="2.6" fill="#2c2a2a"/></g></g>
+<g id="acc-puffer"><path d="M-27 17Q0 33 27 17Q32 30 23 41Q0 49-23 41Q-32 30-27 17z" fill="#f2a08f" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-26 27Q0 39 26 27M-22 36Q0 45 22 36" fill="none" stroke="#5a3a32" stroke-width="1.5" opacity=".6"/><path d="M0 26v20" stroke="#5a3a32" stroke-width="1.6"/></g>
+<g id="acc-sailor"><path d="M-23 17L0 33 23 17 27 30 0 45-27 30z" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-22 21L0 37 22 21M-24 25L0 41 24 25" fill="none" stroke="#7fa6d6" stroke-width="2"/><g transform="translate(0 33)"><path d="M0 0L-9-5V5zM0 0L9-5V5z" fill="#cfe0f3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-6-3v6M6-3v6" stroke="#7fa6d6" stroke-width="1.5"/><path d="M-2 2l-4 9M2 2l4 9" stroke="#5a3a32" stroke-width="2.2" stroke-linecap="round"/></g></g>
+<g id="acc-jersey"><path d="M-25 17Q0 28 25 17L27 46Q0 52-27 46z" fill="#e0574f" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-12 19Q0 27 12 19" fill="none" stroke="#3f9b5b" stroke-width="3.2" stroke-linecap="round"/><path d="M-26 22l-6 10 5 4M26 22l6 10-5 4" fill="#e0574f" stroke="#3f9b5b" stroke-width="2.4" stroke-linejoin="round"/><text x="0" y="41" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="8.5" fill="#fffaf3">YUKI</text><g fill="#fffaf3"><circle cx="0" cy="30" r="2.2"/><circle cx="-3" cy="27" r="1"/><circle cx="3" cy="27" r="1"/><circle cx="-1" cy="26" r="1"/><circle cx="1" cy="26" r="1"/></g></g>
+<g id="acc-lace"><g fill="#fffaf3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"><circle cx="-20" cy="24" r="5.5"/><circle cx="-11" cy="28" r="5.5"/><circle cx="0" cy="30" r="5.5"/><circle cx="11" cy="28" r="5.5"/><circle cx="20" cy="24" r="5.5"/></g><path d="M-22 20Q0 30 22 20" fill="none" stroke="#fffaf3" stroke-width="5"/><g transform="translate(0 23)"><path d="M0 0L-9-5V5zM0 0L9-5V5z" fill="#a9bcd6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><circle r="2.4" fill="#a9bcd6" stroke="#5a3a32" stroke-width="1.6"/></g><circle cx="0" cy="33" r="3.2" fill="#f8f3ec" stroke="#5a3a32" stroke-width="1.6"/><circle cx="-1" cy="32" r="1" fill="#fff"/></g>
+<g id="acc-crochet"><g transform="translate(5 -24) rotate(8)"><path d="M-11 3L1-26 12 3z" fill="#f7d774" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-8-2h17M-5-9h11M-2-16h6" stroke="#d9b54a" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="1" cy="-28" r="4.6" fill="#bfe1f5" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/></g></g>
+<g id="acc-polo"><path d="M-25 17Q0 29 25 17L27 44Q0 50-27 44z" fill="#f7cdd6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11 19L0 30-14 29zM11 19L0 30 14 29z" fill="#fbe3e8" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><circle cx="0" cy="35" r="1.4" fill="#5a3a32"/><circle cx="0" cy="40" r="1.4" fill="#5a3a32"/></g>
 <g id="acc-party"><g transform="translate(6 -24) rotate(10)"><path d="M-9 2L1-24 10 2z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5-6l12 3M-2-14l7 2" stroke="#f0a3a0" stroke-width="2.6"/><circle cx="1" cy="-25" r="3.6" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2"/></g></g>
 </defs></svg>
 <div class="floor" aria-hidden="true"></div>
@@ -582,15 +620,15 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 {
 const TASKS=["feed","litter","change"];
 const T={
-fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,qCloset:"Placard",qAlbum:"Album",mHappy:c=>`${c} est contente, tout est fait ♡`,mPout:c=>`${c} attend son repas…`,mOk:c=>`${c} se repose`,closP:"Chaque tâche cochée donne une étoile à tout le monde. Les étoiles débloquent des tenues, et celle que tu choisis s'affiche sur Yuki pour toute la maison.",
-acc:{none:"Rien",bow:"Nœud",scarf:"Foulard",glasses:"Lunettes",beret:"Béret",flowers:"Fleurs",santa:"Bonnet de Noël"},need:n=>`★ ${n} pour débloquer`,
+fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,sWin:"❄ Hiver",sXmas:"❄ Temps des fêtes",sHal:"Halloween",sBday:"Anniversaire !",qCloset:"Placard",qAlbum:"Album",mHappy:c=>`${c} est content, tout est fait ♡`,mPout:c=>`${c} attend son repas…`,mOk:c=>`${c} se repose`,closP:"Chaque tâche cochée donne une étoile à la maison, et chaque photo ajoutée à l'album compte aussi. Ça débloque les tenues de Yuki, même ses vrais vêtements. Celle que tu choisis s'affiche sur Yuki pour tout le monde.",
+acc:{none:"Rien",bow:"Nœud",scarf:"Foulard",glasses:"Lunettes",beret:"Béret",flowers:"Fleurs",santa:"Bonnet de Noël",polo:"Polo rose",sailor:"Chemise marin",puffer:"Doudoune",lace:"Col en dentelle",crochet:"Chapeau de fête",jester:"Bonnet doudou",reindeer:"Pull renne",jersey:"Maillot YUKI"},need:n=>`★ ${n} pour débloquer`,needP:n=>`Ajoute ${n} photos pour débloquer`,
 lBday:c=>`Anniversaire de ${c}`,nom:"Miam miam…",hungry:"J'ai faim…",yay:"♡ ♡ ♡",gotIt:"Attrapé !",purr:"Rrrrr…",bday:c=>`Joyeux anniversaire ${c} !`,yarn:"Pelote",home:"Bienvenue chez Yuki",homeP:"Écris le code de la maison qu'on t'a envoyé, ou crée une nouvelle maison pour Yuki.",homeCode:"Code de la maison",join:"Rejoindre",newHome:"Créer une maison pour Yuki",badCode:"Ce code n'a pas marché. Vérifie-le et réessaie.",
 setupNote:"L'appli n'est pas encore reliée à sa base de données. Termine d'abord les étapes Firebase.",
-inv:"Inviter tes frères et sœurs",invP:"Envoie-leur ce lien. Sur iPhone, après l'avoir ajoutée à l'écran d'accueil, il faudra peut-être taper le code une fois.",copy:"Copier le lien",copied:"Copié !",codeIs:c=>`Code de la maison : ${c}`,
+inv:"Faire venir la famille",invP:"Envoie-leur ce lien. Sur iPhone, après l'avoir ajoutée à l'écran d'accueil, il faudra peut-être taper le code une fois.",copy:"Copier le lien",copied:"Copié !",codeIs:c=>`Code de la maison : ${c}`,
 notif:"Notifications",notifP:"Active-les une fois sur chaque téléphone, et Yuki te rappellera ton tour.",notifOn:"Activer les notifications",notifOk:"Les notifications sont activées sur ce téléphone ♡",notifNeedMe:"Choisis d'abord ton nom en haut.",
 notifDenied:"Les notifications sont bloquées. Active-les pour ce site dans les réglages du téléphone.",notifErr:"Les notifications ne se sont pas activées. Réessaie.",notifNo:"Ce navigateur ne gère pas les notifications.",
-notifIos:"Sur iPhone : touche Partager, puis Sur l'écran d'accueil, ouvre Yuki depuis l'écran d'accueil et touche ce bouton là-bas.",calBackup:"Rappels calendrier (secours)",greet:["Bonne nuit","Bonjour","Bon après-midi","Bonsoir"],exp:"Dépenses",lAmt:"Montant ($)",lDate:"Date",lWhat:"C'était quoi ?",lBy:"Payé par",xAdd:"Ajouter",whatPh:"Croquettes, litière, vétérinaire…",
-total:"Total du mois",share:"Part de chacun",owes:(a,m,b)=>`${a} doit ${m} à ${b}`,even:"Tout le monde est à égalité.",noExp:"Aucune dépense ce mois-ci.",
+notifIos:"Sur iPhone : touche Partager, puis Sur l'écran d'accueil, ouvre Yuki depuis l'écran d'accueil et touche ce bouton là-bas.",calBackup:"Rappels calendrier (secours)",greet:["Bonne nuit","Bonjour","Bon après-midi","Bonsoir"],exp:"Qui a payé quoi",lAmt:"Montant ($)",lDate:"Date",lWhat:"C'était quoi ?",lBy:"Payé par",xAdd:"Ajouter",whatPh:"Croquettes, litière, vétérinaire…",
+total:"Total du mois",share:"Part de chacun",owes:(a,m,b)=>`${a} doit ${m} à ${b}`,even:"Tout le monde est à égalité.",noExp:"Rien d'acheté ce mois-ci.",
 settleBtn:"Marquer le mois comme réglé",settledTxt:(d,n)=>`Mois réglé le ${d}${n?` par ${n}`:""}.`,unsettle:"Annuler",badAmt:"Écris un montant, par exemple 24,99.",del:"Supprimer",delSure:"Sûr ?",
 whoT:"Coucou ! Qui es-tu ?",whoP:"Choisis ta place dans la rotation et écris ton prénom. Ton téléphone s'en souviendra.",whoL:"Ton prénom",whoSave:"C'est moi !",whoSkip:"Plus tard",meEdit:"Changer mon nom",spot:i=>`Place ${i}`,needName:"Écris ton prénom.",other:"EN",loc:"fr-CA",iam:"Je suis",turn:n=>`Tour de <em>${n}</em>`,cat:c=>`${c} compte sur toi aujourd'hui ♡`,
 hint:c=>`Touche l'écran, ${c} arrive !`,meow:["Miaou !","Mrrp ?","Purrr…","♡ ♡","Croquettes ?"],
@@ -601,51 +639,51 @@ dueToday:n=>`Aujourd'hui : ${n}`,dueBy:(n,d)=>`Tour de ${n}, avant ${d}`,
 notDone:"Pas encore fait",doneBtn:"C'est fait !",doneBy:(n,t)=>`Fait par ${n}, ${t}`,undo:"Annuler cette coche",undoSure:"Oui, annuler",
 already:(n,t)=>`Déjà fait par ${n}, ${t}. Pas besoin de le refaire.`,pick:"Choisis d'abord ton nom en haut.",
 late:"Il se fait tard et ce n'est pas encore tout fait.",lastDay:x=>`C'est le dernier jour pour : ${x}.`,allDone:c=>`Tout est fait pour aujourd'hui. ${c} te remercie !`,
-thanks:c=>`${c} dit merci !`,next:"Les prochains jours",today:"Aujourd'hui",hist:"Historique",hD:"Date",hT:"Tâche",hW:"Qui",hS:"Statut",missed:"Pas fait",histEmpty:"Rien encore. Les coches apparaîtront ici.",
+thanks:c=>`${c} dit merci !`,next:"C'est à qui ensuite",today:"Aujourd'hui",hist:"Ces derniers jours",hD:"Date",hT:"Tâche",hW:"Qui",hS:"Statut",missed:"Pas fait",histEmpty:"Rien encore. Tes coches arriveront ici.",
 alb:c=>`L'album de ${c}`,addPh:"+ Ajouter des photos",uploading:"Envoi des photos…",upErr:"Une photo n'a pas pu être ajoutée. Réessaie.",caps:["mon bébé","trop mignon","la star","câlins","mood","monsieur chic","le roi"],
-rem:"Rappels",remIntro:"Si les notifications ne marchent pas sur un téléphone, ces boutons ajoutent tes tours à ton calendrier. Si vous changez les personnes ou les fréquences, refaites-les.",
+rem:"Petits rappels",remIntro:"Si les notifications ne marchent pas sur un téléphone, ces boutons ajoutent tes tours à ton calendrier. Si vous changez les personnes ou les fréquences, refaites-les.",
 nextTurn:d=>`Prochain tour : ${d}`,gcal:(x,n)=>`${x} (tous les ${n} j)`,
 iphone:n=>`Sur iPhone avec Rappels : nouveau rappel, Répéter, Personnalisé, tous les ${n} jours.`,
 evt:(n,x,c)=>`Tour de ${n} pour ${c} : ${x}`,evtD:"Ouvre le tour de Yuki et coche quand c'est fait.",
-set:"Réglages",lCat:"Nom du chat",lNames:"Les personnes, dans l'ordre",addP:"+ Ajouter une personne",rm:"Retirer",person:i=>`Personne ${i}`,
+set:"Petits réglages",lCat:"Nom du chat",lNames:"Les personnes, dans l'ordre",addP:"+ Ajouter une personne",rm:"Retirer",person:i=>`Personne ${i}`,
 lFreq:"À quelle fréquence",every:"tous les",days:"jours",lStart:"Premier jour de la rotation",lTime:"Heure du rappel (à l'heure près)",
 save:"Enregistrer",saved:"Enregistré.",saveErr:"Ça n'a pas été enregistré. Réessaie.",
 setup:"Certains noms sont des exemples. Ouvre Réglages tout en bas pour mettre les vrais noms.",
 readOnly:"Tu peux voir la page mais pas cocher. Demande à la personne qui l'a créée de t'ajouter comme Éditeur dans Partager.",
 noDb:"Connecte-toi à Claude pour voir et cocher les tâches.",slow:"Impossible de joindre les données pour l'instant. Vérifie ta connexion.",
-err:"Ça n'a pas marché. Réessaie.",foot:"Les coches sont partagées en direct. Par défaut : ramasser la litière chaque jour et grand ménage chaque semaine, comme le conseillent Purina et Chewy."},
-en:{app:"Yuki's rota",closT:c=>`${c}'s closet`,qCloset:"Closet",qAlbum:"Album",mHappy:c=>`${c} is happy, everything's done ♡`,mPout:c=>`${c} is waiting for her food…`,mOk:c=>`${c} is relaxing`,closP:"Every checked-off task gives everyone a star. Stars unlock new outfits, and the one you pick shows on Yuki for the whole home.",
-acc:{none:"Nothing",bow:"Bow",scarf:"Scarf",glasses:"Glasses",beret:"Beret",flowers:"Flowers",santa:"Santa hat"},need:n=>`★ ${n} to unlock`,
+err:"Ça n'a pas marché. Réessaie.",foot:"Fait avec amour pour Yuki ♡ Ramasser chaque jour et grand ménage chaque semaine, comme le suggèrent Purina et Chewy."},
+en:{app:"Yuki's rota",closT:c=>`${c}'s closet`,sWin:"❄ Winter",sXmas:"❄ Christmas time",sHal:"Halloween",sBday:"Birthday!",qCloset:"Closet",qAlbum:"Album",mHappy:c=>`${c} is happy, everything's done ♡`,mPout:c=>`${c} is waiting for his food…`,mOk:c=>`${c} is relaxing`,closP:"Every checked-off task gives the home a star, and every photo you add to the album counts too. They unlock Yuki's outfits, including his real clothes. The one you pick shows on Yuki for everyone.",
+acc:{none:"Nothing",bow:"Bow",scarf:"Scarf",glasses:"Glasses",beret:"Beret",flowers:"Flowers",santa:"Santa hat",polo:"Pink polo",sailor:"Sailor shirt",puffer:"Puffer coat",lace:"Lace collar",crochet:"Party hat",jester:"Fuzzy hat",reindeer:"Reindeer hoodie",jersey:"YUKI jersey"},need:n=>`★ ${n} to unlock`,needP:n=>`Add ${n} photos to unlock`,
 lBday:c=>`${c}'s birthday`,nom:"Nom nom…",hungry:"Hungry…",yay:"♡ ♡ ♡",gotIt:"Got it!",purr:"Purrrr…",bday:c=>`Happy birthday ${c}!`,yarn:"Yarn ball",home:"Welcome to Yuki's rota",homeP:"Type the home code your sibling shared, or start a new home for Yuki.",homeCode:"Home code",join:"Join",newHome:"Start a new home for Yuki",badCode:"That code didn't work. Check it and try again.",
 setupNote:"This app isn't connected to its database yet. Finish the Firebase steps first.",
-inv:"Invite your siblings",invP:"Send them this link. On iPhone, after adding the app to the home screen, they may need to type the code once.",copy:"Copy link",copied:"Copied!",codeIs:c=>`Home code: ${c}`,
+inv:"Bring the family in",invP:"Send them this link. On iPhone, after adding the app to the home screen, they may need to type the code once.",copy:"Copy link",copied:"Copied!",codeIs:c=>`Home code: ${c}`,
 notif:"Phone notifications",notifP:"Turn them on once on each phone, and Yuki will remind you on your turn.",notifOn:"Turn on notifications",notifOk:"Notifications are on for this phone ♡",notifNeedMe:"Pick your name at the top first.",
 notifDenied:"Notifications are blocked. Turn them on for this site in your phone's settings.",notifErr:"Notifications didn't turn on. Try again.",notifNo:"This browser can't do notifications.",
-notifIos:"On iPhone: tap Share, then Add to Home Screen, then open Yuki from your home screen and tap this button there.",calBackup:"Calendar backup",greet:["Good night","Good morning","Good afternoon","Good evening"],exp:"Expenses",lAmt:"Amount ($)",lDate:"Date",lWhat:"What was it?",lBy:"Paid by",xAdd:"Add",whatPh:"Food, litter, vet…",
-total:"Month total",share:"Each person's share",owes:(a,m,b)=>`${a} owes ${b} ${m}`,even:"Everyone is even.",noExp:"No expenses this month.",
+notifIos:"On iPhone: tap Share, then Add to Home Screen, then open Yuki from your home screen and tap this button there.",calBackup:"Calendar backup",greet:["Good night","Good morning","Good afternoon","Good evening"],exp:"Who paid for what",lAmt:"Amount ($)",lDate:"Date",lWhat:"What was it?",lBy:"Paid by",xAdd:"Add",whatPh:"Food, litter, vet…",
+total:"Month total",share:"Each person's share",owes:(a,m,b)=>`${a} owes ${b} ${m}`,even:"Everyone is even.",noExp:"Nothing bought yet this month.",
 settleBtn:"Mark the month as settled",settledTxt:(d,n)=>`Month settled on ${d}${n?` by ${n}`:""}.`,unsettle:"Undo",badAmt:"Type an amount, for example 24.99.",del:"Delete",delSure:"Sure?",
 whoT:"Hi! Who are you?",whoP:"Pick your spot in the rotation and type your name. Your phone will remember it.",whoL:"Your name",whoSave:"That's me!",whoSkip:"Later",meEdit:"Change my name",spot:i=>`Spot ${i}`,needName:"Type your name.",other:"FR",loc:"en-CA",iam:"I am",turn:n=>`<em>${n}</em>'s turn`,cat:c=>`${c} is counting on you today ♡`,
 hint:c=>`Tap the screen and ${c} comes over!`,meow:["Meow!","Mrrp?","Purrr…","♡ ♡","Snacks?"],
-feed:"Feeding",feedS:"Food",feedSub:"Fill or run the feeder",
+feed:"Feeding",feedS:"Food",feedSub:"Fill up or start the feeder",
 litter:"Scoop the litter",litterS:"Scoop",litterSub:"Take out the clumps",
-change:"Deep clean",changeS:"Deep clean",changeSub:"Throw out all the litter, wash the box with soap, add fresh litter",
+change:"Deep clean",changeS:"Deep clean",changeSub:"Dump it all, wash the box with soap, fresh litter in",
 dueToday:n=>`Today: ${n}`,dueBy:(n,d)=>`${n}'s turn, by ${d}`,
 notDone:"Not done yet",doneBtn:"Done!",doneBy:(n,t)=>`Done by ${n}, ${t}`,undo:"Undo this check-off",undoSure:"Yes, undo",
 already:(n,t)=>`Already done by ${n}, ${t}. No need to do it again.`,pick:"Pick your name at the top first.",
 late:"It's getting late and not everything is done yet.",lastDay:x=>`Today is the last day for: ${x}.`,allDone:c=>`Everything is done for today. ${c} says thanks!`,
-thanks:c=>`${c} says thanks!`,next:"Coming days",today:"Today",hist:"History",hD:"Date",hT:"Task",hW:"Who",hS:"Status",missed:"Not done",histEmpty:"Nothing yet. Check-offs will show up here.",
+thanks:c=>`${c} says thanks!`,next:"Who's next",today:"Today",hist:"Lately",hD:"Date",hT:"Task",hW:"Who",hS:"Status",missed:"Not done",histEmpty:"Nothing yet. Your check-offs will land here.",
 alb:c=>`${c}'s album`,addPh:"+ Add photos",uploading:"Uploading photos…",upErr:"A photo couldn't be added. Try again.",caps:["my baby","so cute","the star","cuddles","mood","fancy boy","the king"],
-rem:"Reminders",remIntro:"If notifications don't work on a phone, these buttons add your turns to your calendar instead. Redo them if you change the people or how often tasks happen.",
+rem:"Little reminders",remIntro:"If notifications don't work on a phone, these buttons add your turns to your calendar instead. Redo them if you change the people or how often tasks happen.",
 nextTurn:d=>`Next turn: ${d}`,gcal:(x,n)=>`${x} (every ${n} d)`,
 iphone:n=>`On iPhone with Reminders: new reminder, Repeat, Custom, every ${n} days.`,
 evt:(n,x,c)=>`${n}'s turn for ${c}: ${x}`,evtD:"Open Yuki's rota and check it off when it's done.",
-set:"Settings",lCat:"Cat's name",lNames:"The people, in order",addP:"+ Add a person",rm:"Remove",person:i=>`Person ${i}`,
+set:"Tweak things",lCat:"Cat's name",lNames:"The people, in order",addP:"+ Add a person",rm:"Remove",person:i=>`Person ${i}`,
 lFreq:"How often",every:"every",days:"days",lStart:"First day of the rotation",lTime:"Reminder time (to the hour)",
 save:"Save",saved:"Saved.",saveErr:"That didn't save. Try again.",
 setup:"Some names are samples. Open Settings at the very bottom to put in the real names.",
 readOnly:"You can see the page but not check things off. Ask the person who made it to add you as an Editor in Share.",
 noDb:"Sign in to Claude to see and check off tasks.",slow:"Can't reach the shared data right now. Check your connection.",
-err:"That didn't work. Try again.",foot:"Check-offs are shared live. By default: scoop daily and deep clean weekly, as Purina and Chewy recommend."}
+err:"That didn't work. Try again.",foot:"Made with love for Yuki ♡ Scoop daily and deep clean weekly, like Purina and Chewy suggest."}
 };
 const BASE=["img/p3.jpg","img/p5.jpg","img/p4.jpg","img/p2.jpg","img/p6.jpg","img/p7.jpg","img/p1.jpg"];
 let ups=[],assets=null,pendPh=null,H=null,YDB=null;
@@ -802,17 +840,19 @@ function readPeople(){formPeople=formPeople.map((n,i)=>$("fP"+i)?$("fP"+i).value
 function renderAll(){renderFun();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();renderForm();renderBy();renderExp();if(!$("who").hidden)drawWho()}
 
 /* ---------- Stars, closet, mood, seasons ---------- */
-const ACC=[["none",0],["bow",0],["scarf",5],["glasses",12],["beret",20],["flowers",30],["santa",45]];
+const ACC=[["none",0],["bow",0],["polo",3,"p"],["scarf",5],["sailor",6,"p"],["puffer",8],["lace",9,"p"],["glasses",12],["crochet",12,"p"],["jester",16],["beret",20],["reindeer",24],["flowers",30],["jersey",40],["santa",45]];
+const unlocked=(a,st)=>a[2]==="p"?ups.length>=a[1]:st>=a[1];
 let wear="none",lastFed=null;
 const stars=()=>Object.values(log).filter(v=>v&&v.at).length;
 function seasonCls(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),md=String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
   return {snow:m>=11||m<=3,halloween:m===10&&dd>=18,xmas:m===12&&dd<=27,bday:!!S.bday&&S.bday===md}}
 function renderFun(){
   const h=document.documentElement,sc=seasonCls();for(const k in sc)h.classList.toggle("s-"+k,sc[k]);
+  {const x=t(),lab=sc.bday?x.sBday:sc.xmas?x.sXmas:sc.halloween?x.sHal:sc.snow?x.sWin:"";$("schip").hidden=!lab;$("schip").textContent=lab}
   const st=stars(),x=t();$("stars").textContent="★ "+st;$("qStars").textContent="★ "+st;
-  let w=wear;if(!ACC.some(a=>a[0]===w&&st>=a[1]))w="none";if(w==="none"&&sc.bday)w="party";
+  let w=wear;if(!ACC.some(a=>a[0]===w&&unlocked(a,st)))w="none";if(w==="none"&&sc.bday)w="party";
   document.querySelectorAll(".accU").forEach(u=>u.setAttribute("href","#acc-"+w));
-  $("closet").innerHTML=ACC.map(([id,need])=>{const ok=st>=need;return `<button type="button" class="cl" data-acc="${id}" aria-pressed="${wear===id}" ${ok?"":"disabled"}><svg viewBox="-42 -52 84 92" aria-hidden="true"><use href="#yhead"/><use href="#acc-${id}"/></svg><span>${esc(x.acc[id])}</span>${ok?"":`<small>${esc(x.need(need))}</small>`}</button>`}).join("");
+  $("closet").innerHTML=ACC.map(a=>{const [id,need,kind]=a,ok=unlocked(a,st);return `<button type="button" class="cl" data-acc="${id}" aria-pressed="${wear===id}" ${ok?"":"disabled"}><svg viewBox="-42 -52 84 92" aria-hidden="true"><use href="#yhead"/><use href="#acc-${id}"/></svg><span>${esc(x.acc[id])}</span>${ok?"":`<small>${esc(kind==="p"?x.needP(need):x.need(need))}</small>`}</button>`}).join("");
   // mood
   const d=today(),daily=TASKS.map(k=>occ(k,d)).filter(o=>o.e===1),feed=occ("feed",d);
   const hr=new Date().getHours(),rh=parseInt((S.remind||"08:00").slice(0,2),10);
@@ -1076,7 +1116,7 @@ function startDb(code,d){
   watchMonth();
   db.collection("photos").orderBy("at").onSnapshot(snap=>{
     ups=snap.docs.filter(d=>d.exists).map(d=>{const v=d.data(),src=typeof v.src==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v.src)?v.src:null;return src?{doc:d.id,src,by:String(v.by||"")}:null}).filter(Boolean);
-    renderAlbum();setPhotos();
+    renderAlbum();setPhotos();renderFun();
   },()=>{});
   db.collection("log").where("s",">=",add(today(),-200)).onSnapshot(snap=>{
     const m={};snap.docs.forEach(s=>{if(s.exists)m[s.id]=s.data()});log=m;
@@ -1099,7 +1139,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231109"></script>
-<script type="module" src="firebase-init.js?v=202612231109"></script>
+<script src="config.js?v=202612231120"></script>
+<script type="module" src="firebase-init.js?v=202612231120"></script>
 </body>
 </html>
