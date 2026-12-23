@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="2026122312042";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="2026122312063";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -746,7 +746,7 @@ function renderBanners(){try{renderFun()}catch(e){}
   const x=t(),out=[],d=today();
   if(dbState==="setup")out.push(["warn",x.setupNote]);else if(dbState==="none")out.push(["warn",x.noDb]);else if(dbState==="slow")out.push(["warn",x.slow]);
   if(dbState==="ok"&&!canWrite)out.push(["",x.readOnly]);
-  if(dbState==="ok"&&(!hasSettings||S.people.some(isSample)))out.push(["",x.setup]);
+  // sample-names note removed at wiwi's request
   if(dbState==="ok"){
     const os=TASKS.map(k=>occ(k,d)),daily=os.filter(o=>o.e===1);
     if(os.filter(o=>o.end===d).every(isDone)&&daily.every(isDone))out.push(["ok",x.allDone(cat())]);
@@ -1195,7 +1195,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=2026122312042"></script>
-<script type="module" src="firebase-init.js?v=2026122312042"></script>
+<script src="config.js?v=2026122312063"></script>
+<script type="module" src="firebase-init.js?v=2026122312063"></script>
 </body>
 </html>
