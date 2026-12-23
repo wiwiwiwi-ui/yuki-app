@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231126";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231128";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuki's rota</title>
-<meta name="theme-color" content="#f6dcc9">
+<meta name="theme-color" content="#fff6f4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -20,13 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&family=Caveat:wght@600&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff3ea,#241a17);--dot:light-dark(#f8dccb,#33251f);--ink:light-dark(#5a3a32,#fbeee6);--mute:light-dark(#9a7468,#cfb3a8);
---pink:light-dark(#f2aaa2,#f4a39c);--pinkS:light-dark(#ffe0dc,#3d2522);--lilac:light-dark(#ffe7e4,#3a2424);--lilacD:light-dark(#efa3a3,#ff9aa2);
---mint:light-dark(#ffeedd,#3a2a1c);--mintD:light-dark(#f5b582,#ffb072);--peach:light-dark(#ffe4d6,#3b2620);--peachD:light-dark(#f1a98f,#ff9c7e);
---sky:light-dark(#fff0d6,#3a2f1e);--card:light-dark(#fffaf6,#2e221e);--line:light-dark(#f8d9cb,#47332c);
---warn:light-dark(#c94f4f,#ff9c94);--paper:#fffaf3}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fff6f4;--dot:#fbe3e6;--ink:#5b4038;--mute:#9b7f86;
+--pink:#f7b8c4;--pinkS:#ffe6ec;--lilac:#ece4fb;--lilacD:#c9b8f0;
+--mint:#e2f5ea;--mintD:#a8dcbf;--peach:#fff3cf;--peachD:#f9dc8a;
+--sky:#e6f1fb;--card:#fffdfb;--line:#f3dbe1;
+--warn:#c4566b;--paper:#fffdf8;--o:#6b4a40}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-tap-highlight-color:transparent}
 body{margin:0;color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;
@@ -54,9 +53,9 @@ header{padding:16px 0 6px}
 .pol.front{transform:rotate(3deg);z-index:2}
 .pol.back{position:absolute;inset:4px 18px 30px -8px;width:auto;transform:rotate(-7deg);z-index:1;padding:8px}
 .pol.back img{height:100%;aspect-ratio:auto}
-.tape{position:absolute;width:74px;height:22px;background:rgba(255,170,150,.62);top:-9px;left:50%;transform:translateX(-50%) rotate(-4deg);z-index:3;border-radius:2px;
+.tape{position:absolute;width:74px;height:22px;background:rgba(247,184,196,.7);top:-9px;left:50%;transform:translateX(-50%) rotate(-4deg);z-index:3;border-radius:2px;
 background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
-.tape.b{background-color:rgba(255,205,140,.7)}.tape.m{background-color:rgba(240,150,160,.65)}
+.tape.b{background-color:rgba(201,184,240,.7)}.tape.m{background-color:rgba(168,220,191,.75)}
 .stk{position:absolute;z-index:4;pointer-events:none}
 .stk.s1{top:-4px;right:-2px;width:34px}.stk.s2{bottom:12px;left:-6px;width:28px}
 .me{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -185,11 +184,11 @@ select{width:100%;padding:10px 14px;border-radius:16px;border:2px solid var(--li
 .phdel{position:absolute;top:4px;right:4px;background:rgba(255,250,243,.92);color:#c94f4f;min-height:36px;min-width:36px;padding:0 8px;font-weight:700;font-size:14px}
 .scene{margin-top:12px;border-radius:30px;overflow:hidden;position:relative;height:clamp(140px,34vw,200px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),0 8px 0 -2px rgba(170,100,70,.12)}
 .scene svg{width:100%;height:100%;display:block}
-html{--wall:light-dark(#f6dcc9,#3a2a24);--wood:light-dark(#e2bb9c,#8a5c40);--curt:light-dark(#efb3a6,#7d4c4a);
---s1:#bfe0f0;--s2:#fdf0dc;--orb:#fff6c8;--hill:#d9b59c;--hill2:#c99f86;--stars:0;--glow:.35}
-html.tod-m{--s1:#ffcfae;--s2:#ffeedd;--orb:#fff1b0;--hill:#e7b9a0;--hill2:#d8a58c;--stars:0;--glow:.4}
-html.tod-e{--s1:#f09a7c;--s2:#ffd2a8;--orb:#ffe3a0;--hill:#b97f6c;--hill2:#a06a5b;--stars:.35;--glow:1}
-html.tod-n{--s1:#2f3557;--s2:#5d5579;--orb:#fff3c4;--hill:#3c3a55;--hill2:#302f47;--stars:1;--glow:1}
+html{--wall:#fde8ec;--wood:#ead1c0;--curt:#d9c9f3;
+--s1:#cfe6f7;--s2:#fff6ec;--orb:#fff6c8;--hill:#cfe8d6;--hill2:#b9dcc6;--stars:0;--glow:.35}
+html.tod-m{--s1:#ffd9df;--s2:#fff4e8;--orb:#fff3b8;--hill:#cfe8d6;--hill2:#b9dcc6;--stars:0;--glow:.4}
+html.tod-e{--s1:#f6b6c6;--s2:#ffe3d2;--orb:#fff0b8;--hill:#e6b9c6;--hill2:#d9a6b8;--stars:.35;--glow:1}
+html.tod-n{--s1:#a99bd6;--s2:#d8cdf0;--orb:#fff6d6;--hill:#b9aedb;--hill2:#a79bcf;--stars:1;--glow:1}
 .scene .sky1{stop-color:var(--s1)}.scene .sky2{stop-color:var(--s2)}
 .scene .orb{fill:var(--orb)}.scene .hill{fill:var(--hill)}.scene .hill2{fill:var(--hill2)}
 .scene .star{opacity:var(--stars);animation:tw 3s ease-in-out infinite}
@@ -211,7 +210,7 @@ html.tod-n{--s1:#2f3557;--s2:#5d5579;--orb:#fff3c4;--hill:#3c3a55;--hill2:#302f4
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:90;background:var(--paper);color:#5a3a32;border:2px solid var(--pink);border-radius:20px;padding:10px 16px;box-shadow:0 10px 30px rgba(90,40,30,.25);max-width:92vw;font-weight:700}
 .toast[hidden]{display:none}.toast b{display:block;font:700 20px Gaegu,sans-serif}
 /* hand-drawn look */
-:root{--o:light-dark(#5a3a32,#ead6c9);--wob:255px 18px 225px 18px/18px 225px 18px 255px;--wob2:18px 225px 18px 255px/255px 18px 225px 18px}
+:root{--o:#6b4a40;--wob:255px 18px 225px 18px/18px 225px 18px 255px;--wob2:18px 225px 18px 255px/255px 18px 225px 18px}
 .task,.day,.hcard,.xbox,.xform,.person,details,.banner,.mcard,.xsum div,.owe li,.frow,.spot2,.scene{border:2.5px solid var(--o)!important;border-radius:var(--wob)!important}
 .day:nth-child(2n),.person:nth-child(2n),.task:nth-child(2n){border-radius:var(--wob2)!important}
 .task::before{display:none}
@@ -238,7 +237,7 @@ input,select{border:2.5px solid var(--o)!important;border-radius:var(--wob2)!imp
 }
 /* cozy floor strip where little Yuki rests, so he never sits on text */
 .floor{position:fixed;left:0;right:0;bottom:0;height:var(--fh,74px);z-index:57;pointer-events:none;
- background:light-dark(#f3d2bf,#3a2a24);border-top:2.5px solid var(--o);border-radius:22px 18px 0 0/8px 10px 0 0;box-shadow:0 -4px 14px rgba(90,58,50,.10)}
+ background:#f7dfe5 radial-gradient(#fff 2px,transparent 2.5px) 0 0/16px 16px;border-top:2.5px solid var(--o);border-radius:22px 18px 0 0/8px 10px 0 0;box-shadow:0 -4px 14px rgba(90,58,50,.10)}
 
 main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .yuki .pout,.yuki .happy,.yuki .crumbs{display:none}
@@ -280,23 +279,23 @@ html.s-snow .scene .snowcap,html.s-snow .scene .sillsnow,html.s-halloween .scene
 .quick svg{width:24px;height:22px}
 .moodline{margin:6px 0 0;font-size:22px;color:var(--mute);min-height:1em}
 /* handmade scrapbook pass */
-body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg)!important;background-size:160px 160px,auto!important}
+body{background:radial-gradient(#fbe1e6 1.8px,transparent 2.2px) 0 0/22px 22px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg)!important;background-size:22px 22px,160px 160px,auto!important}
 main section{position:relative;padding-top:26px}
 main section::before{content:"";display:block;height:12px;margin:0 auto 22px;width:min(70%,420px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M2 6q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0' fill='none' stroke='%23d9a896' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/120px 12px;opacity:.8}
 .sh{position:relative}
 .sh h2{position:relative;display:inline-block;padding:0 10px;transform:rotate(-1.4deg)}
 .sh h2::after{content:"";position:absolute;left:-6px;right:-6px;bottom:2px;height:14px;z-index:-1;border-radius:2px;opacity:.75;
-  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),light-dark(#ffc9bd,#6a3e3a)}
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),#ffd3dc}
 main section:nth-of-type(2n) .sh h2{transform:rotate(1.1deg)}
-main section:nth-of-type(2n) .sh h2::after{background-color:light-dark(#ffe0a8,#5e4a2c)}
-main section:nth-of-type(3n) .sh h2::after{background-color:light-dark(#d9ecd5,#2f4a3a)}
+main section:nth-of-type(2n) .sh h2::after{background-color:#fff0b8}
+main section:nth-of-type(3n) .sh h2::after{background-color:#d9f0e1}
 .sh>svg{transform:rotate(-8deg)}
 .task{position:relative}
 .task:nth-child(1){transform:rotate(-.7deg)}.task:nth-child(2){transform:rotate(.6deg)}.task:nth-child(3){transform:rotate(-.4deg)}
 .task::after{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);border-radius:2px;
-  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),rgba(255,190,170,.75)}
-.task:nth-child(2)::after{background-color:rgba(255,220,150,.8);transform:translateX(-50%) rotate(4deg)}
-.task:nth-child(3)::after{background-color:rgba(190,225,185,.8)}
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),rgba(247,184,196,.75)}
+.task:nth-child(2)::after{background-color:rgba(249,220,138,.8);transform:translateX(-50%) rotate(4deg)}
+.task:nth-child(3)::after{background-color:rgba(168,220,191,.8)}
 .person,.hcard,.xbox,.xform{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")!important;background-size:160px!important}
 .doodle{position:absolute;width:28px;height:28px;pointer-events:none;opacity:.9}
 .d1{right:6px;top:22px;transform:rotate(14deg)}.d2{left:-4px;top:30px;transform:rotate(-12deg)}
@@ -397,7 +396,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
         <rect x="206" y="98" width="14" height="12" rx="3" fill="#f3e3d3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M220 101q6 0 6 4t-6 4" fill="none" stroke="#f3e3d3" stroke-width="2.4"/>
         <path class="steam" d="M211 94q-3-4 0-8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
         <path class="steam" d="M216 94q3-4 0-8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-        <ellipse cx="60" cy="132" rx="38" ry="10" fill="#e9a49a" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="128" rx="32" ry="8" fill="#f2b8ad"/>
+        <ellipse cx="60" cy="132" rx="38" ry="10" fill="#f4bccb" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="128" rx="32" ry="8" fill="#f9d3dc"/>
         <g class="yarn"><circle cx="305" cy="128" r="10" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M297 124q8 4 16 0M296 130q9 4 18 0M301 120q4 8 2 17" fill="none" stroke="#f9cdc6" stroke-width="1.4"/></g>
         <path d="M315 131q14 4 26-2" fill="none" stroke="#f0a3a0" stroke-width="1.4"/>
         <g opacity=".55"><path d="M30 60h40v30H30z" fill="#fff8ef"/><path d="M34 64h32v22H34z" fill="#e7c3ad"/><circle cx="50" cy="74" r="6" fill="#8a93a6"/><path d="M45 70l2-6 3 4zM55 70l-2-6-3 4z" fill="#5c6578"/></g>
@@ -566,7 +565,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 <div class="floordeco sunny" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#f7d774" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M9 9l3 3M28 28l3 3M31 9l-3 3M9 31l3-3" stroke="#5a3a32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div class="floor" aria-hidden="true"></div>
 <div class="bowl" id="bowl" aria-hidden="true"><svg viewBox="0 0 60 30"><path d="M4 12h52c-2 10-12 16-26 16S6 22 4 12z" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12q4-7 9-1q4-6 9 0q4-6 9 0q4-6 9 1" fill="#c98f61" stroke="#5a3a32" stroke-width="2" class="kib"/><text x="30" y="24" text-anchor="middle" font-size="8" font-family="Gaegu" fill="#5a3a32">YUKI</text></svg></div>
-<div class="bed" id="bed" aria-hidden="true"><svg viewBox="0 0 100 44"><ellipse cx="50" cy="32" rx="47" ry="11" fill="#e9a49a" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 30C4 14 22 8 50 8s46 6 44 22c-10 6-78 6-88 0z" fill="#f2b8ad" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="26" rx="36" ry="9" fill="#f9d6cb" stroke="#5a3a32" stroke-width="2"/><path d="M20 16q4-3 8 0M70 14q4-3 8 0" fill="none" stroke="#fffaf3" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="bed" id="bed" aria-hidden="true"><svg viewBox="0 0 100 44"><ellipse cx="50" cy="32" rx="47" ry="11" fill="#f4bccb" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 30C4 14 22 8 50 8s46 6 44 22c-10 6-78 6-88 0z" fill="#f9d3dc" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="26" rx="36" ry="9" fill="#f9d6cb" stroke="#5a3a32" stroke-width="2"/><path d="M20 16q4-3 8 0M70 14q4-3 8 0" fill="none" stroke="#fffaf3" stroke-width="2" stroke-linecap="round"/></svg></div>
 <button class="yarn" id="yarn" type="button" aria-label="Yarn ball"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5"/><path d="M8 14q12 6 24 0M7 22q13 6 26 0M14 7q8 12 4 26" fill="none" stroke="#f9cdc6" stroke-width="2"/></svg></span></button>
 <div class="yshadow" id="yshadow"></div>
 <div class="yuki" id="yuki" role="button" aria-label="Yuki" tabindex="0" data-pose="sit">
@@ -607,7 +606,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <rect class="leg lB" x="63" y="66" width="9" height="19" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
 <use class="accU" href="#acc-none" transform="translate(77 45) scale(.68)"/></g></svg>
 <svg class="pose p-loaf" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob3)">
-  <ellipse class="bed" cx="50" cy="85" rx="44" ry="12" fill="#f2b8ad" stroke="#5a3a32" stroke-width="3.5"/><ellipse class="bed" cx="50" cy="82" rx="35" ry="7.5" fill="#f9d6cb"/>
+  <ellipse class="bed" cx="50" cy="85" rx="44" ry="12" fill="#f9d3dc" stroke="#5a3a32" stroke-width="3.5"/><ellipse class="bed" cx="50" cy="82" rx="35" ry="7.5" fill="#f9d6cb"/>
   <path d="M17 82c0-18 14-28 33-28s33 10 33 28z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
   <g><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#7a8497" stroke-width="5" stroke-linecap="round"/></g>
   <ellipse cx="41" cy="77" rx="6.5" ry="4" fill="#8d96a8" stroke="#5a3a32" stroke-width="2.6"/><ellipse cx="59" cy="77" rx="6.5" ry="4" fill="#8d96a8" stroke="#5a3a32" stroke-width="2.6"/>
@@ -874,7 +873,7 @@ function renderAll(){renderFun();staticText();renderHero();renderBanners();rende
       if(kind==="fly"){f.x+=Math.cos(f.a*3)*.4*mv;f.y+=Math.sin(f.a*2)*.3*mv;f.ph+=.04*mv;const al=.35+.45*(.5+.5*Math.sin(f.ph));
         g.beginPath();g.arc(f.x,f.y,f.r*3.2,0,6.283);g.fillStyle=`rgba(255,225,140,${al*.25})`;g.fill();g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,236,170,${al})`;g.fill();continue}
       f.y+=f.v*mv;f.x+=Math.sin(f.a)*(kind==="snow"?.35:.8)*mv;if(f.y>h+10){Object.assign(f,mk(false))}if(f.x<-10)f.x=w+8;if(f.x>w+10)f.x=-8;
-      if(kind==="snow"){g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,252,246,${f.o})`;g.fill();g.lineWidth=.7;g.strokeStyle="rgba(150,175,200,.55)";g.stroke();continue}
+      if(kind==="snow"){g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,252,246,${f.o})`;g.fill();g.lineWidth=1;g.strokeStyle="rgba(140,160,200,.85)";g.stroke();continue}
       g.save();g.translate(f.x,f.y);g.rotate(f.rot);g.beginPath();
       if(kind==="leaf"){g.moveTo(0,-f.r);g.quadraticCurveTo(f.r*.9,0,0,f.r);g.quadraticCurveTo(-f.r*.9,0,0,-f.r)}else{g.ellipse(0,0,f.r,f.r*.6,0,0,6.283)}
       g.fillStyle=f.col;g.globalAlpha=.85;g.fill();g.globalAlpha=1;g.lineWidth=1.1;g.strokeStyle="rgba(90,58,50,.55)";g.stroke();
@@ -1184,7 +1183,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231126"></script>
-<script type="module" src="firebase-init.js?v=202612231126"></script>
+<script src="config.js?v=202612231128"></script>
+<script type="module" src="firebase-init.js?v=202612231128"></script>
 </body>
 </html>
