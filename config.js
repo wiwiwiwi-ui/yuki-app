@@ -10,5 +10,5 @@ self.YUKI_CONFIG = {
     appId: "1:879410625277:web:38c3b43e3897f96a679c94"
   },
   // Web Push certificate (Firebase console > Project settings > Cloud Messaging > Web Push certificates)
-  vapidKey: ""
+  vapidKey: "BEdeAAXVVVLRDjg39jKr9pEcV7vOpQ_fwKfbDu-IIRZLt8mC_8Oio12L4jMbCC79L6FKXKSv4gYWXg0mMj8cMKU"
 };
