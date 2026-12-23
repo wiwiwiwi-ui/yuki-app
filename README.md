@@ -13,3 +13,6 @@ A cozy little web app for sharing Yuki's care: whose turn it is to feed her, sco
 4. Turn on GitHub Pages for the `main` branch.
 
 To test notifications: Actions > Yuki reminders > Run workflow > tick "Send a test notification".
+
+## Publishing an update
+Change the version number in `version.json` and the matching `V=` / `?v=` values in `index.html` and `firebase-messaging-sw.js`, so phones load the new version right away.

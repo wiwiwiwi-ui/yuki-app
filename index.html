@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Picks up new versions of Yuki's rota right away, even from the home-screen app.
+(function(){var V="202612231053";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+ if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
+ chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuki's rota</title>
 <meta name="theme-color" content="#f6dcc9">
@@ -976,7 +982,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js"></script>
-<script type="module" src="firebase-init.js"></script>
+<script src="config.js?v=202612231053"></script>
+<script type="module" src="firebase-init.js?v=202612231053"></script>
 </body>
 </html>
