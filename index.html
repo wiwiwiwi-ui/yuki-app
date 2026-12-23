@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231101";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231109";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -239,7 +239,7 @@ input,select{border:2.5px solid var(--o)!important;border-radius:var(--wob2)!imp
 /* cozy floor strip where little Yuki rests, so she never sits on text */
 .floor{position:fixed;left:0;right:0;bottom:0;height:var(--fh,74px);z-index:57;pointer-events:none;
  background:light-dark(#f3d2bf,#3a2a24);border-top:2.5px solid var(--o);border-radius:22px 18px 0 0/8px 10px 0 0;box-shadow:0 -4px 14px rgba(90,58,50,.10)}
-.floor::after{content:"";position:absolute;left:8%;right:58%;top:22px;height:26px;border-radius:50%;background:light-dark(#f6b9ae,#5a3a3a);border:2.5px solid var(--o)}
+
 main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .yuki .pout,.yuki .happy,.yuki .crumbs{display:none}
 .yuki.mood-pout .pout,.yuki.mood-happy .happy{display:inline}
@@ -258,6 +258,7 @@ main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .yarn.fly span{animation:arc var(--yd,.8s) ease-in-out}
 @keyframes arc{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-110px) rotate(200deg)}100%{transform:translateY(0) rotate(420deg)}}
 .stars{margin-left:auto;font:700 20px Gaegu,sans-serif;background:var(--card);border:2.5px solid var(--o);border-radius:var(--wob);padding:2px 12px}
+.closet.flash{animation:flash 1.5s}@keyframes flash{30%,70%{transform:scale(1.03)}}
 .closet{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
 .cl{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2.5px solid var(--o);border-radius:var(--wob);padding:8px 6px;min-height:120px;box-shadow:0 3px 0 var(--o);font-weight:700;font-size:14px;color:var(--ink)}
 .cl:nth-child(2n){border-radius:var(--wob2)}
@@ -268,9 +269,18 @@ main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .scene .season{display:none}
 html.s-halloween .scene .pumpkin,html.s-xmas .scene .wreath,html.s-bday .scene .cake{display:inline}
 .scene .flake{display:none}html.s-snow .scene .flake{display:inline}
+.bed{position:fixed;left:74px;bottom:2px;width:84px;z-index:58;pointer-events:none}
+.bed svg{display:block;width:100%;height:100%}
+
+.yuki.onbed .p-loaf .bed{display:none}
+@media(min-width:601px){.bed{left:84px;width:100px}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick .btn{gap:6px;padding:6px 14px}
+.quick svg{width:24px;height:22px}
+.moodline{margin:6px 0 0;font-size:22px;color:var(--mute);min-height:1em}
 footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 /* Yuki */
-.yuki{position:fixed;left:0;top:0;width:96px;height:96px;z-index:60;cursor:grab;transition:transform var(--dur,0s) var(--ease,linear);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
+.yuki{position:fixed;left:0;top:auto;bottom:8px;width:96px;height:96px;z-index:60;cursor:grab;transition:transform var(--dur,0s) var(--ease,linear);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
 .yuki[data-pose=dangle]{cursor:grabbing}
 .yuki .flip{width:100%;height:100%;transition:transform .15s}
 .yuki .flip.left{transform:scaleX(-1)}
@@ -293,7 +303,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 .yuki.land .flip{animation:land .4s ease-out}
 .yuki.stretch .p-sit{animation:stretch 1.4s ease-in-out}
 .yuki.wiggle .p-sit{animation:wiggle .7s ease-in-out}
-.yshadow{position:fixed;left:0;top:0;width:60px;height:12px;border-radius:50%;background:rgba(90,58,50,.18);z-index:59;pointer-events:none;transition:transform var(--dur,0s) var(--ease,linear)}
+.yshadow{position:fixed;left:0;top:auto;bottom:3px;width:60px;height:12px;border-radius:50%;background:rgba(90,58,50,.18);z-index:59;pointer-events:none;transition:transform var(--dur,0s) var(--ease,linear)}
 .bubble{position:absolute;bottom:92%;left:50%;transform:translateX(-50%) scale(0);background:var(--paper);color:#5a3a32;font:700 20px Gaegu,sans-serif;padding:2px 12px;border-radius:16px 14px 18px 12px;border:2.5px solid #5a3a32;white-space:nowrap;transition:transform .2s}
 .bubble.on{transform:translateX(-50%) scale(1)}
 .zz{position:absolute;right:-4px;top:-6px;font:700 20px Gaegu,sans-serif;color:#5a3a32;animation:zz 2s ease-in-out infinite}
@@ -365,6 +375,8 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
         <span class="date" id="date">&nbsp;</span>
         <h1 class="turn" id="turn">&nbsp;</h1>
         <div class="catline hand" id="catline">&nbsp;</div>
+        <p class="moodline hand" id="moodline"></p>
+        <div class="quick"><button type="button" class="btn" id="qCloset"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M20 9a4 4 0 1 1 4-4" fill="none" stroke="#5a3a32" stroke-width="2.4" stroke-linecap="round"/><path d="M20 9 4 22q-2 3 2 3h28q4 0 2-3z" fill="#f2aaa2" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="qClosetT">Closet</span> <b id="qStars">★ 0</b></button><button type="button" class="btn alt" id="qAlbum"><span id="qAlbumT">Album</span></button></div>
       </div>
       <div class="stack">
         <div class="pol back" aria-hidden="true"><span class="tape b"></span><span class="ph"><img id="photoB" alt=""></span></div>
@@ -406,14 +418,14 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </section>
 
   <section>
-    <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1.5A6.5 6.5 0 0 1 29 11c0 9-13 17-13 17z" fill="#f0a3a0"/></svg><h2 id="albT">L'album</h2></div>
+    <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1.5A6.5 6.5 0 0 1 29 11c0 9-13 17-13 17z" fill="#f0a3a0"/></svg><h2 id="albT" tabindex="-1">L'album</h2></div>
     <label class="btn phadd" id="phAdd" hidden><span id="phAddT">+ Ajouter des photos</span><input type="file" id="phFile" accept="image/*" multiple hidden></label>
     <p class="msg" id="phMsg" role="status"></p>
     <div class="album" id="album"></div>
   </section>
 
   <section>
-    <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8 8.4.8-6.4 5.6 2 8.4L16 21.4 8.4 25.8l2-8.4L4 11.8l8.4-.8z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2" stroke-linejoin="round"/></svg><h2 id="closT">Yuki's closet</h2><span class="stars" id="stars">★ 0</span></div>
+    <div class="sh" id="closetSec"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8 8.4.8-6.4 5.6 2 8.4L16 21.4 8.4 25.8l2-8.4L4 11.8l8.4-.8z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2" stroke-linejoin="round"/></svg><h2 id="closT">Yuki's closet</h2><span class="stars" id="stars">★ 0</span></div>
     <p class="note" id="closP" style="margin-bottom:12px"></p>
     <div class="closet" id="closet"></div>
   </section>
@@ -498,6 +510,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 </defs></svg>
 <div class="floor" aria-hidden="true"></div>
 <div class="bowl" id="bowl" aria-hidden="true"><svg viewBox="0 0 60 30"><path d="M4 12h52c-2 10-12 16-26 16S6 22 4 12z" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12q4-7 9-1q4-6 9 0q4-6 9 0q4-6 9 1" fill="#c98f61" stroke="#5a3a32" stroke-width="2" class="kib"/><text x="30" y="24" text-anchor="middle" font-size="8" font-family="Gaegu" fill="#5a3a32">YUKI</text></svg></div>
+<div class="bed" id="bed" aria-hidden="true"><svg viewBox="0 0 100 44"><ellipse cx="50" cy="32" rx="47" ry="11" fill="#e9a49a" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 30C4 14 22 8 50 8s46 6 44 22c-10 6-78 6-88 0z" fill="#f2b8ad" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="26" rx="36" ry="9" fill="#f9d6cb" stroke="#5a3a32" stroke-width="2"/><path d="M20 16q4-3 8 0M70 14q4-3 8 0" fill="none" stroke="#fffaf3" stroke-width="2" stroke-linecap="round"/></svg></div>
 <button class="yarn" id="yarn" type="button" aria-label="Yarn ball"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5"/><path d="M8 14q12 6 24 0M7 22q13 6 26 0M14 7q8 12 4 26" fill="none" stroke="#f9cdc6" stroke-width="2"/></svg></span></button>
 <div class="yshadow" id="yshadow"></div>
 <div class="yuki" id="yuki" role="button" aria-label="Yuki" tabindex="0" data-pose="sit">
@@ -569,7 +582,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 {
 const TASKS=["feed","litter","change"];
 const T={
-fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,closP:"Chaque tâche cochée donne une étoile à tout le monde. Les étoiles débloquent des tenues, et celle que tu choisis s'affiche sur Yuki pour toute la maison.",
+fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,qCloset:"Placard",qAlbum:"Album",mHappy:c=>`${c} est contente, tout est fait ♡`,mPout:c=>`${c} attend son repas…`,mOk:c=>`${c} se repose`,closP:"Chaque tâche cochée donne une étoile à tout le monde. Les étoiles débloquent des tenues, et celle que tu choisis s'affiche sur Yuki pour toute la maison.",
 acc:{none:"Rien",bow:"Nœud",scarf:"Foulard",glasses:"Lunettes",beret:"Béret",flowers:"Fleurs",santa:"Bonnet de Noël"},need:n=>`★ ${n} pour débloquer`,
 lBday:c=>`Anniversaire de ${c}`,nom:"Miam miam…",hungry:"J'ai faim…",yay:"♡ ♡ ♡",gotIt:"Attrapé !",purr:"Rrrrr…",bday:c=>`Joyeux anniversaire ${c} !`,yarn:"Pelote",home:"Bienvenue chez Yuki",homeP:"Écris le code de la maison qu'on t'a envoyé, ou crée une nouvelle maison pour Yuki.",homeCode:"Code de la maison",join:"Rejoindre",newHome:"Créer une maison pour Yuki",badCode:"Ce code n'a pas marché. Vérifie-le et réessaie.",
 setupNote:"L'appli n'est pas encore reliée à sa base de données. Termine d'abord les étapes Firebase.",
@@ -601,7 +614,7 @@ setup:"Certains noms sont des exemples. Ouvre Réglages tout en bas pour mettre 
 readOnly:"Tu peux voir la page mais pas cocher. Demande à la personne qui l'a créée de t'ajouter comme Éditeur dans Partager.",
 noDb:"Connecte-toi à Claude pour voir et cocher les tâches.",slow:"Impossible de joindre les données pour l'instant. Vérifie ta connexion.",
 err:"Ça n'a pas marché. Réessaie.",foot:"Les coches sont partagées en direct. Par défaut : ramasser la litière chaque jour et grand ménage chaque semaine, comme le conseillent Purina et Chewy."},
-en:{app:"Yuki's rota",closT:c=>`${c}'s closet`,closP:"Every checked-off task gives everyone a star. Stars unlock new outfits, and the one you pick shows on Yuki for the whole home.",
+en:{app:"Yuki's rota",closT:c=>`${c}'s closet`,qCloset:"Closet",qAlbum:"Album",mHappy:c=>`${c} is happy, everything's done ♡`,mPout:c=>`${c} is waiting for her food…`,mOk:c=>`${c} is relaxing`,closP:"Every checked-off task gives everyone a star. Stars unlock new outfits, and the one you pick shows on Yuki for the whole home.",
 acc:{none:"Nothing",bow:"Bow",scarf:"Scarf",glasses:"Glasses",beret:"Beret",flowers:"Flowers",santa:"Santa hat"},need:n=>`★ ${n} to unlock`,
 lBday:c=>`${c}'s birthday`,nom:"Nom nom…",hungry:"Hungry…",yay:"♡ ♡ ♡",gotIt:"Got it!",purr:"Purrrr…",bday:c=>`Happy birthday ${c}!`,yarn:"Yarn ball",home:"Welcome to Yuki's rota",homeP:"Type the home code your sibling shared, or start a new home for Yuki.",homeCode:"Home code",join:"Join",newHome:"Start a new home for Yuki",badCode:"That code didn't work. Check it and try again.",
 setupNote:"This app isn't connected to its database yet. Finish the Firebase steps first.",
@@ -679,7 +692,7 @@ function staticText(){
   for(const k of["lAmt","lDate","lWhat","lBy","whoT","whoP","whoL","whoSave","whoSkip"])$(k).textContent=x[k];
   $("expT").textContent=x.exp;
   for(const k of["homeP","homeL:homeCode","joinBtn:join","newHomeBtn:newHome","notifT:notif","notifP","calT:calBackup","invT:inv","invP","copyBtn:copy"]){const [id,key]=k.split(":");$(id).textContent=x[key||id]}
-  $("homeT").textContent=x.home;$("closP").textContent=x.closP;$("yarn").setAttribute("aria-label",x.yarn);$("phAddT").textContent=x.addPh;$("xAdd").textContent=x.xAdd;$("xWhat").placeholder=x.whatPh;$("xAmt").placeholder=lang==="fr"?"0,00":"0.00";
+  $("homeT").textContent=x.home;$("closP").textContent=x.closP;$("qClosetT").textContent=x.qCloset;$("qAlbumT").textContent=x.qAlbum;$("yarn").setAttribute("aria-label",x.yarn);$("phAddT").textContent=x.addPh;$("xAdd").textContent=x.xAdd;$("xWhat").placeholder=x.whatPh;$("xAmt").placeholder=lang==="fr"?"0,00":"0.00";
 }
 function updTod(){const hr=new Date().getHours(),tod=hr<5||hr>=21?0:hr<11?1:hr<17?2:3,h=document.documentElement;
   if(!h.classList.contains(["tod-n","tod-m","tod-d","tod-e"][tod])){h.classList.remove("tod-m","tod-d","tod-e","tod-n");h.classList.add(["tod-n","tod-m","tod-d","tod-e"][tod])}
@@ -796,7 +809,7 @@ function seasonCls(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),md=Strin
   return {snow:m>=11||m<=3,halloween:m===10&&dd>=18,xmas:m===12&&dd<=27,bday:!!S.bday&&S.bday===md}}
 function renderFun(){
   const h=document.documentElement,sc=seasonCls();for(const k in sc)h.classList.toggle("s-"+k,sc[k]);
-  const st=stars(),x=t();$("stars").textContent="★ "+st;
+  const st=stars(),x=t();$("stars").textContent="★ "+st;$("qStars").textContent="★ "+st;
   let w=wear;if(!ACC.some(a=>a[0]===w&&st>=a[1]))w="none";if(w==="none"&&sc.bday)w="party";
   document.querySelectorAll(".accU").forEach(u=>u.setAttribute("href","#acc-"+w));
   $("closet").innerHTML=ACC.map(([id,need])=>{const ok=st>=need;return `<button type="button" class="cl" data-acc="${id}" aria-pressed="${wear===id}" ${ok?"":"disabled"}><svg viewBox="-42 -52 84 92" aria-hidden="true"><use href="#yhead"/><use href="#acc-${id}"/></svg><span>${esc(x.acc[id])}</span>${ok?"":`<small>${esc(x.need(need))}</small>`}</button>`}).join("");
@@ -804,10 +817,13 @@ function renderFun(){
   const d=today(),daily=TASKS.map(k=>occ(k,d)).filter(o=>o.e===1),feed=occ("feed",d);
   const hr=new Date().getHours(),rh=parseInt((S.remind||"08:00").slice(0,2),10);
   const happy=daily.length>0&&daily.every(isDone),pout=!isDone(feed)&&hr>=rh+3;
+  $("moodline").textContent=happy?x.mHappy(cat()):pout?x.mPout(cat()):x.mOk(cat());
   const y=$("yuki");y.classList.toggle("mood-happy",happy);y.classList.toggle("mood-pout",pout&&!happy);
   $("bowl").classList.toggle("empty",!isDone(feed));
   if(lastFed===false&&isDone(feed))Y.eat();lastFed=isDone(feed);
 }
+$("qCloset").onclick=()=>{const c=$("closetSec");c.scrollIntoView?.({behavior:"smooth",block:"start"});$("closet").classList.add("flash");setTimeout(()=>$("closet").classList.remove("flash"),1600)};
+$("qAlbum").onclick=()=>{$("albT").scrollIntoView?.({behavior:"smooth",block:"start"})};
 $("closet").addEventListener("click",async e=>{const b=e.target.closest("[data-acc]");if(!b||b.disabled||!db)return;const id=b.dataset.acc;wear=id;renderFun();Y.react();
   try{await db.doc("app/yuki").set({wear:id,by:me!==null&&S.people[+me]?S.people[+me]:"",at:new Date().toISOString()})}catch(err){}});
 
@@ -886,12 +902,12 @@ $("whoSkip").onclick=()=>{whoSkipped=true;$("who").hidden=true};
 const Y=(()=>{
   const el=$("yuki"),flip=$("flip"),bub=$("bubble"),sh=$("yshadow"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W=innerWidth<600?70:90;const sizeY=()=>{W=innerWidth<600?70:90;el.style.width=el.style.height=W+"px";document.documentElement.style.setProperty("--fh",(W+6)+"px")};sizeY();
-  let x=innerWidth-70,y=0,busy=false,lastAct=Date.now(),walkT=null,bubT=null,drag=null;
-  const ground=()=>innerHeight-8;y=ground();
+  let x=Math.round(innerWidth*.55),y=0,busy=false,lastAct=Date.now(),walkT=null,bubT=null,drag=null;
+  const FL=document.querySelector(".floor");const ground=()=>{const r=FL.getBoundingClientRect();return (r.bottom||innerHeight)-8};y=ground();let onTree=false;
   const setPose=p=>{el.dataset.pose=p};
   const clampX=()=>{x=Math.min(Math.max(x,W/2+4),innerWidth-W/2-4)};
   function place(dur,ease){for(const n of[el,sh]){n.style.setProperty("--dur",(dur||0)+"s");n.style.setProperty("--ease",ease||"linear")}
-    el.style.transform=`translate(${x-W/2}px,${y-W}px)`;sh.style.transform=`translate(${x-30}px,${ground()-7}px) scale(${Math.max(.35,1-(ground()-y)/450)})`}
+    el.style.transform=`translate(${x-W/2}px,${-(ground()-y)}px)`;sh.style.transform=`translate(${x-30}px,0) scale(${Math.max(.35,1-(ground()-y)/450)})`}
   clampX();place(0);
   function cls(c,ms){el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)}
   function say(s){bub.textContent=s;bub.classList.add("on");clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove("on"),1600)}
@@ -899,10 +915,11 @@ const Y=(()=>{
   function hearts(n){for(let i=0;i<n;i++){const h=document.createElement("div");h.className="heart";h.innerHTML=HEART;
     h.style.left=(x-11+(Math.random()*40-20))+"px";h.style.top=(y-W+6)+"px";h.style.setProperty("--dx",(Math.random()*50-25)+"px");h.style.animationDelay=(i*120)+"ms";
     document.body.appendChild(h);setTimeout(()=>h.remove(),1600+i*120)}}
-  function wake(){lastAct=Date.now();if(el.dataset.pose==="loaf")setPose("sit")}
+  function wake(){lastAct=Date.now();el.classList.remove("onbed");if(el.dataset.pose==="loaf")setPose("sit")}
   function blink(){if(el.dataset.pose!=="sit")return;el.classList.add("blink");setTimeout(()=>el.classList.remove("blink"),160)}
   function walkTo(tx,auto,opt){
-    opt=opt||{};if(drag)return;if(!auto)wake();else if(el.dataset.pose==="loaf")return;
+    opt=opt||{};if(drag)return;if(!auto)wake();else if(el.dataset.pose==="loaf"||onTree)return;
+    if(onTree||y<ground()-2){onTree=false;y=ground();place(RM?0:.28,"cubic-bezier(.55,0,1,.45)");cls("land",420);busy=true;setTimeout(()=>{busy=false;walkTo(tx,auto,opt)},300);return}
     const ox=x;x=tx;clampX();const dist=Math.abs(x-ox);if(dist<10){if(opt.then)opt.then();else if(!auto)react();return}
     const dur=RM?0:Math.max(.35,dist/(opt.speed||140));flip.classList.toggle("left",x<ox);setPose("walk");busy=true;y=ground();place(dur);
     clearTimeout(walkT);walkT=setTimeout(()=>{busy=false;setPose("sit");if(opt.then){opt.then();return}flip.classList.remove("left");const r=Math.random();if(r<.3)cls("stretch",1400);else if(r<.55){cls("hop",560);hearts(1)}},dur*1000)}
@@ -935,7 +952,7 @@ const Y=(()=>{
   setInterval(()=>{if(!busy)blink()},3800);
   setInterval(()=>{
     if(busy||drag)return;const idle=Date.now()-lastAct;
-    if(idle>35000){if(el.dataset.pose!=="loaf")setPose("loaf");return}
+    if(idle>35000){if(el.dataset.pose!=="loaf"&&!busy){const b=$("bed").getBoundingClientRect();walkTo(b.left+b.width/2,false,{then:()=>{setPose("loaf");el.classList.add("onbed");lastAct=Date.now()-36000}})}return}
     if(el.dataset.pose==="loaf")return;
     const r=Math.random();
     if(r<.2)cls("wiggle",700);else if(r<.38)cls("stretch",1400);
@@ -1082,7 +1099,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231101"></script>
-<script type="module" src="firebase-init.js?v=202612231101"></script>
+<script src="config.js?v=202612231109"></script>
+<script type="module" src="firebase-init.js?v=202612231109"></script>
 </body>
 </html>
