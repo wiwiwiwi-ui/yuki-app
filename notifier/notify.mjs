@@ -1,4 +1,4 @@
-// Sends Yuki's turn reminders. Runs every hour on GitHub Actions and only sends at each home's reminder hour.
+// Sends Yuki's turn reminders. Started every 5 minutes by cron-job.org (plus GitHub's hourly backup); sends once a day, at each home's reminder time.
 import admin from "firebase-admin";
 
 let sa = {};
@@ -27,10 +27,10 @@ const dnum = s => { const [y, m, d] = s.split("-").map(Number); return Math.roun
 const fromNum = n => new Date(n * 864e5).toISOString().slice(0, 10);
 function localNow(tz) {
   let parts;
-  try { parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()); }
+  try { parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()); }
   catch (e) { return localNow("America/Toronto"); }
   const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
-  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour };
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour, minute: +p.minute };
 }
 
 async function send(tok, title, body) {
@@ -60,10 +60,10 @@ for (const h of homes) {
     for (const t of toks.docs) { const L = W[t.data().lang === "fr" ? "fr" : "en"]; if (await send(t, L.testT, L.testB)) sent++; }
     continue;
   }
-  const { date, hour } = localNow(S.tz || "America/Toronto");
-  const remindHour = parseInt(String(S.remind || "08:00").slice(0, 2), 10);
-  // Send at the reminder hour, or later the same day if GitHub ran the hourly check late or skipped one.
-  if (hour < remindHour) continue;
+  const { date, hour, minute } = localNow(S.tz || "America/Toronto");
+  const [rh, rm] = String(S.remind || "08:00").split(":").map(n => parseInt(n, 10) || 0);
+  // Send once the reminder time (hour and minutes) has passed, or later the same day if a check ran late.
+  if (hour * 60 + minute < rh * 60 + rm) continue;
   const metaRef = h.collection("app").doc("sent");
   const meta = (await metaRef.get()).data() || {};
   if (meta.date === date) continue;
