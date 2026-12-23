@@ -553,7 +553,7 @@ const BASE=["img/p3.jpg","img/p5.jpg","img/p4.jpg","img/p2.jpg","img/p6.jpg","im
 let ups=[],assets=null,pendPh=null,H=null,YDB=null;
 const PH=()=>BASE.concat(ups.map(u=>u.src));
 const isSample=n=>/^(Personne|Person|Place|Spot) \d+$/.test(String(n).trim());
-const DEF={cat:"Yuki",people:["Wiwi","Person 2","Person 3"],start:"2026-12-22",remind:"19:00",every:{feed:1,litter:1,change:7}};
+const DEF={cat:"Yuki",people:["Wiwi","Person 2","Person 3"],start:"2026-12-22",remind:"08:00",every:{feed:1,litter:1,change:7}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -672,7 +672,7 @@ function renderHist(){
 function nextFor(task,i){const o=occ(task,today());for(let k=o.k;k<o.k+N()+1;k++){const p=occK(task,k);if(p.who===i&&(dnum(p.end)>=dnum(today()))&&!(k===o.k&&isDone(o)))return p}return occK(task,o.k+N())}
 function stamp(d,hh,mm){return d.replace(/-/g,"")+"T"+hh+mm+"00"}
 function gcal(text,d,interval){
-  const [hh,mm]=(S.remind||"19:00").split(":"),e=parse(d);e.setHours(+hh,+mm+15);
+  const [hh,mm]=(S.remind||"08:00").split(":"),e=parse(d);e.setHours(+hh,+mm+15);
   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Toronto";
   const p=new URLSearchParams({action:"TEMPLATE",text,details:t().evtD,dates:stamp(d,hh,mm)+"/"+stamp(ymd(e),pad(e.getHours()),pad(e.getMinutes())),ctz:tz});
   if(interval>0)p.set("recur",`RRULE:FREQ=DAILY;INTERVAL=${interval}`);
@@ -690,7 +690,7 @@ function renderRem(){
 function renderForm(force){
   if(!force&&document.activeElement&&$("form").contains(document.activeElement))return;
   const x=t();if(force||formPeople===null)formPeople=[...S.people];
-  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fTime").value=S.remind||"19:00";
+  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fTime").value=S.remind||"08:00";
   drawPeople();
   $("freq").innerHTML=TASKS.map(k=>`<div class="frow"><b>${esc(x[k])}</b><span>${esc(x.every)}</span><input id="fE_${k}" type="number" min="1" max="90" inputmode="numeric" value="${ev(k)}" aria-label="${esc(x[k])}"><span>${esc(x.days)}</span></div>`).join("");
 }
@@ -877,7 +877,7 @@ $("form").addEventListener("submit",async e=>{
   readPeople();
   const people=formPeople.map((v,i)=>v.trim()||t().person(i+1)).slice(0,20);
   const every={};TASKS.forEach(k=>{const v=Math.round(+$("fE_"+k).value);every[k]=v>=1&&v<=90?v:DEF.every[k]});
-  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"19:00",every};
+  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every};
   $("saveBtn").disabled=true;$("saveMsg").textContent="";
   try{await db.doc("app/settings").set(v);$("saveMsg").textContent=t().saved;if(me!==null&&+me>=v.people.length){me=null}}catch(err){$("saveMsg").textContent=t().saveErr}
   $("saveBtn").disabled=false;
@@ -925,7 +925,7 @@ function startDb(code,d){
     if(s.exists){const v=s.data();hasSettings=true;
       const ppl=Array.isArray(v.people)&&v.people.length?v.people:DEF.people;
       const e=v.every&&typeof v.every==="object"?v.every:{};
-      S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"19:00",
+      S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"08:00",
         every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change}};}
     else if(!s.metadata.fromCache)hasSettings=false;
     if(!s.metadata.fromCache){dbState="ok";clearTimeout(timer)}

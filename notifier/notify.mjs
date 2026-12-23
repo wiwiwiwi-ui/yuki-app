@@ -59,8 +59,9 @@ for (const h of homes) {
     continue;
   }
   const { date, hour } = localNow(S.tz || "America/Toronto");
-  const remindHour = parseInt(String(S.remind || "19:00").slice(0, 2), 10);
-  if (hour !== remindHour) continue;
+  const remindHour = parseInt(String(S.remind || "08:00").slice(0, 2), 10);
+  // Send at the reminder hour, or later the same day if GitHub ran the hourly check late or skipped one.
+  if (hour < remindHour) continue;
   const metaRef = h.collection("app").doc("sent");
   const meta = (await metaRef.get()).data() || {};
   if (meta.date === date) continue;

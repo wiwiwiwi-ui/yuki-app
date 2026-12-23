@@ -24,6 +24,8 @@ if (C.firebase && C.firebase.apiKey) {
       badge: "./icons/badge-72.png",
       tag: "yuki-turn",
       renotify: true,
+      requireInteraction: true,
+      vibrate: [120, 60, 120],
       data: { url: d.url || "./" }
     });
   });
