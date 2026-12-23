@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231128";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231129";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -535,11 +535,10 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="yhead" transform="translate(-50 -40)">
-  <path d="M25 36 24 10q2-3 5-1l16 13z" fill="#7a8497" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M75 36l1-26q-2-3-5-1L55 22z" fill="#7a8497" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M25 36 24 10q2-3 5-1l16 13z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.2" stroke-linejoin="round"/><path d="M75 36l1-26q-2-3-5-1L55 22z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M29 28V17l8 7zM71 28V17l-8 7z" fill="#f2b9b3"/>
-  <ellipse cx="50" cy="40" rx="30" ry="25" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="46" rx="17" ry="13" fill="#8d96a8"/>
-  <ellipse cx="40" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.6"/><ellipse cx="60" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.6"/>
-  <ellipse cx="40" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/><ellipse cx="60" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/>
+  <ellipse cx="50" cy="40" rx="30" ry="25" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="50" cy="46" rx="17" ry="13" fill="#9aa3b5"/>
+  <circle cx="40" cy="42" r="2.9" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/><circle cx="60" cy="42" r="2.9" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/><circle cx="40" cy="42.4" r="1.4" fill="#5a3a32"/><circle cx="60" cy="42.4" r="1.4" fill="#5a3a32"/>
   <path d="M47.5 48h5l-2.5 2.8z" fill="#5a3a32"/><ellipse cx="29" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/><ellipse cx="71" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/>
 </g>
 <g id="acc-none"></g>
@@ -572,61 +571,60 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <div class="bubble" id="bubble"></div>
   <div class="zz">z z</div>
   <div class="flip" id="flip">
-<svg class="pose p-sit" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob1)">
-  <g class="tail"><path d="M70 84c16 2 22-10 16-22" fill="none" stroke="#5a3a32" stroke-width="11" stroke-linecap="round"/><path d="M70 84c16 2 22-10 16-22" fill="none" stroke="#7a8497" stroke-width="6" stroke-linecap="round"/></g>
-  <path d="M26 90c-4-18 4-34 24-34s28 16 24 34z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
+<svg class="pose p-sit" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#wob1)">
+  <g class="tail"><path d="M70 84c16 2 22-10 16-22" fill="none" stroke="#5a3a32" stroke-width="11" stroke-linecap="round"/><path d="M70 84c16 2 22-10 16-22" fill="none" stroke="#8790a3" stroke-width="6" stroke-linecap="round"/></g>
+  <path d="M26 90c-4-18 4-34 24-34s28 16 24 34z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
   <ellipse cx="50" cy="77" rx="10" ry="9" fill="#fffaf2"/>
-  <ellipse cx="40" cy="89" rx="8" ry="5.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/><ellipse cx="60" cy="89" rx="8" ry="5.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
-  <path d="M25 36 24 10q2-3 5-1l16 13z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/><path d="M75 36l1-26q-2-3-5-1L55 22z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="89" rx="8" ry="5.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/><ellipse cx="60" cy="89" rx="8" ry="5.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/>
+  <path d="M25 36 24 10q2-3 5-1l16 13z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M75 36l1-26q-2-3-5-1L55 22z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
   <path d="M29 28V17l8 7zM71 28V17l-8 7z" fill="#f2b9b3"/>
-  <ellipse cx="50" cy="40" rx="30" ry="25" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5"/>
-  <ellipse cx="50" cy="46" rx="17" ry="13" fill="#8d96a8"/>
-  <g class="open"><ellipse cx="40" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.8"/><ellipse cx="60" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.8"/>
-   <ellipse cx="40" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/><ellipse cx="60" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/><circle cx="41.2" cy="40.6" r="1" fill="#fff"/><circle cx="61.2" cy="40.6" r="1" fill="#fff"/>
-   <rect class="lid" x="35" y="36.5" width="10" height="11" rx="5" fill="#8d96a8"/><rect class="lid" x="55" y="36.5" width="10" height="11" rx="5" fill="#8d96a8"/></g>
+  <ellipse cx="50" cy="41" rx="31" ry="26" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4"/>
+  <ellipse cx="50" cy="45" rx="16" ry="12" fill="#9aa3b5"/>
+  <g class="open"><circle cx="40" cy="42" r="2.9" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/><circle cx="60" cy="42" r="2.9" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/><circle cx="40" cy="42.4" r="1.4" fill="#5a3a32"/><circle cx="60" cy="42.4" r="1.4" fill="#5a3a32"/><circle cx="40.9" cy="41.2" r=".8" fill="#fff"/><circle cx="60.9" cy="41.2" r=".8" fill="#fff"/>
+   <rect class="lid" x="36" y="38" width="8" height="8" rx="4" fill="#9aa3b5"/><rect class="lid" x="56" y="38" width="8" height="8" rx="4" fill="#9aa3b5"/></g>
   <g class="closed"><path d="M36 43q4 3 8 0M56 43q4 3 8 0" fill="none" stroke="#5a3a32" stroke-width="2" stroke-linecap="round"/></g>
   <path d="M47.5 48h5l-2.5 2.8z" fill="#5a3a32"/><path d="M50 50.8q-2.5 2.6-5 .6M50 50.8q2.5 2.6 5 .6" fill="none" stroke="#5a3a32" stroke-width="1.6" stroke-linecap="round"/>
-  <ellipse cx="29" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/><ellipse cx="71" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/>
+  <ellipse cx="29" cy="48" rx="5" ry="3" fill="#f7a8b8" opacity=".7"/><ellipse cx="71" cy="48" rx="5" ry="3" fill="#f7a8b8" opacity=".7"/>
   <path d="M35 61q15 6 30 0" fill="none" stroke="#f2aaa2" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="65" r="3" fill="#efe6d6" stroke="#5a3a32" stroke-width="1.5"/>
 <use class="accU" href="#acc-none" transform="translate(50 40)"/><g class="pout"><path d="M74 14l6 4M80 12l-1 7M77 22l6-1" stroke="#e57373" stroke-width="2.6" stroke-linecap="round"/></g><g class="happy"><path d="M14 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM86 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="1.4" stroke-linejoin="round"/></g><g class="crumbs"><circle cx="44" cy="60" r="1.6" fill="#c98f61"/><circle cx="57" cy="62" r="1.4" fill="#c98f61"/></g></g></svg>
-<svg class="pose p-walk" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob2)">
-  <g class="wtail"><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#5a3a32" stroke-width="11" stroke-linecap="round"/><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#7a8497" stroke-width="6" stroke-linecap="round"/></g>
-  <rect class="leg lB" x="29" y="64" width="9" height="20" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/>
-  <rect class="leg lA" x="57" y="64" width="9" height="20" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/>
+<svg class="pose p-walk" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#wob2)">
+  <g class="wtail"><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#5a3a32" stroke-width="11" stroke-linecap="round"/><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#8790a3" stroke-width="6" stroke-linecap="round"/></g>
+  <rect class="leg lB" x="29" y="64" width="9" height="20" rx="4.5" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4"/>
+  <rect class="leg lA" x="57" y="64" width="9" height="20" rx="4.5" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4"/>
   <g class="body">
-   <ellipse cx="46" cy="62" rx="27" ry="17" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5"/>
-   <path d="M60 37 59 16q2-3 5-1l10 13z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/><path d="M80 33l8-19q3-1 3 2l-2 19z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/>
-   <circle cx="74" cy="46" r="20" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5"/>
-   <ellipse cx="81" cy="50" rx="11" ry="10" fill="#8d96a8"/>
-   <ellipse cx="81" cy="44" rx="2.8" ry="3.4" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.6"/><ellipse cx="81.6" cy="44.4" rx="1.1" ry="2" fill="#5a3a32"/>
+   <ellipse cx="46" cy="62" rx="27" ry="17" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4"/>
+   <path d="M60 37 59 16q2-3 5-1l10 13z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M80 33l8-19q3-1 3 2l-2 19z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
+   <circle cx="74" cy="46" r="20" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4"/>
+   <ellipse cx="81" cy="50" rx="11" ry="10" fill="#9aa3b5"/>
+   <circle cx="81" cy="44" r="2.4" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.4"/><circle cx="81.3" cy="44.3" r="1.2" fill="#5a3a32"/>
    <path d="M90 48.5l3 1.6-3 1.6z" fill="#5a3a32"/>
    <ellipse cx="69" cy="52" rx="3.6" ry="2.3" fill="#f6a5a0" opacity=".65"/>
   </g>
-  <rect class="leg lA" x="35" y="66" width="9" height="19" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
-  <rect class="leg lB" x="63" y="66" width="9" height="19" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
+  <rect class="leg lA" x="35" y="66" width="9" height="19" rx="4.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/>
+  <rect class="leg lB" x="63" y="66" width="9" height="19" rx="4.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/>
 <use class="accU" href="#acc-none" transform="translate(77 45) scale(.68)"/></g></svg>
-<svg class="pose p-loaf" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob3)">
-  <ellipse class="bed" cx="50" cy="85" rx="44" ry="12" fill="#f9d3dc" stroke="#5a3a32" stroke-width="3.5"/><ellipse class="bed" cx="50" cy="82" rx="35" ry="7.5" fill="#f9d6cb"/>
-  <path d="M17 82c0-18 14-28 33-28s33 10 33 28z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
-  <g><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#7a8497" stroke-width="5" stroke-linecap="round"/></g>
-  <ellipse cx="41" cy="77" rx="6.5" ry="4" fill="#8d96a8" stroke="#5a3a32" stroke-width="2.6"/><ellipse cx="59" cy="77" rx="6.5" ry="4" fill="#8d96a8" stroke="#5a3a32" stroke-width="2.6"/>
-  <path d="M31 48 29 30q2-3 5-1l11 11z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/><path d="M69 48l2-18q-2-3-5-1L55 40z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/>
-  <ellipse cx="50" cy="56" rx="23" ry="18" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5"/>
-  <ellipse cx="50" cy="60" rx="13" ry="10" fill="#8d96a8"/>
+<svg class="pose p-loaf" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#wob3)">
+  <ellipse class="bed" cx="50" cy="85" rx="44" ry="12" fill="#f9d3dc" stroke="#5a3a32" stroke-width="2.4"/><ellipse class="bed" cx="50" cy="82" rx="35" ry="7.5" fill="#f9d6cb"/>
+  <path d="M17 82c0-18 14-28 33-28s33 10 33 28z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
+  <g><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M22 82c12 6 42 6 56-2" fill="none" stroke="#8790a3" stroke-width="5" stroke-linecap="round"/></g>
+  <ellipse cx="41" cy="77" rx="6.5" ry="4" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.6"/><ellipse cx="59" cy="77" rx="6.5" ry="4" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.6"/>
+  <path d="M31 48 29 30q2-3 5-1l11 11z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M69 48l2-18q-2-3-5-1L55 40z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="56" rx="23" ry="18" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4"/>
+  <ellipse cx="50" cy="60" rx="13" ry="10" fill="#9aa3b5"/>
   <path d="M40 57q3.5 3 7 0M53 57q3.5 3 7 0" fill="none" stroke="#5a3a32" stroke-width="2" stroke-linecap="round"/>
   <path d="M48 62h4l-2 2.2z" fill="#5a3a32"/>
   <ellipse cx="32" cy="62" rx="3.6" ry="2.2" fill="#f6a5a0" opacity=".65"/><ellipse cx="68" cy="62" rx="3.6" ry="2.2" fill="#f6a5a0" opacity=".65"/>
 <use class="accU" href="#acc-none" transform="translate(50 56) scale(.77)"/></g></svg>
-<svg class="pose p-dangle" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob4" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob4)">
-  <g><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#7a8497" stroke-width="5" stroke-linecap="round"/></g>
-  <rect x="38" y="78" width="9" height="15" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/><rect x="54" y="78" width="9" height="15" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/>
-  <path d="M35 48c-3 14-3 28 2 36h27c5-8 5-22 2-36z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
-  <rect x="33" y="54" width="9" height="17" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/><rect x="59" y="54" width="9" height="17" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
-  <path d="M29 26 27 6q2-3 5-1l12 12z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/><path d="M71 26l2-20q-2-3-5-1L56 17z" fill="#7a8497" stroke="#5a3a32" stroke-width="3.2" stroke-linejoin="round"/>
-  <ellipse cx="50" cy="31" rx="24" ry="20" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5"/>
-  <ellipse cx="50" cy="36" rx="13" ry="10" fill="#8d96a8"/>
-  <circle cx="42" cy="31" r="3.4" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.8"/><circle cx="58" cy="31" r="3.4" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.8"/>
-  <circle cx="42" cy="31.4" r="1.4" fill="#5a3a32"/><circle cx="58" cy="31.4" r="1.4" fill="#5a3a32"/>
+<svg class="pose p-dangle" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob4" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#wob4)">
+  <g><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#8790a3" stroke-width="5" stroke-linecap="round"/></g>
+  <rect x="38" y="78" width="9" height="15" rx="4.5" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4"/><rect x="54" y="78" width="9" height="15" rx="4.5" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4"/>
+  <path d="M35 48c-3 14-3 28 2 36h27c5-8 5-22 2-36z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="33" y="54" width="9" height="17" rx="4.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/><rect x="59" y="54" width="9" height="17" rx="4.5" fill="#9aa3b5" stroke="#5a3a32" stroke-width="2.4"/>
+  <path d="M29 26 27 6q2-3 5-1l12 12z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M71 26l2-20q-2-3-5-1L56 17z" fill="#8790a3" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="31" rx="24" ry="20" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.4"/>
+  <ellipse cx="50" cy="36" rx="13" ry="10" fill="#9aa3b5"/>
+  <circle cx="42" cy="31" r="2.7" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/><circle cx="58" cy="31" r="2.7" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.5"/>
+  <circle cx="42" cy="31.4" r="1.2" fill="#5a3a32"/><circle cx="58" cy="31.4" r="1.2" fill="#5a3a32"/>
   <ellipse cx="50" cy="40.5" rx="1.8" ry="2.3" fill="#5a3a32"/>
   <path d="M80 14q-4 6 0 8q4-2 0-8z" fill="#bfe3f7" stroke="#5a3a32" stroke-width="1.4"/>
 <use class="accU" href="#acc-none" transform="translate(50 31) scale(.8)"/></g></svg>
@@ -1183,7 +1181,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231128"></script>
-<script type="module" src="firebase-init.js?v=202612231128"></script>
+<script src="config.js?v=202612231129"></script>
+<script type="module" src="firebase-init.js?v=202612231129"></script>
 </body>
 </html>
