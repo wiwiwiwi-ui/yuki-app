@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231053";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231101";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -241,6 +241,33 @@ input,select{border:2.5px solid var(--o)!important;border-radius:var(--wob2)!imp
  background:light-dark(#f3d2bf,#3a2a24);border-top:2.5px solid var(--o);border-radius:22px 18px 0 0/8px 10px 0 0;box-shadow:0 -4px 14px rgba(90,58,50,.10)}
 .floor::after{content:"";position:absolute;left:8%;right:58%;top:22px;height:26px;border-radius:50%;background:light-dark(#f6b9ae,#5a3a3a);border:2.5px solid var(--o)}
 main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
+.yuki .pout,.yuki .happy,.yuki .crumbs{display:none}
+.yuki.mood-pout .pout,.yuki.mood-happy .happy{display:inline}
+.yuki.eating .crumbs{display:inline}
+.yuki.eating .p-sit{animation:nom .45s ease-in-out infinite}
+.yuki.purr .p-sit{animation:purr .12s linear infinite}
+.yuki.purr .p-sit .open{display:none}.yuki.purr .p-sit .closed{display:inline}
+@keyframes nom{50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes purr{50%{transform:translateX(.8px)}}
+.bowl{position:fixed;left:14px;bottom:8px;width:54px;z-index:58;pointer-events:none}
+.bowl svg{display:block;width:100%}
+.bowl.empty .kib{display:none}
+.yarn{position:fixed;right:10px;bottom:10px;width:40px;height:40px;min-height:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;z-index:58;transition:transform var(--yd,.8s) cubic-bezier(.3,.6,.4,1)}
+.yarn span{display:block;width:100%;height:100%;transition:transform var(--yd,.8s)}
+.yarn svg{display:block;width:100%;height:100%}
+.yarn.fly span{animation:arc var(--yd,.8s) ease-in-out}
+@keyframes arc{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-110px) rotate(200deg)}100%{transform:translateY(0) rotate(420deg)}}
+.stars{margin-left:auto;font:700 20px Gaegu,sans-serif;background:var(--card);border:2.5px solid var(--o);border-radius:var(--wob);padding:2px 12px}
+.closet{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.cl{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2.5px solid var(--o);border-radius:var(--wob);padding:8px 6px;min-height:120px;box-shadow:0 3px 0 var(--o);font-weight:700;font-size:14px;color:var(--ink)}
+.cl:nth-child(2n){border-radius:var(--wob2)}
+.cl svg{width:64px;height:68px}
+.cl[aria-pressed=true]{background:var(--pinkS);border-color:var(--pink)}
+.cl:disabled{opacity:.55;cursor:default}
+.cl small{font-size:12px;color:var(--mute)}
+.scene .season{display:none}
+html.s-halloween .scene .pumpkin,html.s-xmas .scene .wreath,html.s-bday .scene .cake{display:inline}
+.scene .flake{display:none}html.s-snow .scene .flake{display:inline}
 footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 /* Yuki */
 .yuki{position:fixed;left:0;top:0;width:96px;height:96px;z-index:60;cursor:grab;transition:transform var(--dur,0s) var(--ease,linear);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -328,7 +355,10 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
         <path d="M315 131q14 4 26-2" fill="none" stroke="#f0a3a0" stroke-width="1.4"/>
         <g opacity=".55"><path d="M30 60h40v30H30z" fill="#fff8ef"/><path d="M34 64h32v22H34z" fill="#e7c3ad"/><circle cx="50" cy="74" r="6" fill="#8a93a6"/><path d="M45 70l2-6 3 4zM55 70l-2-6-3 4z" fill="#5c6578"/></g>
         <g opacity=".5"><rect x="292" y="56" width="44" height="5" rx="2" fill="var(--wood)"/><rect x="296" y="42" width="8" height="14" rx="2" fill="#f0a3a0"/><rect x="306" y="45" width="7" height="11" rx="2" fill="#a3c49c"/><rect x="315" y="40" width="9" height="16" rx="2" fill="#e7b37a"/></g>
-      </g></svg>
+      <g class="season pumpkin"><ellipse cx="236" cy="104" rx="11" ry="8" fill="#f5bd84" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M232 98q4 6 0 13M240 98q-4 6 0 13" fill="none" stroke="#5a3a32" stroke-width="1.6"/><path d="M236 96l2-6" stroke="#5a3a32" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g class="season wreath"><circle cx="180" cy="40" r="11" fill="none" stroke="#9cbf8f" stroke-width="6"/><circle cx="180" cy="40" r="11" fill="none" stroke="#5a3a32" stroke-width="1.2" stroke-dasharray="3 4"/><path d="M176 51l4-4 4 4" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <g class="season cake"><rect x="228" y="98" width="20" height="12" rx="3" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M228 102q5 3 10 0t10 0" fill="none" stroke="#f0a3a0" stroke-width="2.4"/><path d="M238 98v-6" stroke="#5a3a32" stroke-width="2"/><path d="M238 91q-2-3 0-5q2 2 0 5z" fill="#f7cf8f"/></g>
+</g></svg>
     </div>
     <div class="hero">
       <div>
@@ -383,6 +413,12 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </section>
 
   <section>
+    <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8 8.4.8-6.4 5.6 2 8.4L16 21.4 8.4 25.8l2-8.4L4 11.8l8.4-.8z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2" stroke-linejoin="round"/></svg><h2 id="closT">Yuki's closet</h2><span class="stars" id="stars">★ 0</span></div>
+    <p class="note" id="closP" style="margin-bottom:12px"></p>
+    <div class="closet" id="closet"></div>
+  </section>
+
+  <section>
     <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a8 8 0 0 0-8 8v6l-3 4h22l-3-4v-6a8 8 0 0 0-8-8z" fill="#ffd36e"/><circle cx="16" cy="26" r="3" fill="#e0a83a"/></svg><h2 id="remT">Rappels</h2></div>
     <div class="person ncard"><h3 id="notifT">Phone notifications</h3><p id="notifP" class="small" style="margin:0"></p>
       <div class="btns"><button type="button" class="btn" id="notifBtn">Turn on notifications</button></div><p class="small" id="notifMsg" role="status"></p></div>
@@ -409,6 +445,8 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
       <div class="freq" id="freq"></div>
       <label for="fStart" id="lStart">Premier jour de la rotation</label>
       <input id="fStart" type="date">
+      <label for="fBday" id="lBday">Yuki's birthday</label>
+      <input id="fBday" type="date">
       <label for="fTime" id="lTime">Heure du rappel</label>
       <input id="fTime" type="time">
       <button class="save" id="saveBtn" type="submit">Enregistrer</button>
@@ -440,7 +478,27 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
     <button class="link" id="whoSkip" type="button" style="align-self:center;margin:6px auto 0;color:var(--mute)">Plus tard</button>
   </div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="yhead" transform="translate(-50 -40)">
+  <path d="M25 36 24 10q2-3 5-1l16 13z" fill="#7a8497" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M75 36l1-26q-2-3-5-1L55 22z" fill="#7a8497" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M29 28V17l8 7zM71 28V17l-8 7z" fill="#f2b9b3"/>
+  <ellipse cx="50" cy="40" rx="30" ry="25" fill="#fbf3e6" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="46" rx="17" ry="13" fill="#8d96a8"/>
+  <ellipse cx="40" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.6"/><ellipse cx="60" cy="42" rx="3.6" ry="4.2" fill="#7cc7f2" stroke="#5a3a32" stroke-width="1.6"/>
+  <ellipse cx="40" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/><ellipse cx="60" cy="42.6" rx="1.4" ry="2.3" fill="#5a3a32"/>
+  <path d="M47.5 48h5l-2.5 2.8z" fill="#5a3a32"/><ellipse cx="29" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/><ellipse cx="71" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/>
+</g>
+<g id="acc-none"></g>
+<g id="acc-bow"><g transform="translate(19 -21) rotate(15)"><path d="M0 0L-11-7V7zM0 0L11-7V7z" fill="#f2aaa2" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><circle r="3.4" fill="#f9d0ca" stroke="#5a3a32" stroke-width="2"/></g></g>
+<g id="acc-scarf"><path d="M-23 19Q0 30 23 19L24 27Q0 39-24 27z" fill="#f5bd84" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 28l3 15 8-2-3-14z" fill="#f5bd84" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-16 25l2 3M-6 28l1 3M4 28l0 3" stroke="#5a3a32" stroke-width="1.4" stroke-linecap="round"/></g>
+<g id="acc-glasses"><circle cx="-10" cy="2" r="7" fill="rgba(255,255,255,.25)" stroke="#5a3a32" stroke-width="2.4"/><circle cx="10" cy="2" r="7" fill="rgba(255,255,255,.25)" stroke="#5a3a32" stroke-width="2.4"/><path d="M-3 1.5Q0-.5 3 1.5M-17 0l-9-3M17 0l9-3" fill="none" stroke="#5a3a32" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="acc-beret"><g transform="translate(-3 -22) rotate(-12)"><ellipse rx="21" ry="8.5" fill="#e99a9c" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-1-8l1-5 2 5" fill="#5a3a32"/></g></g>
+<g id="acc-flowers"><g stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"><circle cx="-17" cy="-20" r="5" fill="#f9cdc6"/><circle cx="0" cy="-25" r="5.5" fill="#f7cf8f"/><circle cx="17" cy="-20" r="5" fill="#f1b9c6"/></g><circle cx="-17" cy="-20" r="1.6" fill="#5a3a32"/><circle cx="0" cy="-25" r="1.8" fill="#5a3a32"/><circle cx="17" cy="-20" r="1.6" fill="#5a3a32"/><path d="M-12-22q6-4 7-3M5-25q6 0 7 3" fill="none" stroke="#9cbf8f" stroke-width="2.4" stroke-linecap="round"/></g>
+<g id="acc-santa"><g transform="translate(3 -21) rotate(14)"><path d="M-19 3Q-10-26 12-21Q24-17 22-3L16 3z" fill="#e88b84" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><rect x="-22" y="0" width="40" height="9" rx="4.5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="-4" r="5" fill="#fffaf3" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+<g id="acc-party"><g transform="translate(6 -24) rotate(10)"><path d="M-9 2L1-24 10 2z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5-6l12 3M-2-14l7 2" stroke="#f0a3a0" stroke-width="2.6"/><circle cx="1" cy="-25" r="3.6" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2"/></g></g>
+</defs></svg>
 <div class="floor" aria-hidden="true"></div>
+<div class="bowl" id="bowl" aria-hidden="true"><svg viewBox="0 0 60 30"><path d="M4 12h52c-2 10-12 16-26 16S6 22 4 12z" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12q4-7 9-1q4-6 9 0q4-6 9 0q4-6 9 1" fill="#c98f61" stroke="#5a3a32" stroke-width="2" class="kib"/><text x="30" y="24" text-anchor="middle" font-size="8" font-family="Gaegu" fill="#5a3a32">YUKI</text></svg></div>
+<button class="yarn" id="yarn" type="button" aria-label="Yarn ball"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5"/><path d="M8 14q12 6 24 0M7 22q13 6 26 0M14 7q8 12 4 26" fill="none" stroke="#f9cdc6" stroke-width="2"/></svg></span></button>
 <div class="yshadow" id="yshadow"></div>
 <div class="yuki" id="yuki" role="button" aria-label="Yuki" tabindex="0" data-pose="sit">
   <div class="bubble" id="bubble"></div>
@@ -462,7 +520,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <path d="M47.5 48h5l-2.5 2.8z" fill="#5a3a32"/><path d="M50 50.8q-2.5 2.6-5 .6M50 50.8q2.5 2.6 5 .6" fill="none" stroke="#5a3a32" stroke-width="1.6" stroke-linecap="round"/>
   <ellipse cx="29" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/><ellipse cx="71" cy="48" rx="4" ry="2.5" fill="#f6a5a0" opacity=".65"/>
   <path d="M35 61q15 6 30 0" fill="none" stroke="#f2aaa2" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="65" r="3" fill="#efe6d6" stroke="#5a3a32" stroke-width="1.5"/>
-</g></svg>
+<use class="accU" href="#acc-none" transform="translate(50 40)"/><g class="pout"><path d="M74 14l6 4M80 12l-1 7M77 22l6-1" stroke="#e57373" stroke-width="2.6" stroke-linecap="round"/></g><g class="happy"><path d="M14 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM86 30l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="1.4" stroke-linejoin="round"/></g><g class="crumbs"><circle cx="44" cy="60" r="1.6" fill="#c98f61"/><circle cx="57" cy="62" r="1.4" fill="#c98f61"/></g></g></svg>
 <svg class="pose p-walk" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob2)">
   <g class="wtail"><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#5a3a32" stroke-width="11" stroke-linecap="round"/><path d="M24 58c-14-2-18-16-12-26" fill="none" stroke="#7a8497" stroke-width="6" stroke-linecap="round"/></g>
   <rect class="leg lB" x="29" y="64" width="9" height="20" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/>
@@ -478,7 +536,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   </g>
   <rect class="leg lA" x="35" y="66" width="9" height="19" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
   <rect class="leg lB" x="63" y="66" width="9" height="19" rx="4.5" fill="#8d96a8" stroke="#5a3a32" stroke-width="3"/>
-</g></svg>
+<use class="accU" href="#acc-none" transform="translate(77 45) scale(.68)"/></g></svg>
 <svg class="pose p-loaf" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob3)">
   <ellipse class="bed" cx="50" cy="85" rx="44" ry="12" fill="#f2b8ad" stroke="#5a3a32" stroke-width="3.5"/><ellipse class="bed" cx="50" cy="82" rx="35" ry="7.5" fill="#f9d6cb"/>
   <path d="M17 82c0-18 14-28 33-28s33 10 33 28z" fill="#fbf3e6" stroke="#5a3a32" stroke-width="3.5" stroke-linejoin="round"/>
@@ -490,7 +548,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <path d="M40 57q3.5 3 7 0M53 57q3.5 3 7 0" fill="none" stroke="#5a3a32" stroke-width="2" stroke-linecap="round"/>
   <path d="M48 62h4l-2 2.2z" fill="#5a3a32"/>
   <ellipse cx="32" cy="62" rx="3.6" ry="2.2" fill="#f6a5a0" opacity=".65"/><ellipse cx="68" cy="62" rx="3.6" ry="2.2" fill="#f6a5a0" opacity=".65"/>
-</g></svg>
+<use class="accU" href="#acc-none" transform="translate(50 56) scale(.77)"/></g></svg>
 <svg class="pose p-dangle" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="wob4" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#wob4)">
   <g><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#5a3a32" stroke-width="10" stroke-linecap="round"/><path d="M60 74c5 10 3 17-3 23" fill="none" stroke="#7a8497" stroke-width="5" stroke-linecap="round"/></g>
   <rect x="38" y="78" width="9" height="15" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/><rect x="54" y="78" width="9" height="15" rx="4.5" fill="#7a8497" stroke="#5a3a32" stroke-width="3"/>
@@ -503,7 +561,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
   <circle cx="42" cy="31.4" r="1.4" fill="#5a3a32"/><circle cx="58" cy="31.4" r="1.4" fill="#5a3a32"/>
   <ellipse cx="50" cy="40.5" rx="1.8" ry="2.3" fill="#5a3a32"/>
   <path d="M80 14q-4 6 0 8q4-2 0-8z" fill="#bfe3f7" stroke="#5a3a32" stroke-width="1.4"/>
-</g></svg>
+<use class="accU" href="#acc-none" transform="translate(50 31) scale(.8)"/></g></svg>
   </div>
 </div>
 
@@ -511,7 +569,9 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 {
 const TASKS=["feed","litter","change"];
 const T={
-fr:{app:"Le tour de Yuki",home:"Bienvenue chez Yuki",homeP:"Écris le code de la maison qu'on t'a envoyé, ou crée une nouvelle maison pour Yuki.",homeCode:"Code de la maison",join:"Rejoindre",newHome:"Créer une maison pour Yuki",badCode:"Ce code n'a pas marché. Vérifie-le et réessaie.",
+fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,closP:"Chaque tâche cochée donne une étoile à tout le monde. Les étoiles débloquent des tenues, et celle que tu choisis s'affiche sur Yuki pour toute la maison.",
+acc:{none:"Rien",bow:"Nœud",scarf:"Foulard",glasses:"Lunettes",beret:"Béret",flowers:"Fleurs",santa:"Bonnet de Noël"},need:n=>`★ ${n} pour débloquer`,
+lBday:c=>`Anniversaire de ${c}`,nom:"Miam miam…",hungry:"J'ai faim…",yay:"♡ ♡ ♡",gotIt:"Attrapé !",purr:"Rrrrr…",bday:c=>`Joyeux anniversaire ${c} !`,yarn:"Pelote",home:"Bienvenue chez Yuki",homeP:"Écris le code de la maison qu'on t'a envoyé, ou crée une nouvelle maison pour Yuki.",homeCode:"Code de la maison",join:"Rejoindre",newHome:"Créer une maison pour Yuki",badCode:"Ce code n'a pas marché. Vérifie-le et réessaie.",
 setupNote:"L'appli n'est pas encore reliée à sa base de données. Termine d'abord les étapes Firebase.",
 inv:"Inviter tes frères et sœurs",invP:"Envoie-leur ce lien. Sur iPhone, après l'avoir ajoutée à l'écran d'accueil, il faudra peut-être taper le code une fois.",copy:"Copier le lien",copied:"Copié !",codeIs:c=>`Code de la maison : ${c}`,
 notif:"Notifications",notifP:"Active-les une fois sur chaque téléphone, et Yuki te rappellera ton tour.",notifOn:"Activer les notifications",notifOk:"Les notifications sont activées sur ce téléphone ♡",notifNeedMe:"Choisis d'abord ton nom en haut.",
@@ -541,7 +601,9 @@ setup:"Certains noms sont des exemples. Ouvre Réglages tout en bas pour mettre 
 readOnly:"Tu peux voir la page mais pas cocher. Demande à la personne qui l'a créée de t'ajouter comme Éditeur dans Partager.",
 noDb:"Connecte-toi à Claude pour voir et cocher les tâches.",slow:"Impossible de joindre les données pour l'instant. Vérifie ta connexion.",
 err:"Ça n'a pas marché. Réessaie.",foot:"Les coches sont partagées en direct. Par défaut : ramasser la litière chaque jour et grand ménage chaque semaine, comme le conseillent Purina et Chewy."},
-en:{app:"Yuki's rota",home:"Welcome to Yuki's rota",homeP:"Type the home code your sibling shared, or start a new home for Yuki.",homeCode:"Home code",join:"Join",newHome:"Start a new home for Yuki",badCode:"That code didn't work. Check it and try again.",
+en:{app:"Yuki's rota",closT:c=>`${c}'s closet`,closP:"Every checked-off task gives everyone a star. Stars unlock new outfits, and the one you pick shows on Yuki for the whole home.",
+acc:{none:"Nothing",bow:"Bow",scarf:"Scarf",glasses:"Glasses",beret:"Beret",flowers:"Flowers",santa:"Santa hat"},need:n=>`★ ${n} to unlock`,
+lBday:c=>`${c}'s birthday`,nom:"Nom nom…",hungry:"Hungry…",yay:"♡ ♡ ♡",gotIt:"Got it!",purr:"Purrrr…",bday:c=>`Happy birthday ${c}!`,yarn:"Yarn ball",home:"Welcome to Yuki's rota",homeP:"Type the home code your sibling shared, or start a new home for Yuki.",homeCode:"Home code",join:"Join",newHome:"Start a new home for Yuki",badCode:"That code didn't work. Check it and try again.",
 setupNote:"This app isn't connected to its database yet. Finish the Firebase steps first.",
 inv:"Invite your siblings",invP:"Send them this link. On iPhone, after adding the app to the home screen, they may need to type the code once.",copy:"Copy link",copied:"Copied!",codeIs:c=>`Home code: ${c}`,
 notif:"Phone notifications",notifP:"Turn them on once on each phone, and Yuki will remind you on your turn.",notifOn:"Turn on notifications",notifOk:"Notifications are on for this phone ♡",notifNeedMe:"Pick your name at the top first.",
@@ -617,7 +679,7 @@ function staticText(){
   for(const k of["lAmt","lDate","lWhat","lBy","whoT","whoP","whoL","whoSave","whoSkip"])$(k).textContent=x[k];
   $("expT").textContent=x.exp;
   for(const k of["homeP","homeL:homeCode","joinBtn:join","newHomeBtn:newHome","notifT:notif","notifP","calT:calBackup","invT:inv","invP","copyBtn:copy"]){const [id,key]=k.split(":");$(id).textContent=x[key||id]}
-  $("homeT").textContent=x.home;$("phAddT").textContent=x.addPh;$("xAdd").textContent=x.xAdd;$("xWhat").placeholder=x.whatPh;$("xAmt").placeholder=lang==="fr"?"0,00":"0.00";
+  $("homeT").textContent=x.home;$("closP").textContent=x.closP;$("yarn").setAttribute("aria-label",x.yarn);$("phAddT").textContent=x.addPh;$("xAdd").textContent=x.xAdd;$("xWhat").placeholder=x.whatPh;$("xAmt").placeholder=lang==="fr"?"0,00":"0.00";
 }
 function updTod(){const hr=new Date().getHours(),tod=hr<5||hr>=21?0:hr<11?1:hr<17?2:3,h=document.documentElement;
   if(!h.classList.contains(["tod-n","tod-m","tod-d","tod-e"][tod])){h.classList.remove("tod-m","tod-d","tod-e","tod-n");h.classList.add(["tod-n","tod-m","tod-d","tod-e"][tod])}
@@ -631,7 +693,7 @@ function renderHero(){
   $("hint").innerHTML=PAW+" "+esc(x.hint(cat()));
   if(photoIx===null)photoIx=((dnum(d)%BASE.length)+BASE.length)%BASE.length;
   setPhotos();$("photo").alt=cat();$("photoCap").textContent=cat()+" ♡";
-  $("albT").textContent=x.alb(cat());
+  $("albT").textContent=x.alb(cat());$("closT").textContent=x.closT(cat());$("lBday").textContent=x.lBday(cat());
   const box=$("me");box.querySelectorAll(".chip,.meEdit").forEach(c=>c.remove());
   S.people.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;
     b.setAttribute("aria-pressed",String(me===String(i)));b.onclick=()=>{me=String(i);store.set("cat.me",me);syncToken();$("xBy").value=n;renderHero();renderTasks();Y.react()};box.appendChild(b)});
@@ -645,7 +707,7 @@ function renderAlbum(){const x=t(),a=PH();
     (up&&assets?`<button type="button" class="phdel" data-phdel="${esc(up.doc)}">${pendPh===up.doc?esc(x.delSure):"✕"}</button>`:"")+`</figure>`}).join("");
   $("phAdd").hidden=!assets;}
 
-function renderBanners(){
+function renderBanners(){try{renderFun()}catch(e){}
   const x=t(),out=[],d=today();
   if(dbState==="setup")out.push(["warn",x.setupNote]);else if(dbState==="none")out.push(["warn",x.noDb]);else if(dbState==="slow")out.push(["warn",x.slow]);
   if(dbState==="ok"&&!canWrite)out.push(["",x.readOnly]);
@@ -713,7 +775,7 @@ function renderRem(){
 function renderForm(force){
   if(!force&&document.activeElement&&$("form").contains(document.activeElement))return;
   const x=t();if(force||formPeople===null)formPeople=[...S.people];
-  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fTime").value=S.remind||"08:00";
+  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fBday").value=S.bday?new Date().getFullYear()+"-"+S.bday:"";$("fTime").value=S.remind||"08:00";
   drawPeople();
   $("freq").innerHTML=TASKS.map(k=>`<div class="frow"><b>${esc(x[k])}</b><span>${esc(x.every)}</span><input id="fE_${k}" type="number" min="1" max="90" inputmode="numeric" value="${ev(k)}" aria-label="${esc(x[k])}"><span>${esc(x.days)}</span></div>`).join("");
 }
@@ -724,7 +786,30 @@ function drawPeople(){
   $("addP").hidden=formPeople.length>=20;
 }
 function readPeople(){formPeople=formPeople.map((n,i)=>$("fP"+i)?$("fP"+i).value:n)}
-function renderAll(){staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();renderForm();renderBy();renderExp();if(!$("who").hidden)drawWho()}
+function renderAll(){renderFun();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();renderForm();renderBy();renderExp();if(!$("who").hidden)drawWho()}
+
+/* ---------- Stars, closet, mood, seasons ---------- */
+const ACC=[["none",0],["bow",0],["scarf",5],["glasses",12],["beret",20],["flowers",30],["santa",45]];
+let wear="none",lastFed=null;
+const stars=()=>Object.values(log).filter(v=>v&&v.at).length;
+function seasonCls(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),md=String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+  return {snow:m>=11||m<=3,halloween:m===10&&dd>=18,xmas:m===12&&dd<=27,bday:!!S.bday&&S.bday===md}}
+function renderFun(){
+  const h=document.documentElement,sc=seasonCls();for(const k in sc)h.classList.toggle("s-"+k,sc[k]);
+  const st=stars(),x=t();$("stars").textContent="★ "+st;
+  let w=wear;if(!ACC.some(a=>a[0]===w&&st>=a[1]))w="none";if(w==="none"&&sc.bday)w="party";
+  document.querySelectorAll(".accU").forEach(u=>u.setAttribute("href","#acc-"+w));
+  $("closet").innerHTML=ACC.map(([id,need])=>{const ok=st>=need;return `<button type="button" class="cl" data-acc="${id}" aria-pressed="${wear===id}" ${ok?"":"disabled"}><svg viewBox="-42 -52 84 92" aria-hidden="true"><use href="#yhead"/><use href="#acc-${id}"/></svg><span>${esc(x.acc[id])}</span>${ok?"":`<small>${esc(x.need(need))}</small>`}</button>`}).join("");
+  // mood
+  const d=today(),daily=TASKS.map(k=>occ(k,d)).filter(o=>o.e===1),feed=occ("feed",d);
+  const hr=new Date().getHours(),rh=parseInt((S.remind||"08:00").slice(0,2),10);
+  const happy=daily.length>0&&daily.every(isDone),pout=!isDone(feed)&&hr>=rh+3;
+  const y=$("yuki");y.classList.toggle("mood-happy",happy);y.classList.toggle("mood-pout",pout&&!happy);
+  $("bowl").classList.toggle("empty",!isDone(feed));
+  if(lastFed===false&&isDone(feed))Y.eat();lastFed=isDone(feed);
+}
+$("closet").addEventListener("click",async e=>{const b=e.target.closest("[data-acc]");if(!b||b.disabled||!db)return;const id=b.dataset.acc;wear=id;renderFun();Y.react();
+  try{await db.doc("app/yuki").set({wear:id,by:me!==null&&S.people[+me]?S.people[+me]:"",at:new Date().toISOString()})}catch(err){}});
 
 /* ---------- Expenses ---------- */
 let viewM=today().slice(0,7),exps=[],settled=null,unsubE=null,unsubSt=null,pendDel=null;
@@ -816,20 +901,28 @@ const Y=(()=>{
     document.body.appendChild(h);setTimeout(()=>h.remove(),1600+i*120)}}
   function wake(){lastAct=Date.now();if(el.dataset.pose==="loaf")setPose("sit")}
   function blink(){if(el.dataset.pose!=="sit")return;el.classList.add("blink");setTimeout(()=>el.classList.remove("blink"),160)}
-  function walkTo(tx,auto){
-    if(drag)return;if(!auto)wake();else if(el.dataset.pose==="loaf")return;
-    const ox=x;x=tx;clampX();const dist=Math.abs(x-ox);if(dist<10){if(!auto)react();return}
-    const dur=RM?0:Math.max(.4,dist/140);flip.classList.toggle("left",x<ox);setPose("walk");busy=true;y=ground();place(dur);
-    clearTimeout(walkT);walkT=setTimeout(()=>{busy=false;flip.classList.remove("left");setPose("sit");const r=Math.random();if(r<.3)cls("stretch",1400);else if(r<.55){cls("hop",560);hearts(1)}},dur*1000)}
-  function react(){wake();cls("hop",560);hearts(3);meow()}
-  function party(){wake();cls("hop",560);setTimeout(()=>cls("hop",560),600);hearts(6);say(t().thanks(cat()))}
+  function walkTo(tx,auto,opt){
+    opt=opt||{};if(drag)return;if(!auto)wake();else if(el.dataset.pose==="loaf")return;
+    const ox=x;x=tx;clampX();const dist=Math.abs(x-ox);if(dist<10){if(opt.then)opt.then();else if(!auto)react();return}
+    const dur=RM?0:Math.max(.35,dist/(opt.speed||140));flip.classList.toggle("left",x<ox);setPose("walk");busy=true;y=ground();place(dur);
+    clearTimeout(walkT);walkT=setTimeout(()=>{busy=false;setPose("sit");if(opt.then){opt.then();return}flip.classList.remove("left");const r=Math.random();if(r<.3)cls("stretch",1400);else if(r<.55){cls("hop",560);hearts(1)}},dur*1000)}
+  function mood(){return el.classList.contains("mood-pout")?"pout":el.classList.contains("mood-happy")?"happy":""}
+  function react(){wake();cls("hop",560);hearts(3);const m=mood();if(m==="pout")say(t().hungry);else if(seasonCls().bday&&Math.random()<.5)say(t().bday(cat()));else if(m==="happy"&&Math.random()<.4)say(t().yay);else meow()}
+  function eat(){wake();const bx=$("bowl").getBoundingClientRect(),tx=bx.right+W/2-6;walkTo(tx,false,{speed:200,then:()=>{flip.classList.add("left");busy=true;el.classList.add("eating");say(t().nom);
+    setTimeout(()=>{el.classList.remove("eating");flip.classList.remove("left");busy=false;cls("hop",560);hearts(3)},2600)}})}
+  function chase(tx){wake();walkTo(tx,false,{speed:260,then:()=>{flip.classList.remove("left");cls("hop",560);hearts(2);say(t().gotIt)}})}
+  function purr(){if(el.classList.contains("purr"))return;wake();el.classList.add("purr");say(t().purr);if(navigator.vibrate)try{navigator.vibrate([20,40,20,40,20])}catch(e){}
+    let n=0;const iv=setInterval(()=>{hearts(1);if(++n>=4){clearInterval(iv);el.classList.remove("purr")}},400)}
+  function party(){if(el.classList.contains("eating"))return;wake();cls("hop",560);setTimeout(()=>cls("hop",560),600);hearts(6);say(t().thanks(cat()))}
   function fall(){const dist=ground()-y,dur=RM?0:Math.min(.7,Math.max(.2,Math.sqrt(Math.max(dist,0))/26));y=ground();place(dur,"cubic-bezier(.55,0,1,.45)");
     setTimeout(()=>{setPose("sit");cls("land",420);busy=false;hearts(1);meow()},dur*1000)}
-  el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}drag={sx:e.clientX,sy:e.clientY,moved:false};clearTimeout(walkT);busy=true});
-  el.addEventListener("pointermove",e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7)return;
+  el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,rub:0,moved:false};clearTimeout(walkT);busy=true});
+  el.addEventListener("pointermove",e=>{if(!drag)return;
+    if(!drag.moved){drag.rub+=Math.abs(e.clientX-drag.lx);drag.lx=e.clientX;
+      if(drag.sy-e.clientY<22&&Math.abs(e.clientY-drag.sy)<22){if(drag.rub>70){drag.rub=0;drag.petted=true;purr()}return}}
     if(!drag.moved){drag.moved=true;wake();setPose("dangle");flip.classList.remove("left");say(lang==="fr"?"Mrraow ?!":"Mrraow?!")}
     x=e.clientX;clampX();y=Math.min(ground(),Math.max(W+4,e.clientY+W*.8));place(0)});
-  const up=()=>{if(!drag)return;const moved=drag.moved;drag=null;if(!moved){busy=false;if(el.dataset.pose==="walk"){setPose("sit");y=ground();place(0)}react();return}fall()};
+  const up=()=>{if(!drag)return;const moved=drag.moved,pet=drag.petted;drag=null;if(!moved){busy=false;if(el.dataset.pose==="walk"){setPose("sit");y=ground();place(0)}if(!pet)react();return}fall()};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
   el.addEventListener("click",e=>e.stopPropagation());
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();react()}});
@@ -848,7 +941,13 @@ const Y=(()=>{
     if(r<.2)cls("wiggle",700);else if(r<.38)cls("stretch",1400);
     else if(r<.6&&!RM)walkTo(x+(Math.random()*240-120),true);
   },6000);
-  return {react,party};
+  const yarn=$("yarn");let yx=0;
+  yarn.addEventListener("click",e=>{e.stopPropagation();if(yarn.classList.contains("fly"))return;
+    const r=yarn.getBoundingClientRect(),cur=r.left+r.width/2,span=innerWidth-80;let tx=40+Math.random()*span;if(Math.abs(tx-cur)<100)tx=cur>innerWidth/2?cur-160:cur+160;
+    const d=Math.min(1.1,.5+Math.abs(tx-cur)/600);yarn.style.setProperty("--yd",d+"s");yx+=tx-cur;yarn.style.transform=`translateX(${yx}px)`;yarn.classList.add("fly");
+    setTimeout(()=>yarn.classList.remove("fly"),d*1000);setTimeout(()=>chase(tx),250)});
+  addEventListener("resize",()=>{yx=0;yarn.style.transform=""});
+  return {react,party,eat,chase};
 })();
 
 $("lang").onclick=()=>{lang=lang==="fr"?"en":"fr";store.set("cat.lang2",lang);syncToken();renderNotif();renderInvite();readPeople();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();drawPeople();renderBy();renderExp();if(!$("who").hidden)drawWho()};
@@ -901,7 +1000,7 @@ $("form").addEventListener("submit",async e=>{
   readPeople();
   const people=formPeople.map((v,i)=>v.trim()||t().person(i+1)).slice(0,20);
   const every={};TASKS.forEach(k=>{const v=Math.round(+$("fE_"+k).value);every[k]=v>=1&&v<=90?v:DEF.every[k]});
-  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every};
+  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every,bday:($("fBday").value||"").slice(5)};
   $("saveBtn").disabled=true;$("saveMsg").textContent="";
   try{await db.doc("app/settings").set(v);$("saveMsg").textContent=t().saved;if(me!==null&&+me>=v.people.length){me=null}}catch(err){$("saveMsg").textContent=t().saveErr}
   $("saveBtn").disabled=false;
@@ -950,12 +1049,13 @@ function startDb(code,d){
       const ppl=Array.isArray(v.people)&&v.people.length?v.people:DEF.people;
       const e=v.every&&typeof v.every==="object"?v.every:{};
       S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"08:00",
-        every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change}};}
+        every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change},bday:/^\d{2}-\d{2}$/.test(v.bday||"")?v.bday:""};}
     else if(!s.metadata.fromCache)hasSettings=false;
     if(!s.metadata.fromCache){dbState="ok";clearTimeout(timer)}
     const f=document.activeElement&&$("form").contains(document.activeElement);renderAll();if(!f)renderForm(true);renderNotif();
     if(!s.metadata.fromCache&&!whoSkipped&&$("who").hidden&&(me===null||!S.people[+me]))openWho();
   },()=>{dbState="slow";renderBanners()});
+  db.doc("app/yuki").onSnapshot(s=>{const v=s.exists?s.data():{};wear=ACC.some(a=>a[0]===v.wear)?v.wear:"none";renderFun()},()=>{});
   watchMonth();
   db.collection("photos").orderBy("at").onSnapshot(snap=>{
     ups=snap.docs.filter(d=>d.exists).map(d=>{const v=d.data(),src=typeof v.src==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v.src)?v.src:null;return src?{doc:d.id,src,by:String(v.by||"")}:null}).filter(Boolean);
@@ -982,7 +1082,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231053"></script>
-<script type="module" src="firebase-init.js?v=202612231053"></script>
+<script src="config.js?v=202612231101"></script>
+<script type="module" src="firebase-init.js?v=202612231101"></script>
 </body>
 </html>
