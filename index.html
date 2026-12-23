@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231120";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231126";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -301,6 +301,19 @@ main section:nth-of-type(3n) .sh h2::after{background-color:light-dark(#d9ecd5,#
 .doodle{position:absolute;width:28px;height:28px;pointer-events:none;opacity:.9}
 .d1{right:6px;top:22px;transform:rotate(14deg)}.d2{left:-4px;top:30px;transform:rotate(-12deg)}
 footer{font-family:Caveat,cursive;font-size:22px!important}
+#snowfx{position:fixed;inset:0;width:100%;height:100%;z-index:56;pointer-events:none;display:none}
+html.s-snow #snowfx,html.s-spring #snowfx,html.s-summer #snowfx,html.s-autumn #snowfx{display:block}
+html.s-snow .floor::before{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:16px;pointer-events:none;
+  background:radial-gradient(ellipse 22px 10px at 22px 12px,#fffaf3 98%,transparent) repeat-x;background-size:40px 16px;filter:drop-shadow(0 -1px 0 rgba(90,58,50,.35))}
+.pagelights{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;display:none;z-index:5}
+.pagelights svg{width:100%;height:100%;display:block}
+html.s-xmas .pagelights{display:block}html.s-xmas header{padding-top:26px}
+.pagelights .pb{animation:pglow 2.4s ease-in-out infinite}@keyframes pglow{50%{opacity:.5}}
+.floordeco{position:fixed;bottom:6px;left:168px;width:40px;z-index:58;pointer-events:none;display:none}
+.floordeco svg{display:block;width:100%}
+html.s-xmas .floordeco.tree,html.s-halloween .floordeco.pump,html.s-summer .floordeco.sunny{display:block}
+@media(min-width:601px){.floordeco{left:200px}}
+@media (prefers-reduced-motion:reduce){.pagelights .pb{animation:none}}
 footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 /* Yuki */
 .yuki{position:fixed;left:0;top:auto;bottom:8px;width:96px;height:96px;z-index:60;cursor:grab;transition:transform var(--dur,0s) var(--ease,linear);will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -349,6 +362,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 </style>
 </head>
 <body>
+<div class="pagelights" aria-hidden="true"><svg viewBox="0 0 390 30" preserveAspectRatio="none"><path d="M0 4Q45 26 95 14T195 14T295 14T390 6" fill="none" stroke="#7a5a48" stroke-width="1.4"/><circle class="pb" cx="20" cy="10" r="5" fill="#ffd27a" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:0s"/><circle class="pb" cx="70" cy="17" r="5" fill="#f4a3a0" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:0.4s"/><circle class="pb" cx="120" cy="20" r="5" fill="#bfe1c4" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:0.8s"/><circle class="pb" cx="170" cy="17" r="5" fill="#ffd27a" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:1.2s"/><circle class="pb" cx="220" cy="11" r="5" fill="#f4a3a0" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:0.2s"/><circle class="pb" cx="270" cy="16" r="5" fill="#bfe1c4" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:0.6s"/><circle class="pb" cx="320" cy="20" r="5" fill="#ffd27a" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:1s"/><circle class="pb" cx="370" cy="16" r="5" fill="#f4a3a0" stroke="#5a3a32" stroke-width="1.6" style="animation-delay:1.4s"/></svg></div>
 <header>
   <div class="wrap">
     <div class="top">
@@ -546,6 +560,10 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 <g id="acc-polo"><path d="M-25 17Q0 29 25 17L27 44Q0 50-27 44z" fill="#f7cdd6" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11 19L0 30-14 29zM11 19L0 30 14 29z" fill="#fbe3e8" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><circle cx="0" cy="35" r="1.4" fill="#5a3a32"/><circle cx="0" cy="40" r="1.4" fill="#5a3a32"/></g>
 <g id="acc-party"><g transform="translate(6 -24) rotate(10)"><path d="M-9 2L1-24 10 2z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5-6l12 3M-2-14l7 2" stroke="#f0a3a0" stroke-width="2.6"/><circle cx="1" cy="-25" r="3.6" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2"/></g></g>
 </defs></svg>
+<canvas id="snowfx" aria-hidden="true"></canvas>
+<div class="floordeco tree" aria-hidden="true"><svg viewBox="0 0 40 56"><path d="M20 3L8 20h6L4 34h7L2 48h36L29 34h7L26 20h6z" fill="#9cbf8f" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><rect x="16" y="48" width="8" height="7" rx="2" fill="#c98a5e" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 0l2 4 4 .5-3 2.5 1 4-4-2-4 2 1-4-3-2.5 4-.5z" fill="#f7cf8f" stroke="#5a3a32" stroke-width="1.2"/><circle cx="15" cy="27" r="2.2" fill="#f0a3a0"/><circle cx="25" cy="38" r="2.2" fill="#f7cf8f"/><circle cx="12" cy="42" r="2.2" fill="#bfe1f5"/><circle cx="24" cy="22" r="2" fill="#f7cf8f"/></svg></div>
+<div class="floordeco pump" aria-hidden="true"><svg viewBox="0 0 44 36"><ellipse cx="22" cy="22" rx="19" ry="13" fill="#f5bd84" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 10q-3 12 0 25M29 10q3 12 0 25" fill="none" stroke="#5a3a32" stroke-width="1.6"/><path d="M22 9l2-7" stroke="#5a3a32" stroke-width="3" stroke-linecap="round"/><path d="M14 20l3 3 3-3M24 20l3 3 3-3M16 27q6 4 12 0" fill="none" stroke="#5a3a32" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+<div class="floordeco sunny" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#f7d774" stroke="#5a3a32" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M9 9l3 3M28 28l3 3M31 9l-3 3M9 31l3-3" stroke="#5a3a32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div class="floor" aria-hidden="true"></div>
 <div class="bowl" id="bowl" aria-hidden="true"><svg viewBox="0 0 60 30"><path d="M4 12h52c-2 10-12 16-26 16S6 22 4 12z" fill="#f0a3a0" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12q4-7 9-1q4-6 9 0q4-6 9 0q4-6 9 1" fill="#c98f61" stroke="#5a3a32" stroke-width="2" class="kib"/><text x="30" y="24" text-anchor="middle" font-size="8" font-family="Gaegu" fill="#5a3a32">YUKI</text></svg></div>
 <div class="bed" id="bed" aria-hidden="true"><svg viewBox="0 0 100 44"><ellipse cx="50" cy="32" rx="47" ry="11" fill="#e9a49a" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 30C4 14 22 8 50 8s46 6 44 22c-10 6-78 6-88 0z" fill="#f2b8ad" stroke="#5a3a32" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="26" rx="36" ry="9" fill="#f9d6cb" stroke="#5a3a32" stroke-width="2"/><path d="M20 16q4-3 8 0M70 14q4-3 8 0" fill="none" stroke="#fffaf3" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -839,13 +857,40 @@ function drawPeople(){
 function readPeople(){formPeople=formPeople.map((n,i)=>$("fP"+i)?$("fP"+i).value:n)}
 function renderAll(){renderFun();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();renderForm();renderBy();renderExp();if(!$("who").hidden)drawWho()}
 
+/* ---------- Gentle snow over the app (winter only) ---------- */
+(()=>{const c=$("snowfx"),g=c.getContext&&c.getContext("2d");if(!g)return;
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let fl=[],raf=0,w=0,h=0,dpr=1,last=0;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    kind=kindNow();const n=kind==="fly"?14:kind==="leaf"?16:kind==="petal"?22:Math.round(Math.min(48,Math.max(18,w*h/14000)));fl=Array.from({length:n},()=>mk(true))}
+  let kind="snow";const H=document.documentElement;const kindNow=()=>H.classList.contains("s-snow")?"snow":H.classList.contains("s-autumn")?"leaf":H.classList.contains("s-spring")?"petal":H.classList.contains("s-summer")?"fly":"";
+  const LEAF=["#e8a25f","#d9775a","#f2c46d","#c98a5e"],PET=["#f6c1cc","#f9d6dd","#f1b9c6"];
+  function mk(any){const f={x:Math.random()*w,y:any?Math.random()*h:-12,r:1.4+Math.random()*2.6,v:.25+Math.random()*.55,a:Math.random()*6.28,s:.006+Math.random()*.012,o:.55+Math.random()*.4,rot:Math.random()*6.28,vr:(Math.random()-.5)*.04,col:0};
+    if(kind==="leaf"){f.r=5+Math.random()*4;f.v=.4+Math.random()*.5;f.col=LEAF[Math.floor(Math.random()*LEAF.length)]}
+    if(kind==="petal"){f.r=3.5+Math.random()*3;f.v=.3+Math.random()*.4;f.col=PET[Math.floor(Math.random()*PET.length)]}
+    if(kind==="fly"){f.y=h*.35+Math.random()*h*.6;f.v=0;f.r=2+Math.random()*1.5;f.ph=Math.random()*6.28}
+    return f}
+  function draw(t){raf=requestAnimationFrame(draw);if(t-last<33)return;last=t;g.clearRect(0,0,w,h);
+    for(const f of fl){const mv=RM?0:1;f.a+=f.s*mv;f.rot+=f.vr*mv;
+      if(kind==="fly"){f.x+=Math.cos(f.a*3)*.4*mv;f.y+=Math.sin(f.a*2)*.3*mv;f.ph+=.04*mv;const al=.35+.45*(.5+.5*Math.sin(f.ph));
+        g.beginPath();g.arc(f.x,f.y,f.r*3.2,0,6.283);g.fillStyle=`rgba(255,225,140,${al*.25})`;g.fill();g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,236,170,${al})`;g.fill();continue}
+      f.y+=f.v*mv;f.x+=Math.sin(f.a)*(kind==="snow"?.35:.8)*mv;if(f.y>h+10){Object.assign(f,mk(false))}if(f.x<-10)f.x=w+8;if(f.x>w+10)f.x=-8;
+      if(kind==="snow"){g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,252,246,${f.o})`;g.fill();g.lineWidth=.7;g.strokeStyle="rgba(150,175,200,.55)";g.stroke();continue}
+      g.save();g.translate(f.x,f.y);g.rotate(f.rot);g.beginPath();
+      if(kind==="leaf"){g.moveTo(0,-f.r);g.quadraticCurveTo(f.r*.9,0,0,f.r);g.quadraticCurveTo(-f.r*.9,0,0,-f.r)}else{g.ellipse(0,0,f.r,f.r*.6,0,0,6.283)}
+      g.fillStyle=f.col;g.globalAlpha=.85;g.fill();g.globalAlpha=1;g.lineWidth=1.1;g.strokeStyle="rgba(90,58,50,.55)";g.stroke();
+      if(kind==="leaf"){g.beginPath();g.moveTo(0,-f.r*.8);g.lineTo(0,f.r*.8);g.stroke()}g.restore()}}
+  function run(){const on=!!kindNow()&&!document.hidden;if(on&&raf&&kind!==kindNow()){size()}if(on&&!raf){size();last=0;raf=requestAnimationFrame(draw);if(RM){setTimeout(()=>{cancelAnimationFrame(raf);raf=0;draw(1e9);cancelAnimationFrame(raf);raf=0},50)}}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;g.clearRect(0,0,w,h)}}
+  addEventListener("resize",()=>{if(raf)size()});document.addEventListener("visibilitychange",run);
+  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});run();
+})();
+
 /* ---------- Stars, closet, mood, seasons ---------- */
 const ACC=[["none",0],["bow",0],["polo",3,"p"],["scarf",5],["sailor",6,"p"],["puffer",8],["lace",9,"p"],["glasses",12],["crochet",12,"p"],["jester",16],["beret",20],["reindeer",24],["flowers",30],["jersey",40],["santa",45]];
 const unlocked=(a,st)=>a[2]==="p"?ups.length>=a[1]:st>=a[1];
 let wear="none",lastFed=null;
 const stars=()=>Object.values(log).filter(v=>v&&v.at).length;
 function seasonCls(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),md=String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
-  return {snow:m>=11||m<=3,halloween:m===10&&dd>=18,xmas:m===12&&dd<=27,bday:!!S.bday&&S.bday===md}}
+  return {spring:m>=4&&m<=5,summer:m>=6&&m<=8,autumn:m>=9&&m<=10,snow:m>=11||m<=3,halloween:m===10&&dd>=18,xmas:m===12&&dd<=27,bday:!!S.bday&&S.bday===md}}
 function renderFun(){
   const h=document.documentElement,sc=seasonCls();for(const k in sc)h.classList.toggle("s-"+k,sc[k]);
   {const x=t(),lab=sc.bday?x.sBday:sc.xmas?x.sXmas:sc.halloween?x.sHal:sc.snow?x.sWin:"";$("schip").hidden=!lab;$("schip").textContent=lab}
@@ -1139,7 +1184,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231120"></script>
-<script type="module" src="firebase-init.js?v=202612231120"></script>
+<script src="config.js?v=202612231126"></script>
+<script type="module" src="firebase-init.js?v=202612231126"></script>
 </body>
 </html>
