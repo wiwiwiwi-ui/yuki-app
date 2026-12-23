@@ -46,6 +46,7 @@ async function send(tok, title, body) {
 
 let sent = 0;
 const homes = await db.collection("households").listDocuments();
+console.log(`Homes: ${homes.length}`);
 for (const h of homes) {
   const sSnap = await h.collection("app").doc("settings").get();
   if (!sSnap.exists) continue;
@@ -53,6 +54,7 @@ for (const h of homes) {
   const people = Array.isArray(S.people) ? S.people.map(String) : [];
   if (!people.length || !/^\d{4}-\d{2}-\d{2}$/.test(S.start || "")) continue;
   const toks = await h.collection("tokens").get();
+  console.log(`Home found: ${people.length} people, ${toks.size} phone(s) with notifications on, reminder ${S.remind || "08:00"} (${S.tz || "America/Toronto"})`);
   if (toks.empty) continue;
   if (TEST) {
     for (const t of toks.docs) { const L = W[t.data().lang === "fr" ? "fr" : "en"]; if (await send(t, L.testT, L.testB)) sent++; }
