@@ -1,0 +1,89 @@
+// Sends Yuki's turn reminders. Runs every hour on GitHub Actions and only sends at each home's reminder hour.
+import admin from "firebase-admin";
+
+let sa = {};
+try { sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "{}"); } catch (e) {}
+if (!sa.project_id) { console.log("No FIREBASE_SERVICE_ACCOUNT secret yet, nothing to send."); process.exit(0); }
+admin.initializeApp({ credential: admin.credential.cert(sa) });
+const db = admin.firestore(), msg = admin.messaging();
+
+const [owner = "", repo = ""] = (process.env.GITHUB_REPOSITORY || "").split("/");
+const SITE = process.env.SITE_URL || `https://${owner.toLowerCase()}.github.io/${repo}/`;
+const TEST = process.env.TEST === "true";
+const TASKS = ["feed", "litter", "change"], DEFE = { feed: 1, litter: 1, change: 7 };
+
+const W = {
+  en: { feed: "feeding", litter: "scooping the litter", change: "the deep clean", last: "last day for", and: " and ",
+    titles: [n => `Mrrp! It's your turn, ${n} ♡`, n => `Psst, ${n}… Yuki is waiting ♡`, n => `Paws up, ${n}! It's your day`],
+    bodies: [(c, t) => `${c} needs you for ${t} today. Tap to check it off ✿`, (c, t) => `Today's little job: ${t}. ${c} says thank you in advance ♡`, (c, t) => `Gentle reminder: ${t}. ${c} is doing a slow blink at you.`],
+    testT: "Hi from Yuki ♡", testB: "Notifications work! I'll ping you on your turn." },
+  fr: { feed: "le repas", litter: "ramasser la litière", change: "le grand ménage", last: "dernier jour pour", and: " et ",
+    titles: [n => `Mrrp ! C'est ton tour, ${n} ♡`, n => `Psst, ${n}… Yuki t'attend ♡`, n => `Les pattes en l'air, ${n} ! C'est ton jour`],
+    bodies: [(c, t) => `${c} a besoin de toi pour ${t} aujourd'hui. Touche pour cocher ✿`, (c, t) => `Petite mission du jour : ${t}. ${c} te dit merci d'avance ♡`, (c, t) => `Petit rappel : ${t}. ${c} te fait un clignement d'yeux tout doux.`],
+    testT: "Coucou de Yuki ♡", testB: "Les notifications marchent ! Je te ferai signe à ton tour." }
+};
+
+const dnum = s => { const [y, m, d] = s.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const fromNum = n => new Date(n * 864e5).toISOString().slice(0, 10);
+function localNow(tz) {
+  let parts;
+  try { parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()); }
+  catch (e) { return localNow("America/Toronto"); }
+  const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour };
+}
+
+async function send(tok, title, body) {
+  try {
+    await msg.send({ token: tok.id, data: { title, body, url: SITE }, webpush: { headers: { Urgency: "high", TTL: "43200" }, fcmOptions: { link: SITE } } });
+    return true;
+  } catch (e) {
+    console.log("A send failed:", e.code || e.message);
+    if (["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"].includes(e.code)) await tok.ref.delete();
+    return false;
+  }
+}
+
+let sent = 0;
+const homes = await db.collection("households").listDocuments();
+for (const h of homes) {
+  const sSnap = await h.collection("app").doc("settings").get();
+  if (!sSnap.exists) continue;
+  const S = sSnap.data();
+  const people = Array.isArray(S.people) ? S.people.map(String) : [];
+  if (!people.length || !/^\d{4}-\d{2}-\d{2}$/.test(S.start || "")) continue;
+  const toks = await h.collection("tokens").get();
+  if (toks.empty) continue;
+  if (TEST) {
+    for (const t of toks.docs) { const L = W[t.data().lang === "fr" ? "fr" : "en"]; if (await send(t, L.testT, L.testB)) sent++; }
+    continue;
+  }
+  const { date, hour } = localNow(S.tz || "America/Toronto");
+  const remindHour = parseInt(String(S.remind || "19:00").slice(0, 2), 10);
+  if (hour !== remindHour) continue;
+  const metaRef = h.collection("app").doc("sent");
+  const meta = (await metaRef.get()).data() || {};
+  if (meta.date === date) continue;
+
+  const N = people.length, every = S.every || {}, due = {};
+  for (const task of TASKS) {
+    const e = Math.max(1, Math.min(90, Math.round(+every[task] || DEFE[task])));
+    const k = Math.floor((dnum(date) - dnum(S.start)) / e);
+    const s = fromNum(dnum(S.start) + k * e), end = fromNum(dnum(s) + e - 1);
+    if (s !== date && end !== date) continue;
+    if ((await h.collection("log").doc(`${task}-${s}`).get()).exists) continue;
+    const who = ((k % N) + N) % N;
+    (due[who] = due[who] || []).push({ task, last: e > 1 && end === date && s !== date });
+  }
+  await metaRef.set({ date, at: new Date().toISOString() });
+  for (const t of toks.docs) {
+    const v = t.data(), who = +v.who;
+    if (!due[who]) continue;
+    const L = W[v.lang === "fr" ? "fr" : "en"];
+    const list = due[who].map(x => (x.last ? L.last + " " : "") + L[x.task]);
+    const txt = list.length > 1 ? list.slice(0, -1).join(", ") + L.and + list[list.length - 1] : list[0];
+    const r = Math.floor(Math.random() * L.titles.length);
+    if (await send(t, L.titles[r](people[who]), L.bodies[r](S.cat || "Yuki", txt))) sent++;
+  }
+}
+console.log(`Done. Notifications sent: ${sent}`);
