@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="2026122312063";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612231242";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -248,10 +248,10 @@ main{padding-bottom:calc(var(--fh,74px) + 40px)!important}
 .yuki.purr .p-sit .open{display:none}.yuki.purr .p-sit .closed{display:inline}
 @keyframes nom{50%{transform:translateY(4px) rotate(-3deg)}}
 @keyframes purr{50%{transform:translateX(.8px)}}
-.bowl,.litter{position:fixed;bottom:4px;z-index:59;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .5s}
+.bowl,.litbox{position:fixed;bottom:4px;z-index:59;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .5s}
 .bowl{left:0;width:70px;transform:translateX(-120px)}
-.litter{left:0;width:112px;transform:translateX(110vw)}
-.bowl.show,.litter.show{opacity:1}
+.litbox{left:0;width:112px;transform:translateX(110vw)}
+.bowl.show,.litbox.show{opacity:1}
 .bed{position:fixed;left:4px;bottom:2px;width:96px;z-index:58;cursor:pointer;-webkit-user-drag:none}
 .ctree{position:fixed;right:4px;bottom:2px;width:100px;z-index:58;cursor:pointer;-webkit-user-drag:none}
 .peekin{position:fixed;z-index:59;width:34px;pointer-events:auto;cursor:pointer;opacity:0;transform:translateY(8px) scale(.8);transition:opacity .35s,transform .35s;pointer-events:none}
@@ -588,7 +588,7 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 <img class="ctree" id="ctree" src="img/items/tree.webp" alt="" draggable="false">
 <img class="peekin" id="peekin" src="img/yuki/21.webp" alt="" draggable="false">
 <img class="bowl" id="bowl" src="img/items/bowl.webp" alt="" aria-hidden="true" draggable="false">
-<img class="litter" id="litter" src="img/items/litter.webp" alt="" aria-hidden="true" draggable="false">
+<img class="litbox" id="litter" src="img/items/litter.webp" alt="" aria-hidden="true" draggable="false">
 
 <button class="yarn" id="yarn" type="button" aria-label="Yarn ball"><span><img id="toyImg" src="img/items/ball.webp" alt="" draggable="false"></span></button>
 <div class="yshadow" id="yshadow"></div>
@@ -1195,7 +1195,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=2026122312063"></script>
-<script type="module" src="firebase-init.js?v=2026122312063"></script>
+<script src="config.js?v=202612231242"></script>
+<script type="module" src="firebase-init.js?v=202612231242"></script>
 </body>
 </html>
