@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       to:
-        description: "Send a one-off note to this person (name as in the app)"
+        description: "Send a one-off note to this person (name as in the app, or everyone)"
         type: string
         default: ""
       note:

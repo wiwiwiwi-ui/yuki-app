@@ -63,7 +63,7 @@ for (const h of homes) {
     let phones = 0;
     for (const t of toks.docs) {
       const v = t.data();
-      if (!idx.includes(+v.who) && String(v.name || "").trim().toLowerCase() !== NOTE_TO) continue;
+      if (NOTE_TO !== "everyone" && !idx.includes(+v.who) && String(v.name || "").trim().toLowerCase() !== NOTE_TO) continue;
       phones++;
       if (await send(t, `${S.cat || "Yuki"} ♡`, NOTE_TEXT)) sent++;
     }
