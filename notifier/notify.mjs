@@ -10,6 +10,7 @@ const db = admin.firestore(), msg = admin.messaging();
 const [owner = "", repo = ""] = (process.env.GITHUB_REPOSITORY || "").split("/");
 const SITE = process.env.SITE_URL || `https://${owner.toLowerCase()}.github.io/${repo}/`;
 const TEST = process.env.TEST === "true";
+const NOTE_TO = (process.env.NOTE_TO || "").trim().toLowerCase(), NOTE_TEXT = (process.env.NOTE_TEXT || "").trim().slice(0, 300);
 const TASKS = ["feed", "litter", "change"], DEFE = { feed: 1, litter: 1, change: 7 };
 
 const W = {
@@ -56,6 +57,19 @@ for (const h of homes) {
   const toks = await h.collection("tokens").get();
   console.log(`Home found: ${people.length} people, ${toks.size} phone(s) with notifications on, reminder ${S.remind || "08:00"} (${S.tz || "America/Toronto"})`);
   if (toks.empty) continue;
+  if (NOTE_TO && NOTE_TEXT) {
+    // One-off note to one person only (matched by name), nothing else is sent.
+    const idx = people.map((n, i) => n.trim().toLowerCase() === NOTE_TO ? i : -1).filter(i => i >= 0);
+    let phones = 0;
+    for (const t of toks.docs) {
+      const v = t.data();
+      if (!idx.includes(+v.who) && String(v.name || "").trim().toLowerCase() !== NOTE_TO) continue;
+      phones++;
+      if (await send(t, `${S.cat || "Yuki"} ♡`, NOTE_TEXT)) sent++;
+    }
+    console.log(`One-off note: person matched ${idx.length ? "yes" : "no"}, phones for that person: ${phones}.`);
+    continue;
+  }
   if (TEST) {
     for (const t of toks.docs) { const L = W[t.data().lang === "fr" ? "fr" : "en"]; if (await send(t, L.testT, L.testB)) sent++; }
     continue;

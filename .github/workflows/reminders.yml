@@ -9,6 +9,14 @@ on:
         description: "Send a test notification to every phone"
         type: boolean
         default: false
+      to:
+        description: "Send a one-off note to this person (name as in the app)"
+        type: string
+        default: ""
+      note:
+        description: "The note to send"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -33,6 +41,8 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           TEST: ${{ inputs.test }}
+          NOTE_TO: ${{ inputs.to }}
+          NOTE_TEXT: ${{ inputs.note }}
         run: node notify.mjs
       - name: Keep the schedule awake
         if: github.event_name == 'schedule'
