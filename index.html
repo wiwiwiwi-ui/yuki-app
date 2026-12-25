@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612251946";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612252038";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -523,6 +523,8 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
       <input id="fBday" type="date">
       <label for="fTime" id="lTime">Heure du rappel</label>
       <input id="fTime" type="time">
+      <label for="fTime2" id="lTime2">Heure du rappel pour tes tâches à toi</label>
+      <input id="fTime2" type="time">
       <button class="save" id="saveBtn" type="submit">Enregistrer</button>
       <p class="msg" id="saveMsg" role="status"></p>
     </form>
@@ -635,7 +637,7 @@ nextTurn:d=>`Prochain tour : ${d}`,gcal:(x,n)=>`${x} (tous les ${n} j)`,
 iphone:n=>`Sur iPhone avec Rappels : nouveau rappel, Répéter, Personnalisé, tous les ${n} jours.`,
 evt:(n,x,c)=>`Tour de ${n} pour ${c} : ${x}`,evtD:"Ouvre le tour de Yuki et coche quand c'est fait.",
 set:"Petits réglages",lCat:"Nom du chat",lNames:"Les personnes, dans l'ordre",addP:"+ Ajouter une personne",rm:"Retirer",person:i=>`Personne ${i}`,
-lFreq:"À quelle fréquence",every:"tous les",days:"jours",addChore:"+ Ajouter une tâche",nextC:(n,d)=>`Prochain tour : ${n}, ${d}`,choreName:"Nom de la tâche (ex. fontaine à eau)",choreRm:"Enlever",everyN:e=>e===1?"Chaque jour":`Tous les ${e} jours`,customHint:"Ajoute tes propres tâches : elles tournent entre tout le monde et envoient un rappel à la bonne personne.",lStart:"Premier jour de la rotation",lTime:"Heure du rappel",
+lFreq:"À quelle fréquence",every:"tous les",days:"jours",addChore:"+ Ajouter une tâche",nextC:(n,d)=>`Prochain tour : ${n}, ${d}`,choreName:"Nom de la tâche (ex. fontaine à eau)",choreRm:"Enlever",everyN:e=>e===1?"Chaque jour":`Tous les ${e} jours`,customHint:"Ajoute tes propres tâches : elles tournent entre tout le monde et envoient un rappel à la bonne personne.",lStart:"Premier jour de la rotation",lTime:"Heure du rappel (repas, litière, grand ménage)",lTime2:"Heure du rappel pour tes tâches à toi",
 save:"Enregistrer",saved:"Enregistré.",saveErr:"Ça n'a pas été enregistré. Réessaie.",
 setup:"Certains noms sont des exemples. Ouvre Réglages tout en bas pour mettre les vrais noms.",
 readOnly:"Tu peux voir la page mais pas cocher. Demande à la personne qui l'a créée de t'ajouter comme Éditeur dans Partager.",
@@ -667,7 +669,7 @@ nextTurn:d=>`Next turn: ${d}`,gcal:(x,n)=>`${x} (every ${n} d)`,
 iphone:n=>`On iPhone with Reminders: new reminder, Repeat, Custom, every ${n} days.`,
 evt:(n,x,c)=>`${n}'s turn for ${c}: ${x}`,evtD:"Open Yuki's rota and check it off when it's done.",
 set:"Tweak things",lCat:"Cat's name",lNames:"The people, in order",addP:"+ Add a person",rm:"Remove",person:i=>`Person ${i}`,
-lFreq:"How often",every:"every",days:"days",addChore:"+ Add a chore",nextC:(n,d)=>`Next turn: ${n}, ${d}`,choreName:"Chore name (e.g. water fountain)",choreRm:"Remove",everyN:e=>e===1?"Every day":`Every ${e} days`,customHint:"Add your own chores: they rotate between everyone and send a reminder to whoever's turn it is.",lStart:"First day of the rotation",lTime:"Reminder time",
+lFreq:"How often",every:"every",days:"days",addChore:"+ Add a chore",nextC:(n,d)=>`Next turn: ${n}, ${d}`,choreName:"Chore name (e.g. water fountain)",choreRm:"Remove",everyN:e=>e===1?"Every day":`Every ${e} days`,customHint:"Add your own chores: they rotate between everyone and send a reminder to whoever's turn it is.",lStart:"First day of the rotation",lTime:"Reminder time (food, litter, deep clean)",lTime2:"Reminder time for your own chores",
 save:"Save",saved:"Saved.",saveErr:"That didn't save. Try again.",
 setup:"Some names are samples. Open Settings at the very bottom to put in the real names.",
 readOnly:"You can see the page but not check things off. Ask the person who made it to add you as an Editor in Share.",
@@ -678,7 +680,7 @@ const BASE=["img/p3.jpg","img/p5.jpg","img/p4.jpg","img/p2.jpg","img/p6.jpg","im
 let ups=[],assets=null,pendPh=null,H=null,YDB=null;
 const PH=()=>BASE.concat(ups.map(u=>u.src));
 const isSample=n=>/^(Personne|Person|Place|Spot) \d+$/.test(String(n).trim());
-const DEF={cat:"Yuki",people:["Wiwi","Person 2","Person 3"],start:"2026-12-22",remind:"08:00",every:{feed:1,litter:1,change:7}};
+const DEF={cat:"Yuki",people:["Wiwi","Person 2","Person 3"],start:"2026-12-22",remind:"08:00",remind2:"13:00",every:{feed:1,litter:1,change:7}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -725,7 +727,7 @@ const PAW='<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" 
 
 function staticText(){
   const x=t();document.documentElement.lang=lang;
-  for(const k of["iam","hD","hT","hW","hS","remIntro","lCat","lNames","lFreq","lStart","lTime","histEmpty"])$(k).textContent=x[k];
+  for(const k of["iam","hD","hT","hW","hS","remIntro","lCat","lNames","lFreq","lStart","lTime","lTime2","histEmpty"])$(k).textContent=x[k];
   $("appname").textContent=x.app;$("lang").textContent=x.other;$("nextT").textContent=x.next;$("histT").textContent=x.hist;$("remT").textContent=x.rem;
   $("setT").textContent=x.set;$("saveBtn").textContent=x.save;$("foot").textContent=x.foot;$("addP").textContent=x.addP;
   for(const k of["lAmt","lDate","lWhat","lBy","whoT","whoP","whoL","whoSave","whoSkip"])$(k).textContent=x[k];
@@ -829,7 +831,7 @@ function renderRem(){
 function renderForm(force){
   if(!force&&document.activeElement&&$("form").contains(document.activeElement))return;
   const x=t();if(force||formPeople===null)formPeople=[...S.people];
-  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fBday").value=S.bday?new Date().getFullYear()+"-"+S.bday:"";$("fTime").value=S.remind||"08:00";
+  $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fBday").value=S.bday?new Date().getFullYear()+"-"+S.bday:"";$("fTime").value=S.remind||"08:00";$("fTime2").value=S.remind2||"13:00";
   drawPeople();
   if(force||formCust===null)formCust=(S.custom||[]).map(c=>({...c}));
   drawFreq();
@@ -1141,7 +1143,7 @@ $("form").addEventListener("submit",async e=>{
   const people=formPeople.map((v,i)=>v.trim()||t().person(i+1)).slice(0,20);
   const every={};BASE_T.forEach(k=>{const v=Math.round(+$("fE_"+k).value);every[k]=v>=1&&v<=90?v:DEF.every[k]});
   readCust();const custom=formCust.map(c=>({id:c.id,name:String(c.name||"").trim().slice(0,40),every:Math.max(1,Math.min(365,Math.round(+c.every)||7)),start:/^\d{4}-\d{2}-\d{2}$/.test(c.start||"")?c.start:today()})).filter(c=>c.name);
-  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every,custom,bday:($("fBday").value||"").slice(5)};
+  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",remind2:$("fTime2").value||"13:00",every,custom,bday:($("fBday").value||"").slice(5)};
   $("saveBtn").disabled=true;$("saveMsg").textContent="";
   try{await db.doc("app/settings").set(v);$("saveMsg").textContent=t().saved;if(me!==null&&+me>=v.people.length){me=null}}catch(err){$("saveMsg").textContent=t().saveErr}
   $("saveBtn").disabled=false;
@@ -1189,7 +1191,7 @@ function startDb(code,d){
     if(s.exists){const v=s.data();hasSettings=true;
       const ppl=Array.isArray(v.people)&&v.people.length?v.people:DEF.people;
       const e=v.every&&typeof v.every==="object"?v.every:{};
-      S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"08:00",
+      S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"08:00",remind2:/^\d{2}:\d{2}$/.test(v.remind2||"")?v.remind2:"13:00",
         every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change},bday:/^\d{2}-\d{2}$/.test(v.bday||"")?v.bday:"",custom:(Array.isArray(v.custom)?v.custom:[]).filter(c=>c&&/^c_[a-z0-9]{3,12}$/.test(c.id)&&String(c.name||"").trim()).slice(0,20).map(c=>({id:c.id,name:String(c.name).trim().slice(0,40),every:Math.max(1,Math.min(365,Math.round(+c.every)||7)),start:/^\d{4}-\d{2}-\d{2}$/.test(c.start||"")?c.start:""}))};syncTasks();}
     else if(!s.metadata.fromCache)hasSettings=false;
     if(!s.metadata.fromCache){dbState="ok";clearTimeout(timer)}
@@ -1223,7 +1225,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612251946"></script>
-<script type="module" src="firebase-init.js?v=202612251946"></script>
+<script src="config.js?v=202612252038"></script>
+<script type="module" src="firebase-init.js?v=202612252038"></script>
 </body>
 </html>

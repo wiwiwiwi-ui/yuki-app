@@ -15,12 +15,12 @@ const BASE_TASKS = ["feed", "litter", "change"], DEFE = { feed: 1, litter: 1, ch
 
 const W = {
   en: { feed: "feeding", litter: "scooping the litter", change: "the deep clean", last: "last day for", and: " and ",
-    titles: [n => `Mrrp! It's your turn, ${n} ♡`, n => `Psst, ${n}… Yuki is waiting ♡`, n => `Paws up, ${n}! It's your day`],
-    bodies: [(c, t) => `${c} needs you for ${t} today. Tap to check it off ✿`, (c, t) => `Today's little job: ${t}. ${c} says thank you in advance ♡`, (c, t) => `Gentle reminder: ${t}. ${c} is doing a slow blink at you.`],
+    title: (n, t) => `${n}, today you have: ${t} ♡`,
+    bodies: [c => `Tap to check it off when it's done ✿`, c => `${c} says thank you in advance ♡`, c => `${c} is doing a slow blink at you.`],
     testT: "Hi from Yuki ♡", testB: "Notifications work! I'll ping you on your turn." },
   fr: { feed: "le repas", litter: "ramasser la litière", change: "le grand ménage", last: "dernier jour pour", and: " et ",
-    titles: [n => `Mrrp ! C'est ton tour, ${n} ♡`, n => `Psst, ${n}… Yuki t'attend ♡`, n => `Les pattes en l'air, ${n} ! C'est ton jour`],
-    bodies: [(c, t) => `${c} a besoin de toi pour ${t} aujourd'hui. Touche pour cocher ✿`, (c, t) => `Petite mission du jour : ${t}. ${c} te dit merci d'avance ♡`, (c, t) => `Petit rappel : ${t}. ${c} te fait un clignement d'yeux tout doux.`],
+    title: (n, t) => `${n}, aujourd'hui tu as : ${t} ♡`,
+    bodies: [c => `Touche pour cocher quand c'est fait ✿`, c => `${c} te dit merci d'avance ♡`, c => `${c} te fait un clignement d'yeux tout doux.`],
     testT: "Coucou de Yuki ♡", testB: "Les notifications marchent ! Je te ferai signe à ton tour." }
 };
 
@@ -75,29 +75,31 @@ for (const h of homes) {
     continue;
   }
   const { date, hour, minute } = localNow(S.tz || "America/Toronto");
-  const [rh, rm] = String(S.remind || "08:00").split(":").map(n => parseInt(n, 10) || 0);
-  // Send once the reminder time (hour and minutes) has passed, or later the same day if a check ran late.
-  if (hour * 60 + minute < rh * 60 + rm) { console.log(`Not reminder time yet (${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")} local).`); continue; }
+  const nowM = hour * 60 + minute, hm = v => { const [a, b] = String(v).split(":").map(n => parseInt(n, 10) || 0); return a * 60 + b; };
+  const t1 = hm(/^\d{2}:\d{2}$/.test(S.remind || "") ? S.remind : "08:00");   // feeding, litter, deep clean
+  const t2 = hm(/^\d{2}:\d{2}$/.test(S.remind2 || "") ? S.remind2 : "13:00"); // your own chores
   const metaRef = h.collection("app").doc("sent");
   const meta = (await metaRef.get()).data() || {};
-  if (meta.date === date) { console.log(`Today's reminder already went out at ${meta.at || "?"}.`); continue; }
+  const doBase = nowM >= t1 && meta.date !== date, doCust = nowM >= t2 && meta.dateC !== date;
+  console.log(`Local ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}: main reminder ${meta.date === date ? "already sent" : nowM >= t1 ? "due now" : "not yet"}, own-chores reminder ${meta.dateC === date ? "already sent" : nowM >= t2 ? "due now" : "not yet"}.`);
+  if (!doBase && !doCust) continue;
 
   const custom = (Array.isArray(S.custom) ? S.custom : []).filter(c => c && /^c_[a-z0-9]{3,12}$/.test(c.id) && String(c.name || "").trim()).slice(0, 20);
   const CN = Object.fromEntries(custom.map(c => [c.id, String(c.name).trim().slice(0, 40)]));
-  const TASKS = [...BASE_TASKS];
-  const N = people.length, every = { ...(S.every || {}), ...Object.fromEntries(custom.map(c => [c.id, c.every])) }, due = {};
-  for (const task of TASKS) {
+  const N = people.length, every = S.every || {};
+  const dueB = {}, dueC = {};
+  if (doBase) for (const task of BASE_TASKS) {
     const e = Math.max(1, Math.min(365, Math.round(+every[task] || DEFE[task] || 7)));
     const k = Math.floor((dnum(date) - dnum(S.start)) / e);
     const s = fromNum(dnum(S.start) + k * e), end = fromNum(dnum(s) + e - 1);
     if (s !== date && end !== date) continue;
     if ((await h.collection("log").doc(`${task}-${s}`).get()).exists) continue;
     const who = ((k % N) + N) % N;
-    (due[who] = due[who] || []).push({ task, last: e > 1 && end === date && s !== date });
+    (dueB[who] = dueB[who] || []).push({ task, last: e > 1 && end === date && s !== date });
   }
   // Custom chores: next turn = person after whoever did it last, due "every" days after it was done.
   const dayOf = iso => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: S.tz || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)); } catch (e) { return String(iso).slice(0, 10); } };
-  for (const [idx, c] of custom.entries()) {
+  if (doCust) for (const [idx, c] of custom.entries()) {
     const e = Math.max(1, Math.min(365, Math.round(+c.every) || 7));
     const logs = (await h.collection("log").where("task", "==", c.id).get()).docs.map(x => x.data()).filter(v => v.at);
     let s, who;
@@ -110,20 +112,24 @@ for (const h of homes) {
       s = fromNum(dnum(dd) + e); who = (p + 1) % N;
     }
     if (dnum(s) > dnum(date)) continue;
-    (due[who] = due[who] || []).push({ task: c.id, last: false });
+    (dueC[who] = dueC[who] || []).push({ task: c.id, last: false });
   }
-  if (!Object.keys(due).length) console.log("Nothing left to do today (every task due today is already checked off).");
-  else console.log(`Due today for person slot(s): ${Object.keys(due).join(", ")}.`);
-  await metaRef.set({ date, at: new Date().toISOString() });
-  for (const t of toks.docs) {
-    const v = t.data(), who = +v.who;
-    if (!due[who]) continue;
-    if (Number.isNaN(who)) continue;
-    const L = W[v.lang === "fr" ? "fr" : "en"];
-    const list = due[who].map(x => (x.last ? L.last + " " : "") + (L[x.task] || CN[x.task] || x.task));
-    const txt = list.length > 1 ? list.slice(0, -1).join(", ") + L.and + list[list.length - 1] : list[0];
-    const r = Math.floor(Math.random() * L.titles.length);
-    if (await send(t, L.titles[r](people[who]), L.bodies[r](S.cat || "Yuki", txt))) sent++;
+  const upd = {};
+  if (doBase) { upd.date = date; upd.at = new Date().toISOString(); }
+  if (doCust) { upd.dateC = date; upd.atC = new Date().toISOString(); }
+  await metaRef.set(upd, { merge: true });
+  for (const [label, due] of [["main", dueB], ["own chores", dueC]]) {
+    if (!Object.keys(due).length) { if ((label === "main" && doBase) || (label !== "main" && doCust)) console.log(`${label}: nothing left to do for anyone.`); continue; }
+    console.log(`${label}: due for ` + Object.entries(due).map(([w, l]) => `${people[w] ? "slot " + (+w + 1) : "?"} (${l.map(x => x.task.startsWith("c_") ? "own chore" : x.task).join(", ")})`).join("; "));
+    for (const t of toks.docs) {
+      const v = t.data(), who = +v.who;
+      if (Number.isNaN(who) || !due[who]) continue;
+      const L = W[v.lang === "fr" ? "fr" : "en"];
+      const list = due[who].map(x => (x.last ? L.last + " " : "") + (L[x.task] || CN[x.task] || x.task));
+      const txt = list.length > 1 ? list.slice(0, -1).join(", ") + L.and + list[list.length - 1] : list[0];
+      const r = Math.floor(Math.random() * L.bodies.length);
+      if (await send(t, L.title(people[who], txt), L.bodies[r](S.cat || "Yuki"))) sent++;
+    }
   }
 }
 console.log(`Done. Notifications sent: ${sent}`);
