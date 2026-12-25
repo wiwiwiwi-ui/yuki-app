@@ -84,7 +84,7 @@ for (const h of homes) {
 
   const custom = (Array.isArray(S.custom) ? S.custom : []).filter(c => c && /^c_[a-z0-9]{3,12}$/.test(c.id) && String(c.name || "").trim()).slice(0, 20);
   const CN = Object.fromEntries(custom.map(c => [c.id, String(c.name).trim().slice(0, 40)]));
-  const TASKS = [...BASE_TASKS, ...custom.map(c => c.id)];
+  const TASKS = [...BASE_TASKS];
   const N = people.length, every = { ...(S.every || {}), ...Object.fromEntries(custom.map(c => [c.id, c.every])) }, due = {};
   for (const task of TASKS) {
     const e = Math.max(1, Math.min(365, Math.round(+every[task] || DEFE[task] || 7)));
@@ -94,6 +94,23 @@ for (const h of homes) {
     if ((await h.collection("log").doc(`${task}-${s}`).get()).exists) continue;
     const who = ((k % N) + N) % N;
     (due[who] = due[who] || []).push({ task, last: e > 1 && end === date && s !== date });
+  }
+  // Custom chores: next turn = person after whoever did it last, due "every" days after it was done.
+  const dayOf = iso => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: S.tz || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)); } catch (e) { return String(iso).slice(0, 10); } };
+  for (const [idx, c] of custom.entries()) {
+    const e = Math.max(1, Math.min(365, Math.round(+c.every) || 7));
+    const logs = (await h.collection("log").where("task", "==", c.id).get()).docs.map(x => x.data()).filter(v => v.at);
+    let s, who;
+    if (!logs.length) { s = /^\d{4}-\d{2}-\d{2}$/.test(c.start || "") && c.start <= date ? c.start : date; who = ((idx % N) + N) % N; }
+    else {
+      const last = logs.sort((a, b) => String(a.at).localeCompare(String(b.at))).pop();
+      let p = Number.isInteger(last.who) && last.who >= 0 && last.who < N ? last.who : people.indexOf(String(last.by || ""));
+      if (p < 0) p = 0;
+      let dd = dayOf(last.at); if (/^\d{4}-\d{2}-\d{2}$/.test(last.s || "") && dnum(dd) < dnum(last.s)) dd = last.s;
+      s = fromNum(dnum(dd) + e); who = (p + 1) % N;
+    }
+    if (dnum(s) > dnum(date)) continue;
+    (due[who] = due[who] || []).push({ task: c.id, last: false });
   }
   if (!Object.keys(due).length) console.log("Nothing left to do today (every task due today is already checked off).");
   else console.log(`Due today for person slot(s): ${Object.keys(due).join(", ")}.`);
