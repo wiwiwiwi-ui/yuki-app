@@ -10,7 +10,7 @@ self.addEventListener("notificationclick", e => {
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(clients.claim()));
 
-importScripts("./config.js?v=202612231242");
+importScripts("./config.js?v=202612251922");
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
 
 const C = self.YUKI_CONFIG || {};

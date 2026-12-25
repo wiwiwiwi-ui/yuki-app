@@ -11,7 +11,7 @@ const [owner = "", repo = ""] = (process.env.GITHUB_REPOSITORY || "").split("/")
 const SITE = process.env.SITE_URL || `https://${owner.toLowerCase()}.github.io/${repo}/`;
 const TEST = process.env.TEST === "true";
 const NOTE_TO = (process.env.NOTE_TO || "").trim().toLowerCase(), NOTE_TEXT = (process.env.NOTE_TEXT || "").trim().slice(0, 300);
-const TASKS = ["feed", "litter", "change"], DEFE = { feed: 1, litter: 1, change: 7 };
+const BASE_TASKS = ["feed", "litter", "change"], DEFE = { feed: 1, litter: 1, change: 7 };
 
 const W = {
   en: { feed: "feeding", litter: "scooping the litter", change: "the deep clean", last: "last day for", and: " and ",
@@ -82,9 +82,12 @@ for (const h of homes) {
   const meta = (await metaRef.get()).data() || {};
   if (meta.date === date) { console.log(`Today's reminder already went out at ${meta.at || "?"}.`); continue; }
 
-  const N = people.length, every = S.every || {}, due = {};
+  const custom = (Array.isArray(S.custom) ? S.custom : []).filter(c => c && /^c_[a-z0-9]{3,12}$/.test(c.id) && String(c.name || "").trim()).slice(0, 20);
+  const CN = Object.fromEntries(custom.map(c => [c.id, String(c.name).trim().slice(0, 40)]));
+  const TASKS = [...BASE_TASKS, ...custom.map(c => c.id)];
+  const N = people.length, every = { ...(S.every || {}), ...Object.fromEntries(custom.map(c => [c.id, c.every])) }, due = {};
   for (const task of TASKS) {
-    const e = Math.max(1, Math.min(90, Math.round(+every[task] || DEFE[task])));
+    const e = Math.max(1, Math.min(365, Math.round(+every[task] || DEFE[task] || 7)));
     const k = Math.floor((dnum(date) - dnum(S.start)) / e);
     const s = fromNum(dnum(S.start) + k * e), end = fromNum(dnum(s) + e - 1);
     if (s !== date && end !== date) continue;
@@ -100,7 +103,7 @@ for (const h of homes) {
     if (!due[who]) continue;
     if (Number.isNaN(who)) continue;
     const L = W[v.lang === "fr" ? "fr" : "en"];
-    const list = due[who].map(x => (x.last ? L.last + " " : "") + L[x.task]);
+    const list = due[who].map(x => (x.last ? L.last + " " : "") + (L[x.task] || CN[x.task] || x.task));
     const txt = list.length > 1 ? list.slice(0, -1).join(", ") + L.and + list[list.length - 1] : list[0];
     const r = Math.floor(Math.random() * L.titles.length);
     if (await send(t, L.titles[r](people[who]), L.bodies[r](S.cat || "Yuki", txt))) sent++;

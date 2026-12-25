@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612231242";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612251922";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -72,6 +72,7 @@ main{padding:8px 0 120px}
 .task{border-radius:28px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:10px;position:relative;border:2px solid transparent;
 box-shadow:0 8px 0 -2px rgba(170,100,70,.12)}
 .task::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.75);border-radius:22px;pointer-events:none}
+.task.cust{background:#fde4ea}.day i.cust{background:#fde4ea}.cust .big{background:#f7b8c4;color:#5a3a32}.crow .cname{flex:1 1 150px;min-width:0}.crow .rm{min-height:0;width:34px;height:34px;padding:0}.addc{margin-top:4px}.chint{margin:2px 4px}
 .task.feed{background:var(--mint)}.task.litter{background:var(--lilac)}.task.change{background:var(--peach)}
 .task.done{border-color:var(--mintD)}
 .th{display:flex;gap:12px;align-items:center}
@@ -602,7 +603,11 @@ footer{color:var(--mute);font-size:13px;padding:16px 0 0;text-align:center}
 
 <script>
 {
-const TASKS=["feed","litter","change"];
+const BASE_T=["feed","litter","change"];let TASKS=[...BASE_T];
+const isCust=k=>!BASE_T.includes(k);const cust=k=>(S.custom||[]).find(c=>c.id===k);
+const tN=(x,k)=>BASE_T.includes(k)?x[k]:((cust(k)||{}).name||"?");const tS=(x,k)=>BASE_T.includes(k)?x[k+"S"]:tN(x,k);
+const tSub=(x,k)=>BASE_T.includes(k)?x[k+"Sub"]:x.everyN(ev(k));
+function syncTasks(){TASKS=[...BASE_T,...(S.custom||[]).map(c=>c.id)];(S.custom||[]).forEach(c=>{S.every[c.id]=c.every})}
 const T={
 fr:{app:"Le tour de Yuki",closT:c=>`Le placard de ${c}`,sWin:"❄ Hiver",sXmas:"❄ Temps des fêtes",sHal:"Halloween",sBday:"Anniversaire !",qCloset:"Placard",qAlbum:"Album",mHappy:c=>`${c} est content, tout est fait ♡`,mPout:c=>`${c} attend son repas…`,mOk:c=>`${c} se repose`,closP:"Chaque tâche cochée donne une étoile à la maison, et chaque photo ajoutée à l'album compte aussi. Ça débloque les tenues de Yuki, même ses vrais vêtements. Celle que tu choisis s'affiche sur Yuki pour tout le monde.",
 acc:{none:"Rien",bow:"Nœud",scarf:"Foulard",glasses:"Lunettes",beret:"Béret",flowers:"Fleurs",santa:"Bonnet de Noël",polo:"Polo rose",sailor:"Chemise marin",puffer:"Doudoune",lace:"Col en dentelle",crochet:"Chapeau de fête",jester:"Bonnet doudou",reindeer:"Pull renne",jersey:"Maillot YUKI"},need:n=>`★ ${n} pour débloquer`,needP:n=>`Ajoute ${n} photos pour débloquer`,
@@ -630,7 +635,7 @@ nextTurn:d=>`Prochain tour : ${d}`,gcal:(x,n)=>`${x} (tous les ${n} j)`,
 iphone:n=>`Sur iPhone avec Rappels : nouveau rappel, Répéter, Personnalisé, tous les ${n} jours.`,
 evt:(n,x,c)=>`Tour de ${n} pour ${c} : ${x}`,evtD:"Ouvre le tour de Yuki et coche quand c'est fait.",
 set:"Petits réglages",lCat:"Nom du chat",lNames:"Les personnes, dans l'ordre",addP:"+ Ajouter une personne",rm:"Retirer",person:i=>`Personne ${i}`,
-lFreq:"À quelle fréquence",every:"tous les",days:"jours",lStart:"Premier jour de la rotation",lTime:"Heure du rappel (à l'heure près)",
+lFreq:"À quelle fréquence",every:"tous les",days:"jours",addChore:"+ Ajouter une tâche",choreName:"Nom de la tâche (ex. fontaine à eau)",choreRm:"Enlever",everyN:e=>e===1?"Chaque jour":`Tous les ${e} jours`,customHint:"Ajoute tes propres tâches : elles tournent entre tout le monde et envoient un rappel à la bonne personne.",lStart:"Premier jour de la rotation",lTime:"Heure du rappel",
 save:"Enregistrer",saved:"Enregistré.",saveErr:"Ça n'a pas été enregistré. Réessaie.",
 setup:"Certains noms sont des exemples. Ouvre Réglages tout en bas pour mettre les vrais noms.",
 readOnly:"Tu peux voir la page mais pas cocher. Demande à la personne qui l'a créée de t'ajouter comme Éditeur dans Partager.",
@@ -662,7 +667,7 @@ nextTurn:d=>`Next turn: ${d}`,gcal:(x,n)=>`${x} (every ${n} d)`,
 iphone:n=>`On iPhone with Reminders: new reminder, Repeat, Custom, every ${n} days.`,
 evt:(n,x,c)=>`${n}'s turn for ${c}: ${x}`,evtD:"Open Yuki's rota and check it off when it's done.",
 set:"Tweak things",lCat:"Cat's name",lNames:"The people, in order",addP:"+ Add a person",rm:"Remove",person:i=>`Person ${i}`,
-lFreq:"How often",every:"every",days:"days",lStart:"First day of the rotation",lTime:"Reminder time (to the hour)",
+lFreq:"How often",every:"every",days:"days",addChore:"+ Add a chore",choreName:"Chore name (e.g. water fountain)",choreRm:"Remove",everyN:e=>e===1?"Every day":`Every ${e} days`,customHint:"Add your own chores: they rotate between everyone and send a reminder to whoever's turn it is.",lStart:"First day of the rotation",lTime:"Reminder time",
 save:"Save",saved:"Saved.",saveErr:"That didn't save. Try again.",
 setup:"Some names are samples. Open Settings at the very bottom to put in the real names.",
 readOnly:"You can see the page but not check things off. Ask the person who made it to add you as an Editor in Share.",
@@ -678,7 +683,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("cat.lang2")||"en";
-let S=JSON.parse(JSON.stringify(DEF)),hasSettings=false,log={},me=store.get("cat.me"),db=null,canWrite=true,dbState="loading",pendingUndo=null,flash={},photoIx=null,formPeople=null;
+let S=JSON.parse(JSON.stringify(DEF)),hasSettings=false,log={},me=store.get("cat.me"),db=null,canWrite=true,dbState="loading",pendingUndo=null,flash={},photoIx=null,formPeople=null,formCust=null;
 const t=()=>T[lang];
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -688,7 +693,7 @@ const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const today=()=>ymd(new Date());
 const N=()=>Math.max(1,S.people.length);
 const modN=k=>((k%N())+N())%N();
-const ev=k=>Math.max(1,Math.min(90,Math.round(+S.every[k]||DEF.every[k])));
+const ev=k=>Math.max(1,Math.min(365,Math.round(+S.every[k]||DEF.every[k]||7)));
 function occ(task,d){const e=ev(task),k=Math.floor((dnum(d)-dnum(S.start))/e),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
 function occK(task,k){const e=ev(task),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
 const fmtDay=(s,o)=>parse(s).toLocaleDateString(t().loc,o||{weekday:"long",day:"numeric",month:"long"});
@@ -700,6 +705,7 @@ const col=i=>"c"+(i%8);
 const isDone=o=>!!(log[o.id]&&log[o.id].at);
 
 const ICON={
+cust:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.6 10.4L40 18l-8.6 7.6L34 37l-10-6-10 6 2.6-11.4L8 18l11.4-1.6z" fill="#f7b8c4" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>',
 feed:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h38c0 10-8 16-19 16S5 34 5 24z" fill="#f0a3a0"/><path d="M5 24h38" stroke="#fff" stroke-width="2"/><circle cx="16" cy="20" r="4" fill="#c98f61"/><circle cx="24" cy="17" r="4" fill="#c98f61"/><circle cx="32" cy="20" r="4" fill="#c98f61"/><path d="M20 31l4 3 4-3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
 litter:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 5l-7 17" stroke="#e99a9c" stroke-width="3.5" stroke-linecap="round"/><path d="M17 20h12l-2 7H19z" fill="#e99a9c"/><rect x="5" y="26" width="38" height="15" rx="7" fill="#f7aeb0"/><path d="M9 28h30" stroke="#fff" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>',
 change:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="22" width="36" height="18" rx="8" fill="#ffb48c"/><circle cx="16" cy="14" r="5" fill="#ffe1c2"/><circle cx="27" cy="10" r="4" fill="#fff0dc"/><circle cx="34" cy="17" r="3" fill="#ffe1c2"/><path d="M14 31l3 3 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
@@ -751,7 +757,7 @@ function renderBanners(){try{renderFun()}catch(e){}
     const os=TASKS.map(k=>occ(k,d)),daily=os.filter(o=>o.e===1);
     if(os.filter(o=>o.end===d).every(isDone)&&daily.every(isDone))out.push(["ok",x.allDone(cat())]);
     else if(new Date().getHours()>=20&&daily.some(o=>!isDone(o)))out.push(["warn",x.late]);
-    const last=os.filter(o=>o.e>1&&o.end===d&&!isDone(o)).map(o=>x[o.task]);
+    const last=os.filter(o=>o.e>1&&o.end===d&&!isDone(o)).map(o=>tN(x,o.task));
     if(last.length)out.push(["warn",x.lastDay(last.join(", "))]);
   }
   $("banners").innerHTML=out.map(([c,m])=>`<p class="banner ${c}">${esc(m)}</p>`).join("");
@@ -761,8 +767,8 @@ function renderTasks(){
   $("tasks").innerHTML=TASKS.map(k=>{
     const o=occ(k,today()),v=log[o.id],ok=isDone(o);
     const due=o.e===1?x.dueToday(nm(o.who)):x.dueBy(nm(o.who),fmtDay(o.end,{weekday:"long",day:"numeric",month:"long"}));
-    return `<div class="task ${k}${ok?" done":""}">
-      <div class="th"><span class="ico">${ICON[k]}</span><div><h2>${esc(x[k])}</h2><p>${esc(x[k+"Sub"])}</p></div></div>
+    return `<div class="task ${isCust(k)?"cust":k}${ok?" done":""}">
+      <div class="th"><span class="ico">${ICON[k]||ICON.cust}</span><div><h2>${esc(tN(x,k))}</h2><p>${esc(tSub(x,k))}</p></div></div>
       <p class="note">${esc(due)}</p><div class="state">${esc(ok?x.doneBy(v.by,fmtAt(v.at)):x.notDone)}</div>
       ${ok?`<div class="thanks"><img src="img/p5.jpg" alt=""><span>${esc(x.thanks(cat()))}</span></div>
         <button type="button" class="link" data-undo="${k}" ${can?"":"disabled"}>${esc(pendingUndo===k?x.undoSure:x.undo)}</button>`
@@ -774,7 +780,7 @@ function renderDays(){
   for(let i=0;i<7;i++){const d=add(d0,i),os=TASKS.map(k=>occ(k,d)).filter(o=>o.s===d);
     const main=os.length?os[0].who:occ("feed",d).who;
     h+=`<div class="day${i?"":" now"}"><b>${esc(i?fmtDay(d,{weekday:"short",day:"numeric"}):x.today)}</b><div class="av ${col(main)}">${ini(nm(main))}</div>`+
-      os.map(o=>`<i class="${o.task}">${esc(x[o.task+"S"])} · ${esc(nm(o.who))}</i>`).join("")+`</div>`}
+      os.map(o=>`<i class="${isCust(o.task)?"cust":o.task}">${esc(tS(x,o.task))} · ${esc(nm(o.who))}</i>`).join("")+`</div>`}
   $("days").innerHTML=h;
 }
 function renderHist(){
@@ -785,7 +791,7 @@ function renderHist(){
   Object.values(log).forEach(v=>{});
   rows.sort((a,b)=>b.s.localeCompare(a.s)||TASKS.indexOf(a.task)-TASKS.indexOf(b.task));
   $("hist").innerHTML=rows.slice(0,30).map(o=>{const v=log[o.id];
-    return `<tr><td data-l="${esc(x.hD)}">${esc(fmtDay(o.s,{weekday:"short",day:"numeric",month:"short"}))}</td><td data-l="${esc(x.hT)}">${esc(x[o.task+"S"])}</td><td data-l="${esc(x.hW)}">${esc(nm(o.who))}</td>`+
+    return `<tr><td data-l="${esc(x.hD)}">${esc(fmtDay(o.s,{weekday:"short",day:"numeric",month:"short"}))}</td><td data-l="${esc(x.hT)}">${esc(tS(x,o.task))}</td><td data-l="${esc(x.hW)}">${esc(nm(o.who))}</td>`+
       (v&&v.at?`<td data-l="${esc(x.hS)}">${esc(x.doneBy(v.by,fmtAt(v.at)))}</td>`:`<td class="miss" data-l="${esc(x.hS)}">${esc(x.missed)}</td>`)+`</tr>`}).join("");
   $("histEmpty").hidden=rows.length>0;
 }
@@ -801,7 +807,7 @@ function gcal(text,d,interval){
 function renderRem(){
   const x=t(),groups={};TASKS.forEach(k=>{(groups[ev(k)]=groups[ev(k)]||[]).push(k)});
   $("rem").innerHTML=S.people.map((n,i)=>{
-    const g=Object.entries(groups).map(([e,ks])=>{const nx=nextFor(ks[0],i),start=dnum(nx.s)<dnum(today())?today():nx.s,label=ks.map(k=>x[k+"S"]).join(" + "),iv=+e*N();return {label,start,iv}});
+    const g=Object.entries(groups).map(([e,ks])=>{const nx=nextFor(ks[0],i),start=dnum(nx.s)<dnum(today())?today():nx.s,label=ks.map(k=>tS(x,k)).join(" + "),iv=+e*N();return {label,start,iv}});
     const soon=g.map(z=>z.start).sort()[0];
     return `<div class="person"><div class="av ${col(i)}">${ini(n)}</div><h3>${esc(n)}</h3><p>${esc(x.nextTurn(fmtDay(soon)))}</p><div class="btns">`+
       g.map(z=>`<a class="btn" href="${esc(gcal(x.evt(n,z.label,cat()),z.start,z.iv))}" target="_blank" rel="noopener">${esc(x.gcal(z.label,z.iv))}</a>`).join("")+
@@ -812,8 +818,16 @@ function renderForm(force){
   const x=t();if(force||formPeople===null)formPeople=[...S.people];
   $("fCat").value=S.cat||"";$("fStart").value=S.start;$("fBday").value=S.bday?new Date().getFullYear()+"-"+S.bday:"";$("fTime").value=S.remind||"08:00";
   drawPeople();
-  $("freq").innerHTML=TASKS.map(k=>`<div class="frow"><b>${esc(x[k])}</b><span>${esc(x.every)}</span><input id="fE_${k}" type="number" min="1" max="90" inputmode="numeric" value="${ev(k)}" aria-label="${esc(x[k])}"><span>${esc(x.days)}</span></div>`).join("");
+  if(force||formCust===null)formCust=(S.custom||[]).map(c=>({...c}));
+  drawFreq();
 }
+function drawFreq(){const x=t();
+  $("freq").innerHTML=BASE_T.map(k=>`<div class="frow"><b>${esc(x[k])}</b><span>${esc(x.every)}</span><input id="fE_${k}" type="number" min="1" max="90" inputmode="numeric" value="${ev(k)}" aria-label="${esc(x[k])}"><span>${esc(x.days)}</span></div>`).join("")+
+    formCust.map((c,i)=>`<div class="frow crow"><input class="cname" id="fC${i}" maxlength="40" value="${esc(c.name)}" placeholder="${esc(x.choreName)}" aria-label="${esc(x.choreName)}"><span>${esc(x.every)}</span><input id="fCe${i}" type="number" min="1" max="365" inputmode="numeric" value="${c.every}" aria-label="${esc(x.lFreq)}"><span>${esc(x.days)}</span><button type="button" class="rm" data-crm="${i}" aria-label="${esc(x.choreRm)}">✕</button></div>`).join("")+
+    `<p class="small chint">${esc(x.customHint)}</p>`+(formCust.length<20?`<button type="button" class="link addc" id="addC">${esc(x.addChore)}</button>`:"")}
+function readCust(){formCust=formCust.map((c,i)=>({...c,name:$("fC"+i)?$("fC"+i).value:c.name,every:$("fCe"+i)?Math.round(+$("fCe"+i).value)||c.every:c.every}))}
+$("freq").addEventListener("click",e=>{if(e.target.closest("#addC")){readCust();formCust.push({id:"c_"+Math.random().toString(36).slice(2,9),name:"",every:7});drawFreq();const n=$("fC"+(formCust.length-1));n&&n.focus();return}
+  const r=e.target.closest("[data-crm]");if(r){readCust();formCust.splice(+r.dataset.crm,1);drawFreq()}});
 function drawPeople(){
   const x=t();
   $("people").innerHTML=formPeople.map((n,i)=>`<div class="prow"><span class="av ${col(i)}">${i+1}</span><input id="fP${i}" maxlength="30" autocomplete="off" value="${esc(n)}" placeholder="${esc(x.person(i+1))}" aria-label="${esc(x.person(i+1))}">`+
@@ -1063,7 +1077,7 @@ const Y=(()=>{
   return {react,party,eat,potty,chase,upd:stkUpd,goRest};
 })();
 
-$("lang").onclick=()=>{lang=lang==="fr"?"en":"fr";store.set("cat.lang2",lang);syncToken();renderNotif();renderInvite();readPeople();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();drawPeople();renderBy();renderExp();if(!$("who").hidden)drawWho()};
+$("lang").onclick=()=>{lang=lang==="fr"?"en":"fr";store.set("cat.lang2",lang);syncToken();renderNotif();renderInvite();readPeople();staticText();renderHero();renderBanners();renderTasks();renderDays();renderHist();renderRem();drawPeople();if(formCust){readCust();drawFreq()}renderBy();renderExp();if(!$("who").hidden)drawWho()};
 $("photoBtn").onclick=()=>{photoIx=(photoIx+1)%PH().length;setPhotos()};
 $("album").addEventListener("click",async e=>{
   const im=e.target.closest("[data-ph]");if(im){photoIx=+im.dataset.ph;setPhotos();$("photoBtn").scrollIntoView?.({behavior:"smooth",block:"center"});return}
@@ -1112,8 +1126,9 @@ $("form").addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("saveMsg").textContent=t().saveErr;return}
   readPeople();
   const people=formPeople.map((v,i)=>v.trim()||t().person(i+1)).slice(0,20);
-  const every={};TASKS.forEach(k=>{const v=Math.round(+$("fE_"+k).value);every[k]=v>=1&&v<=90?v:DEF.every[k]});
-  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every,bday:($("fBday").value||"").slice(5)};
+  const every={};BASE_T.forEach(k=>{const v=Math.round(+$("fE_"+k).value);every[k]=v>=1&&v<=90?v:DEF.every[k]});
+  readCust();const custom=formCust.map(c=>({id:c.id,name:String(c.name||"").trim().slice(0,40),every:Math.max(1,Math.min(365,Math.round(+c.every)||7))})).filter(c=>c.name);
+  const v={cat:$("fCat").value.trim()||DEF.cat,people:people.length?people:[DEF.people[0]],start:$("fStart").value||S.start,remind:$("fTime").value||"08:00",every,custom,bday:($("fBday").value||"").slice(5)};
   $("saveBtn").disabled=true;$("saveMsg").textContent="";
   try{await db.doc("app/settings").set(v);$("saveMsg").textContent=t().saved;if(me!==null&&+me>=v.people.length){me=null}}catch(err){$("saveMsg").textContent=t().saveErr}
   $("saveBtn").disabled=false;
@@ -1162,7 +1177,7 @@ function startDb(code,d){
       const ppl=Array.isArray(v.people)&&v.people.length?v.people:DEF.people;
       const e=v.every&&typeof v.every==="object"?v.every:{};
       S={cat:String(v.cat||DEF.cat),people:ppl.slice(0,20).map(String),start:/^\d{4}-\d{2}-\d{2}$/.test(v.start||"")?v.start:DEF.start,remind:/^\d{2}:\d{2}$/.test(v.remind||"")?v.remind:"08:00",
-        every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change},bday:/^\d{2}-\d{2}$/.test(v.bday||"")?v.bday:""};}
+        every:{feed:+e.feed||DEF.every.feed,litter:+e.litter||DEF.every.litter,change:+e.change||DEF.every.change},bday:/^\d{2}-\d{2}$/.test(v.bday||"")?v.bday:"",custom:(Array.isArray(v.custom)?v.custom:[]).filter(c=>c&&/^c_[a-z0-9]{3,12}$/.test(c.id)&&String(c.name||"").trim()).slice(0,20).map(c=>({id:c.id,name:String(c.name).trim().slice(0,40),every:Math.max(1,Math.min(365,Math.round(+c.every)||7))}))};syncTasks();}
     else if(!s.metadata.fromCache)hasSettings=false;
     if(!s.metadata.fromCache){dbState="ok";clearTimeout(timer)}
     const f=document.activeElement&&$("form").contains(document.activeElement);renderAll();if(!f)renderForm(true);renderNotif();
@@ -1195,7 +1210,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612231242"></script>
-<script type="module" src="firebase-init.js?v=202612231242"></script>
+<script src="config.js?v=202612251922"></script>
+<script type="module" src="firebase-init.js?v=202612251922"></script>
 </body>
 </html>
