@@ -96,9 +96,13 @@ for (const h of homes) {
     const who = () => { if (st.m !== null) return st.m; for (let i = 0; i < 3 * N && st.skip[st.q] > 0; i++) { st.skip[st.q]--; st.q = (st.q + 1) % N; } return st.q; };
     let lastD = null;
     for (const v of logs) {
-      const a = who(); let d = Number.isInteger(v.who) && v.who >= 0 && v.who < N ? v.who : people.indexOf(String(v.by || "")); if (d < 0) d = a;
-      if (st.m !== null) st.m = null; else st.q = (st.q + 1) % N;
-      if (d !== a) { st.m = a; st.skip[d] = (st.skip[d] || 0) + 1; }
+      let d = Number.isInteger(v.who) && v.who >= 0 && v.who < N ? v.who : people.indexOf(String(v.by || ""));
+      if (String(v.at) < "2026-12-29T00:00:00Z") { if (d < 0) d = st.q; st.q = (d + 1) % N; st.m = null; st.skip = {}; } // older check-offs: next = person after whoever did it
+      else {
+        const a = who(); if (d < 0) d = a;
+        if (st.m !== null) st.m = null; else st.q = (st.q + 1) % N;
+        if (d !== a) { st.m = a; st.skip[d] = (st.skip[d] || 0) + 1; }
+      }
       let D = dayOf(v.at); if (/^\d{4}-\d{2}-\d{2}$/.test(v.s || "") && dnum(D) < dnum(v.s)) D = v.s; lastD = D;
     }
     return { any: logs.length > 0, lastD, who: who() };

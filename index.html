@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612290054";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612290453";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -700,12 +700,15 @@ const ev=k=>Math.max(1,Math.min(365,Math.round(+S.every[k]||DEF.every[k]||7)));
 // that person does the next one, and the helper's own next turn is skipped once. Dates count from when it was done.
 const ldate=iso=>ymd(new Date(iso));
 const isRot=k=>k==="change"||isCust(k);
+const ROT_FROM="2026-12-29T00:00:00Z"; // check-offs before this used the old rule: next turn = person after whoever did it
 function rotState(k){const n=N(),c=cust(k)||{},idx=Math.max(0,(S.custom||[]).findIndex(z=>z.id===k));
   const logs=Object.values(log).filter(v=>v&&v.task===k&&v.at).sort((a,b)=>a.at<b.at?-1:1);
   const st={q:k==="change"?0:((idx%n)+n)%n,m:null,skip:{},last:null,lastD:null};
-  for(const v of logs){const a=rotWho(st,n);let d=Number.isInteger(v.who)&&v.who>=0&&v.who<n?v.who:S.people.indexOf(v.by);if(d<0)d=a;
+  for(const v of logs){let d=Number.isInteger(v.who)&&v.who>=0&&v.who<n?v.who:S.people.indexOf(v.by);
+    if(v.at<ROT_FROM){if(d<0)d=st.q;st.q=(d+1)%n;st.m=null;st.skip={}}
+    else{const a=rotWho(st,n);if(d<0)d=a;
     if(st.m!==null)st.m=null;else st.q=(st.q+1)%n;
-    if(d!==a){st.m=a;st.skip[d]=(st.skip[d]||0)+1}
+    if(d!==a){st.m=a;st.skip[d]=(st.skip[d]||0)+1}}
     let D=ldate(v.at);if(v.s&&dnum(D)<dnum(v.s))D=v.s;st.last=v;st.lastD=D}
   return st}
 function rotWho(st,n){if(st.m!==null)return st.m;for(let i=0;i<3*n&&st.skip[st.q]>0;i++){st.skip[st.q]--;st.q=(st.q+1)%n}return st.q}
@@ -1237,7 +1240,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612290054"></script>
-<script type="module" src="firebase-init.js?v=202612290054"></script>
+<script src="config.js?v=202612290453"></script>
+<script type="module" src="firebase-init.js?v=202612290453"></script>
 </body>
 </html>
