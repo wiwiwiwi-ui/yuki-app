@@ -88,8 +88,24 @@ for (const h of homes) {
   const CN = Object.fromEntries(custom.map(c => [c.id, String(c.name).trim().slice(0, 40)]));
   const N = people.length, every = S.every || {};
   const dueB = {}, dueC = {};
+  const dayOf = iso => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: S.tz || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)); } catch (e) { return String(iso).slice(0, 10); } };
+  // Turn-swapping chores (deep clean + own chores): whoever was covered does the next one; the helper skips their next turn once.
+  async function rotNext(task, q0) {
+    const logs = (await h.collection("log").where("task", "==", task).get()).docs.map(x => x.data()).filter(v => v.at).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    const st = { q: q0, m: null, skip: {} };
+    const who = () => { if (st.m !== null) return st.m; for (let i = 0; i < 3 * N && st.skip[st.q] > 0; i++) { st.skip[st.q]--; st.q = (st.q + 1) % N; } return st.q; };
+    let lastD = null;
+    for (const v of logs) {
+      const a = who(); let d = Number.isInteger(v.who) && v.who >= 0 && v.who < N ? v.who : people.indexOf(String(v.by || "")); if (d < 0) d = a;
+      if (st.m !== null) st.m = null; else st.q = (st.q + 1) % N;
+      if (d !== a) { st.m = a; st.skip[d] = (st.skip[d] || 0) + 1; }
+      let D = dayOf(v.at); if (/^\d{4}-\d{2}-\d{2}$/.test(v.s || "") && dnum(D) < dnum(v.s)) D = v.s; lastD = D;
+    }
+    return { any: logs.length > 0, lastD, who: who() };
+  }
   if (doBase) for (const task of BASE_TASKS) {
     const e = Math.max(1, Math.min(365, Math.round(+every[task] || DEFE[task] || 7)));
+    if (task === "change") { const r = await rotNext("change", 0); if (r.any) { if (dnum(r.lastD) + e <= dnum(date)) (dueB[r.who] = dueB[r.who] || []).push({ task, last: false }); continue; } }
     const k = Math.floor((dnum(date) - dnum(S.start)) / e);
     const s = fromNum(dnum(S.start) + k * e), end = fromNum(dnum(s) + e - 1);
     if (s !== date && end !== date) continue;
@@ -97,22 +113,12 @@ for (const h of homes) {
     const who = ((k % N) + N) % N;
     (dueB[who] = dueB[who] || []).push({ task, last: e > 1 && end === date && s !== date });
   }
-  // Custom chores: next turn = person after whoever did it last, due "every" days after it was done.
-  const dayOf = iso => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: S.tz || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)); } catch (e) { return String(iso).slice(0, 10); } };
   if (doCust) for (const [idx, c] of custom.entries()) {
     const e = Math.max(1, Math.min(365, Math.round(+c.every) || 7));
-    const logs = (await h.collection("log").where("task", "==", c.id).get()).docs.map(x => x.data()).filter(v => v.at);
-    let s, who;
-    if (!logs.length) { s = /^\d{4}-\d{2}-\d{2}$/.test(c.start || "") && c.start <= date ? c.start : date; who = ((idx % N) + N) % N; }
-    else {
-      const last = logs.sort((a, b) => String(a.at).localeCompare(String(b.at))).pop();
-      let p = Number.isInteger(last.who) && last.who >= 0 && last.who < N ? last.who : people.indexOf(String(last.by || ""));
-      if (p < 0) p = 0;
-      let dd = dayOf(last.at); if (/^\d{4}-\d{2}-\d{2}$/.test(last.s || "") && dnum(dd) < dnum(last.s)) dd = last.s;
-      s = fromNum(dnum(dd) + e); who = (p + 1) % N;
-    }
+    const r = await rotNext(c.id, ((idx % N) + N) % N);
+    const s = r.any ? fromNum(dnum(r.lastD) + e) : (/^\d{4}-\d{2}-\d{2}$/.test(c.start || "") && c.start <= date ? c.start : date);
     if (dnum(s) > dnum(date)) continue;
-    (dueC[who] = dueC[who] || []).push({ task: c.id, last: false });
+    (dueC[r.who] = dueC[r.who] || []).push({ task: c.id, last: false });
   }
   const upd = {};
   if (doBase) { upd.date = date; upd.at = new Date().toISOString(); }

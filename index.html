@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // Picks up new versions of Yuki's rota right away, even from the home-screen app.
-(function(){var V="202612252038";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var V="202612290054";function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==V){var q=new URLSearchParams(location.search);if(q.get("v")===j.v)return;q.set("v",j.v);location.replace(location.pathname+"?"+q.toString())}}).catch(function(){})}
  chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
@@ -696,18 +696,30 @@ const today=()=>ymd(new Date());
 const N=()=>Math.max(1,S.people.length);
 const modN=k=>((k%N())+N())%N();
 const ev=k=>Math.max(1,Math.min(365,Math.round(+S.every[k]||DEF.every[k]||7)));
-// Custom chores: the next turn goes to the person after whoever did it last, counted from the day it was done.
+// Turn-swapping chores (deep clean + your own chores): when someone covers another person's turn,
+// that person does the next one, and the helper's own next turn is skipped once. Dates count from when it was done.
 const ldate=iso=>ymd(new Date(iso));
-function custOcc(k){const e=ev(k),n=N(),idx=Math.max(0,(S.custom||[]).findIndex(c=>c.id===k)),c=cust(k)||{},td=today();
-  let last=null;for(const v of Object.values(log)){if(v&&v.task===k&&v.at&&(!last||v.at>last.at))last=v}
-  if(!last){const s0=c.start&&dnum(c.start)<=dnum(td)?c.start:td;return {task:k,e,k:0,s:s0,end:s0,who:((idx%n)+n)%n,id:`${k}-${s0}`,cust:true}}
-  let D=ldate(last.at);if(last.s&&dnum(D)<dnum(last.s))D=last.s;let p=Number.isInteger(last.who)&&last.who>=0&&last.who<n?last.who:S.people.indexOf(last.by);if(p<0)p=0;
-  if(dnum(td)<dnum(D)+e)return {task:k,e,k:0,s:last.s,end:last.s,who:p,id:`${k}-${last.s}`,cust:true,next:add(D,e),nextWho:(p+1)%n};
-  const s1=add(D,e);return {task:k,e,k:0,s:s1,end:s1,who:(p+1)%n,id:`${k}-${s1}`,cust:true}}
-function custPlan(k,days){const o=custOcc(k),out=[],td=today();let s0,w0;
-  if(isDone(o)){s0=o.next;w0=o.nextWho}else{s0=dnum(o.s)<dnum(td)?td:o.s;w0=o.who}
-  for(let j=0;j<60;j++){const sj=add(s0,j*o.e);if(dnum(sj)>dnum(td)+days)break;out.push({task:k,s:sj,who:modN(w0+j)})}return out}
-function occ(task,d){if(isCust(task))return custOcc(task);const e=ev(task),k=Math.floor((dnum(d)-dnum(S.start))/e),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
+const isRot=k=>k==="change"||isCust(k);
+function rotState(k){const n=N(),c=cust(k)||{},idx=Math.max(0,(S.custom||[]).findIndex(z=>z.id===k));
+  const logs=Object.values(log).filter(v=>v&&v.task===k&&v.at).sort((a,b)=>a.at<b.at?-1:1);
+  const st={q:k==="change"?0:((idx%n)+n)%n,m:null,skip:{},last:null,lastD:null};
+  for(const v of logs){const a=rotWho(st,n);let d=Number.isInteger(v.who)&&v.who>=0&&v.who<n?v.who:S.people.indexOf(v.by);if(d<0)d=a;
+    if(st.m!==null)st.m=null;else st.q=(st.q+1)%n;
+    if(d!==a){st.m=a;st.skip[d]=(st.skip[d]||0)+1}
+    let D=ldate(v.at);if(v.s&&dnum(D)<dnum(v.s))D=v.s;st.last=v;st.lastD=D}
+  return st}
+function rotWho(st,n){if(st.m!==null)return st.m;for(let i=0;i<3*n&&st.skip[st.q]>0;i++){st.skip[st.q]--;st.q=(st.q+1)%n}return st.q}
+function custOcc(k){const e=ev(k),n=N(),c=cust(k)||{},td=today(),st=rotState(k);
+  if(!st.last){if(k==="change"){const o=fixedOcc(k,td);return o}const s0=c.start&&dnum(c.start)<=dnum(td)?c.start:td;return {task:k,e,k:0,s:s0,end:s0,who:rotWho(st,n),id:`${k}-${s0}`,cust:true}}
+  const L=st.last,D=st.lastD;
+  if(dnum(td)<dnum(D)+e){const w=Number.isInteger(L.who)&&L.who>=0&&L.who<n?L.who:Math.max(0,S.people.indexOf(L.by));return {task:k,e,k:0,s:L.s,end:L.s,who:w,id:`${k}-${L.s}`,cust:true,next:add(D,e),nextWho:rotWho(st,n)}}
+  const s1=add(D,e);return {task:k,e,k:0,s:s1,end:s1,who:rotWho(st,n),id:`${k}-${s1}`,cust:true}}
+function custPlan(k,days){const o=custOcc(k),out=[],td=today(),n=N();
+  if(!o.cust){if(o.s>=td&&dnum(o.s)<=dnum(td)+days)out.push({task:k,s:o.s,who:o.who});return out}
+  const st=rotState(k);let s0;if(isDone(o)){s0=o.next}else{s0=dnum(o.s)<dnum(td)?td:o.s;st.lastD=null}
+  for(let j=0;j<60;j++){const sj=add(s0,j*o.e);if(dnum(sj)>dnum(td)+days)break;const w=rotWho(st,n);out.push({task:k,s:sj,who:w});if(st.m!==null)st.m=null;else st.q=(st.q+1)%n}return out}
+function fixedOcc(task,d){const e=ev(task),k=Math.floor((dnum(d)-dnum(S.start))/e),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
+function occ(task,d){if(isRot(task))return custOcc(task);const e=ev(task),k=Math.floor((dnum(d)-dnum(S.start))/e),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
 function occK(task,k){const e=ev(task),s=add(S.start,k*e);return {task,e,k,s,end:add(s,e-1),who:modN(k),id:`${task}-${s}`}}
 const fmtDay=(s,o)=>parse(s).toLocaleDateString(t().loc,o||{weekday:"long",day:"numeric",month:"long"});
 const fmtAt=iso=>{const d=new Date(iso),tm=d.toLocaleTimeString(t().loc,{hour:"2-digit",minute:"2-digit"});return ymd(d)===today()?tm:fmtDay(ymd(d),{weekday:"short",day:"numeric"})+" "+tm};
@@ -790,8 +802,8 @@ function renderTasks(){
 }
 function renderDays(){
   const d0=today(),x=t();let h="";
-  const plans=TASKS.filter(isCust).flatMap(k=>custPlan(k,6));
-  for(let i=0;i<7;i++){const d=add(d0,i),os=BASE_T.map(k=>occ(k,d)).filter(o=>o.s===d).concat(plans.filter(p=>p.s===d));
+  const plans=TASKS.filter(isRot).flatMap(k=>custPlan(k,6));
+  for(let i=0;i<7;i++){const d=add(d0,i),os=BASE_T.filter(k=>!isRot(k)).map(k=>occ(k,d)).filter(o=>o.s===d).concat(plans.filter(p=>p.s===d));
     const main=os.length?os[0].who:occ("feed",d).who;
     h+=`<div class="day${i?"":" now"}"><b>${esc(i?fmtDay(d,{weekday:"short",day:"numeric"}):x.today)}</b><div class="av ${col(main)}">${ini(nm(main))}</div>`+
       os.map(o=>`<i class="${isCust(o.task)?"cust":o.task}">${esc(tS(x,o.task))} · ${esc(nm(o.who))}</i>`).join("")+`</div>`}
@@ -799,8 +811,8 @@ function renderDays(){
 }
 function renderHist(){
   const x=t(),d0=today(),lim=dnum(d0)-14,rows=[];
-  for(const v of Object.values(log)){if(v&&v.at&&isCust(v.task)&&cust(v.task)&&dnum(v.s)>=lim)rows.push({task:v.task,s:v.s,who:Number.isInteger(v.who)?v.who:0,id:`${v.task}-${v.s}`})}
-  for(const k of BASE_T){let o=occ(k,d0);
+  for(const v of Object.values(log)){if(v&&v.at&&isRot(v.task)&&(v.task==="change"||cust(v.task))&&dnum(v.s)>=lim)rows.push({task:v.task,s:v.s,who:Number.isInteger(v.who)?v.who:0,id:`${v.task}-${v.s}`})}
+  for(const k of BASE_T.filter(k=>!isRot(k))){let o=occ(k,d0);
     for(let kk=o.k-1;kk>o.k-60;kk--){const p=occK(k,kk);if(dnum(p.end)<lim||dnum(p.s)<dnum(S.start))break;rows.push(p)}
     if(isDone(o))rows.push(o)}
   Object.values(log).forEach(v=>{});
@@ -820,7 +832,7 @@ function gcal(text,d,interval){
   return "https://calendar.google.com/calendar/render?"+p.toString();
 }
 function renderRem(){
-  const x=t(),groups={};BASE_T.forEach(k=>{(groups[ev(k)]=groups[ev(k)]||[]).push(k)});
+  const x=t(),groups={};BASE_T.filter(k=>!isRot(k)).forEach(k=>{(groups[ev(k)]=groups[ev(k)]||[]).push(k)});
   $("rem").innerHTML=S.people.map((n,i)=>{
     const g=Object.entries(groups).map(([e,ks])=>{const nx=nextFor(ks[0],i),start=dnum(nx.s)<dnum(today())?today():nx.s,label=ks.map(k=>tS(x,k)).join(" + "),iv=+e*N();return {label,start,iv}});
     const soon=g.map(z=>z.start).sort()[0];
@@ -1225,7 +1237,7 @@ function startDb(code,d){
 }
 
 </script>
-<script src="config.js?v=202612252038"></script>
-<script type="module" src="firebase-init.js?v=202612252038"></script>
+<script src="config.js?v=202612290054"></script>
+<script type="module" src="firebase-init.js?v=202612290054"></script>
 </body>
 </html>
