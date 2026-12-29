@@ -35,7 +35,8 @@ jobs:
           node-version: 20
       - name: Install
         working-directory: notifier
-        run: npm install --no-audit --no-fund
+        # npm sometimes has a short hiccup, so try up to 3 times before giving up.
+        run: for i in 1 2 3; do npm install --no-audit --no-fund && exit 0; echo "npm install failed, retrying in 20s"; sleep 20; done; exit 1
       - name: Send reminders
         working-directory: notifier
         env:
